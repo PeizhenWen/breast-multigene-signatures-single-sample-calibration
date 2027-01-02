@@ -1,0 +1,11 @@
+normalization,rs_cutpoint,n_er_her2neg,fleiss_kappa,mean_pairwise_kappa,discordant_any_pct,major_reversal_pct,rs_hi_pct,mp_hi_pct,ror_hi_pct,ep_hi_pct,et_only_consensus_c_index
+RA-SSC (Primary),TAILORx (RS>=26),5693,0.467,0.486,44.4,35.8,31.3,36.9,19.5,52.3,0.7082
+RA-SSC (Primary),Traditional (RS>=31),5693,0.464,0.488,44.1,35.5,27.5,36.9,19.5,52.3,0.7082
+Naive genefu,TAILORx (RS>=26),5693,0.319,0.343,57.9,43.0,61.5,66.7,38.1,82.2,0.6717
+Naive genefu,Traditional (RS>=31),5693,0.326,0.351,58.2,42.6,53.2,66.7,38.1,82.2,0.6717
+Subtype-Balanced,TAILORx (RS>=26),5693,0.459,0.478,46.9,36.4,32.7,45.3,21.4,55.3,0.6985
+Subtype-Balanced,Traditional (RS>=31),5693,0.447,0.472,47.1,36.6,28.5,45.3,21.4,55.3,0.6985
+Within-Cohort Rank-Normal,TAILORx (RS>=26),5693,0.37,0.388,52.9,38.7,61.8,70.1,40.6,79.3,0.6839
+Within-Cohort Rank-Normal,Traditional (RS>=31),5693,0.38,0.398,52.7,38.5,54.5,70.1,40.6,79.3,0.6839
+EB-Shrinkage (Ref-Prior),TAILORx (RS>=26),5693,0.407,0.423,52.0,39.8,54.9,62.7,38.5,77.4,0.6794
+EB-Shrinkage (Ref-Prior),Traditional (RS>=31),5693,0.41,0.428,52.1,39.7,48.2,62.7,38.5,77.4,0.6794

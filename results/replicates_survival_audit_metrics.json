@@ -1,0 +1,636 @@
+{
+  "receptor_and_coverage_audit": [
+    {
+      "cohort": "SCAN-B",
+      "n": 3207,
+      "er_source": "Clinical IHC",
+      "er_pos": 2710,
+      "er_neg": 479,
+      "er_na": 18,
+      "her2_pos": 413,
+      "her2_neg": 2732,
+      "her2_na": 62,
+      "er_her2neg": 2389,
+      "pam50_cov": "50/50",
+      "rs_cov": "16/16",
+      "ep_cov": "8/8",
+      "mp_cov": "50/52",
+      "hk_cov": "49/50"
+    },
+    {
+      "cohort": "TCGA-BRCA",
+      "n": 1082,
+      "er_source": "Clinical IHC/FISH",
+      "er_pos": 794,
+      "er_neg": 237,
+      "er_na": 51,
+      "her2_pos": 193,
+      "her2_neg": 749,
+      "her2_na": 140,
+      "er_her2neg": 579,
+      "pam50_cov": "50/50",
+      "rs_cov": "16/16",
+      "ep_cov": "8/8",
+      "mp_cov": "52/52",
+      "hk_cov": "49/50"
+    },
+    {
+      "cohort": "METABRIC",
+      "n": 1980,
+      "er_source": "Clinical IHC",
+      "er_pos": 1506,
+      "er_neg": 474,
+      "er_na": 0,
+      "her2_pos": 247,
+      "her2_neg": 1733,
+      "her2_na": 0,
+      "er_her2neg": 1398,
+      "pam50_cov": "50/50",
+      "rs_cov": "16/16",
+      "ep_cov": "8/8",
+      "mp_cov": "52/52",
+      "hk_cov": "49/50"
+    },
+    {
+      "cohort": "GSE6532",
+      "n": 414,
+      "er_source": "Clinical ER + Bimodal ERBB2",
+      "er_pos": 349,
+      "er_neg": 45,
+      "er_na": 20,
+      "her2_pos": 71,
+      "her2_neg": 343,
+      "her2_na": 0,
+      "er_her2neg": 308,
+      "pam50_cov": "50/50",
+      "rs_cov": "16/16",
+      "ep_cov": "8/8",
+      "mp_cov": "52/52",
+      "hk_cov": "46/50"
+    },
+    {
+      "cohort": "GSE3494",
+      "n": 110,
+      "er_source": "Clinical ER + Bimodal ERBB2",
+      "er_pos": 92,
+      "er_neg": 16,
+      "er_na": 2,
+      "her2_pos": 17,
+      "her2_neg": 93,
+      "her2_na": 0,
+      "er_her2neg": 79,
+      "pam50_cov": "44/50",
+      "rs_cov": "16/16",
+      "ep_cov": "8/8",
+      "mp_cov": "44/52",
+      "hk_cov": "44/50"
+    },
+    {
+      "cohort": "GSE7390",
+      "n": 154,
+      "er_source": "Clinical ER + Bimodal ERBB2",
+      "er_pos": 106,
+      "er_neg": 48,
+      "er_na": 0,
+      "her2_pos": 16,
+      "her2_neg": 138,
+      "her2_na": 0,
+      "er_her2neg": 101,
+      "pam50_cov": "44/50",
+      "rs_cov": "16/16",
+      "ep_cov": "8/8",
+      "mp_cov": "44/52",
+      "hk_cov": "44/50"
+    },
+    {
+      "cohort": "GSE25066",
+      "n": 508,
+      "er_source": "Clinical IHC",
+      "er_pos": 297,
+      "er_neg": 205,
+      "er_na": 6,
+      "her2_pos": 6,
+      "her2_neg": 485,
+      "her2_na": 17,
+      "er_her2neg": 289,
+      "pam50_cov": "44/50",
+      "rs_cov": "16/16",
+      "ep_cov": "8/8",
+      "mp_cov": "44/52",
+      "hk_cov": "44/50"
+    },
+    {
+      "cohort": "GSE20685",
+      "n": 327,
+      "er_source": "Bimodal ESR1/ERBB2 GMM",
+      "er_pos": 217,
+      "er_neg": 110,
+      "er_na": 0,
+      "her2_pos": 82,
+      "her2_neg": 245,
+      "her2_na": 0,
+      "er_her2neg": 185,
+      "pam50_cov": "50/50",
+      "rs_cov": "16/16",
+      "ep_cov": "8/8",
+      "mp_cov": "52/52",
+      "hk_cov": "46/50"
+    },
+    {
+      "cohort": "GSE17705",
+      "n": 195,
+      "er_source": "Clinical ER+ + Bimodal ERBB2",
+      "er_pos": 195,
+      "er_neg": 0,
+      "er_na": 0,
+      "her2_pos": 7,
+      "her2_neg": 188,
+      "her2_na": 0,
+      "er_her2neg": 188,
+      "pam50_cov": "44/50",
+      "rs_cov": "16/16",
+      "ep_cov": "8/8",
+      "mp_cov": "44/52",
+      "hk_cov": "44/50"
+    },
+    {
+      "cohort": "GSE2034",
+      "n": 286,
+      "er_source": "Clinical ER + Bimodal ERBB2",
+      "er_pos": 209,
+      "er_neg": 77,
+      "er_na": 0,
+      "her2_pos": 51,
+      "her2_neg": 235,
+      "her2_na": 0,
+      "er_her2neg": 177,
+      "pam50_cov": "44/50",
+      "rs_cov": "16/16",
+      "ep_cov": "8/8",
+      "mp_cov": "44/52",
+      "hk_cov": "44/50"
+    }
+  ],
+  "audit_rs_ror_reversals": {
+    "n_er_her2neg": 5693,
+    "extreme_definition": "RS Low (<16) with ROR High (>=53), or RS High (>=26) with ROR Low (<29)",
+    "rs_low_lt16_and_ror_high_ge53": 36,
+    "rs_high_ge26_and_ror_low_lt29": 180,
+    "extreme_total": 216,
+    "extreme_pct": 3.79,
+    "binary_definition": "RS >= 26 vs ROR >= 53",
+    "bin_rs_hi_ror_nonhi": 783,
+    "bin_rs_nonhi_ror_hi": 79,
+    "binary_discordant_total": 862,
+    "binary_discordant_pct": 15.14,
+    "binary_agree_pct": 84.86
+  },
+  "audit_nodal_decomp": {
+    "ln_pos_n": 558,
+    "ln_pos_uncal_discordant_ra0_ssp1": 216,
+    "ln_pos_uncal_discordant_ra1_ssp0": 0,
+    "ln_pos_among_216_t0_already_ge53": 109,
+    "ln_pos_among_216_t0_lt53_clinical_uplift": 107,
+    "ln_pos_among_107_size_gt20mm": 65,
+    "ln_pos_among_107_size_le20mm": 42,
+    "ln_pos_iso_vs_ssp_bin": {
+      "n": 558,
+      "agree_pct": 74.01,
+      "agree_ci95": [
+        70.25,
+        77.78
+      ],
+      "kappa": 0.511,
+      "kappa_ci95": [
+        0.45,
+        0.573
+      ],
+      "n_a0_b1": 143,
+      "n_a1_b0": 2
+    },
+    "ln_pos_uncal_vs_t0_ge53": {
+      "n": 558,
+      "agree_pct": 80.29,
+      "agree_ci95": [
+        77.06,
+        83.51
+      ],
+      "kappa": 0.566,
+      "kappa_ci95": [
+        0.502,
+        0.63
+      ],
+      "n_a0_b1": 109,
+      "n_a1_b0": 1
+    },
+    "ln_pos_iso_vs_t0_ge53": {
+      "n": 558,
+      "agree_pct": 89.43,
+      "agree_ci95": [
+        86.74,
+        91.94
+      ],
+      "kappa": 0.778,
+      "kappa_ci95": [
+        0.722,
+        0.83
+      ],
+      "n_a0_b1": 46,
+      "n_a1_b0": 13
+    },
+    "ln_neg_n": 1021,
+    "ln_neg_size_le20_n": 788,
+    "ln_neg_size_gt20_n": 233,
+    "ln_neg_t0_ge53_but_ssp_nonhigh": 70
+  },
+  "audit_fixed_and_own_quartiles": {
+    "fixed_ssp_strata": {
+      "Fixed_Q1_ssp5": {
+        "n": 379,
+        "uncal_bias": 1.18,
+        "lin_bias": 12.19,
+        "iso_bias": 7.14,
+        "abs_bias_reduction_pct": -504.2
+      },
+      "Fixed_Q2_ssp10_30": {
+        "n": 404,
+        "uncal_bias": -7.89,
+        "lin_bias": 2.53,
+        "iso_bias": 0.36,
+        "abs_bias_reduction_pct": 95.5
+      },
+      "Fixed_Q3_ssp35_55": {
+        "n": 312,
+        "uncal_bias": -16.09,
+        "lin_bias": -7.66,
+        "iso_bias": -2.08,
+        "abs_bias_reduction_pct": 87.1
+      },
+      "Fixed_Q4_ssp60_90": {
+        "n": 491,
+        "uncal_bias": -19.23,
+        "lin_bias": -13.98,
+        "iso_bias": -9.75,
+        "abs_bias_reduction_pct": 49.3
+      },
+      "Boundary_ssp40_65": {
+        "n": 452,
+        "uncal_bias": -18.55,
+        "lin_bias": -10.69,
+        "iso_bias": -4.36,
+        "abs_bias_reduction_pct": 76.5
+      },
+      "Boundary_ssp45_60": {
+        "n": 261,
+        "uncal_bias": -18.92,
+        "lin_bias": -10.91,
+        "iso_bias": -4.49,
+        "abs_bias_reduction_pct": 76.3
+      }
+    },
+    "own_mean_quartiles": {
+      "uncal": {
+        "Q1": {
+          "n": 397,
+          "own_mean_range": [
+            2.5,
+            10.19
+          ],
+          "bias": -2.0
+        },
+        "Q2": {
+          "n": 396,
+          "own_mean_range": [
+            10.21,
+            28.73
+          ],
+          "bias": -6.31
+        },
+        "Q3": {
+          "n": 396,
+          "own_mean_range": [
+            28.78,
+            53.27
+          ],
+          "bias": -19.05
+        },
+        "Q4": {
+          "n": 397,
+          "own_mean_range": [
+            53.36,
+            95.0
+          ],
+          "bias": -16.03
+        }
+      },
+      "linear": {
+        "Q1": {
+          "n": 397,
+          "own_mean_range": [
+            6.58,
+            15.55
+          ],
+          "bias": 9.41
+        },
+        "Q2": {
+          "n": 396,
+          "own_mean_range": [
+            15.55,
+            33.45
+          ],
+          "bias": 3.86
+        },
+        "Q3": {
+          "n": 396,
+          "own_mean_range": [
+            33.59,
+            56.84
+          ],
+          "bias": -10.86
+        },
+        "Q4": {
+          "n": 397,
+          "own_mean_range": [
+            56.84,
+            95.0
+          ],
+          "bias": -11.52
+        }
+      },
+      "isotonic": {
+        "Q1": {
+          "n": 398,
+          "own_mean_range": [
+            5.0,
+            13.64
+          ],
+          "bias": 2.23
+        },
+        "Q2": {
+          "n": 401,
+          "own_mean_range": [
+            13.75,
+            35.12
+          ],
+          "bias": 2.74
+        },
+        "Q3": {
+          "n": 394,
+          "own_mean_range": [
+            35.21,
+            60.77
+          ],
+          "bias": -3.51
+        },
+        "Q4": {
+          "n": 393,
+          "own_mean_range": [
+            61.11,
+            90.0
+          ],
+          "bias": -8.11
+        }
+      }
+    }
+  },
+  "audit_survival_audit": {
+    "n_total": 2775,
+    "events_total": 494,
+    "median_followup_years": 7.6,
+    "iqr_followup_years": [
+      5.08,
+      9.88
+    ],
+    "cohorts": {
+      "GSE17705": {
+        "n": 188,
+        "events": 48,
+        "median_fu_yr": 9.43,
+        "endpoint": "DRFS (distant relapse-free survival, years)"
+      },
+      "GSE6532": {
+        "n": 230,
+        "events": 57,
+        "median_fu_yr": 7.26,
+        "endpoint": "DMFS (distant metastasis-free survival, days/365.25)"
+      },
+      "METABRIC": {
+        "n": 881,
+        "events": 319,
+        "median_fu_yr": 8.83,
+        "endpoint": "RFS (relapse-free survival, months/12)"
+      },
+      "SCAN-B": {
+        "n": 1476,
+        "events": 70,
+        "median_fu_yr": 6.45,
+        "endpoint": "DRFi (distant recurrence-free interval, days/365.25)"
+      }
+    },
+    "signatures": {
+      "RS": {
+        "pooled_c": 0.6906,
+        "pooled_ci95": [
+          0.6661,
+          0.7159
+        ],
+        "stratified_c": 0.6549,
+        "stratified_ci95": [
+          0.6264,
+          0.6843
+        ],
+        "per_cohort": {
+          "GSE17705": {
+            "n": 188,
+            "events": 48,
+            "comparable_pairs": 6532,
+            "c_index": 0.5357
+          },
+          "GSE6532": {
+            "n": 230,
+            "events": 57,
+            "comparable_pairs": 8897,
+            "c_index": 0.6667
+          },
+          "METABRIC": {
+            "n": 881,
+            "events": 319,
+            "comparable_pairs": 188903,
+            "c_index": 0.6247
+          },
+          "SCAN-B": {
+            "n": 1476,
+            "events": 70,
+            "comparable_pairs": 77239,
+            "c_index": 0.7375
+          }
+        }
+      },
+      "ROR": {
+        "pooled_c": 0.6701,
+        "pooled_ci95": [
+          0.645,
+          0.6943
+        ],
+        "stratified_c": 0.6456,
+        "stratified_ci95": [
+          0.6187,
+          0.6731
+        ],
+        "per_cohort": {
+          "GSE17705": {
+            "n": 188,
+            "events": 48,
+            "comparable_pairs": 6532,
+            "c_index": 0.6049
+          },
+          "GSE6532": {
+            "n": 230,
+            "events": 57,
+            "comparable_pairs": 8897,
+            "c_index": 0.706
+          },
+          "METABRIC": {
+            "n": 881,
+            "events": 319,
+            "comparable_pairs": 188903,
+            "c_index": 0.6192
+          },
+          "SCAN-B": {
+            "n": 1476,
+            "events": 70,
+            "comparable_pairs": 77239,
+            "c_index": 0.7068
+          }
+        }
+      },
+      "MP": {
+        "pooled_c": 0.6666,
+        "pooled_ci95": [
+          0.6397,
+          0.6916
+        ],
+        "stratified_c": 0.6296,
+        "stratified_ci95": [
+          0.5998,
+          0.661
+        ],
+        "per_cohort": {
+          "GSE17705": {
+            "n": 188,
+            "events": 48,
+            "comparable_pairs": 6532,
+            "c_index": 0.6088
+          },
+          "GSE6532": {
+            "n": 230,
+            "events": 57,
+            "comparable_pairs": 8897,
+            "c_index": 0.6534
+          },
+          "METABRIC": {
+            "n": 881,
+            "events": 319,
+            "comparable_pairs": 188903,
+            "c_index": 0.5867
+          },
+          "SCAN-B": {
+            "n": 1476,
+            "events": 70,
+            "comparable_pairs": 77239,
+            "c_index": 0.7337
+          }
+        }
+      },
+      "EP": {
+        "pooled_c": 0.652,
+        "pooled_ci95": [
+          0.6243,
+          0.6778
+        ],
+        "stratified_c": 0.6629,
+        "stratified_ci95": [
+          0.6365,
+          0.6906
+        ],
+        "per_cohort": {
+          "GSE17705": {
+            "n": 188,
+            "events": 48,
+            "comparable_pairs": 6532,
+            "c_index": 0.6376
+          },
+          "GSE6532": {
+            "n": 230,
+            "events": 57,
+            "comparable_pairs": 8897,
+            "c_index": 0.732
+          },
+          "METABRIC": {
+            "n": 881,
+            "events": 319,
+            "comparable_pairs": 188903,
+            "c_index": 0.626
+          },
+          "SCAN-B": {
+            "n": 1476,
+            "events": 70,
+            "comparable_pairs": 77239,
+            "c_index": 0.7476
+          }
+        }
+      }
+    }
+  },
+  "audit_scanb_replicates": {
+    "all_multi_assay": {
+      "n_patients": 1038,
+      "pam50_match": 704,
+      "pam50_eval": 1038,
+      "pam50_pct": 67.8,
+      "ror_bin_match": 737,
+      "ror_bin_eval": 885,
+      "ror_bin_pct": 83.3,
+      "ror_range_median": 5.0,
+      "ror_range_iqr": [
+        0.0,
+        25.0
+      ]
+    },
+    "multi_specimen": {
+      "n_patients": 533,
+      "pam50_match": 259,
+      "pam50_eval": 533,
+      "pam50_pct": 48.6,
+      "ror_bin_match": 296,
+      "ror_bin_eval": 417,
+      "ror_bin_pct": 71.0,
+      "ror_range_median": 20.0,
+      "ror_range_iqr": [
+        5.0,
+        50.0
+      ]
+    },
+    "technical_reassay_only": {
+      "n_patients": 505,
+      "pam50_match": 445,
+      "pam50_eval": 505,
+      "pam50_pct": 88.1,
+      "ror_bin_match": 441,
+      "ror_bin_eval": 468,
+      "ror_bin_pct": 94.2,
+      "ror_range_median": 0.0,
+      "ror_range_iqr": [
+        0.0,
+        5.0
+      ]
+    }
+  },
+  "audit_minor_numerics": {
+    "lumb_share_of_net_offset_pct": 49.15,
+    "luma_share_of_net_offset_pct": 46.08,
+    "luminal_intersection_rule": "Both official sspbc and frozen RA-SSC assigned LumA or LumB (1,339/1,586; excludes 4 sspbc-LumA tumors called Normal by RA-SSC out of 1,343 sspbc LumA+LumB)",
+    "mp_vs_ror_exact_p": 1.284690396967862e-224,
+    "mp_vs_ror_exact_p_fmt": "1.28e-224"
+  }
+}

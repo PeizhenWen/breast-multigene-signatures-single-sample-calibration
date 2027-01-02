@@ -1,0 +1,62 @@
+{
+  "SCANB": {
+    "cohort": "SCAN-B",
+    "n_samples": 3207,
+    "n_entrez": 151,
+    "subtype_counts": {
+      "Basal": 306,
+      "Her2": 362,
+      "LumA": 1534,
+      "LumB": 402,
+      "Normal": 603
+    },
+    "single_sample_invariance_pass": true,
+    "max_prob_diff": 0
+  },
+  "ISPY2": {
+    "cohort": "I-SPY2",
+    "n_samples": 988,
+    "n_entrez": 151,
+    "subtype_counts": {
+      "Basal": 459,
+      "Her2": 357,
+      "LumA": 11,
+      "LumB": 132,
+      "Normal": 29
+    },
+    "single_sample_invariance_pass": true,
+    "max_prob_diff": 0
+  },
+  "GSE25066": {
+    "cohort": "GSE25066",
+    "n_samples": 508,
+    "n_entrez": 151,
+    "subtype_counts": {
+      "Basal": 182,
+      "Her2": 172,
+      "LumA": 31,
+      "LumB": 66,
+      "Normal": 57
+    },
+    "single_sample_invariance_pass": true,
+    "max_prob_diff": 0.0,
+    "perm_max_diff": 0.0,
+    "unit_test_n": 50
+  },
+  "GSE20685": {
+    "cohort": "GSE20685",
+    "n_samples": 327,
+    "n_entrez": 151,
+    "subtype_counts": {
+      "Basal": 50,
+      "Her2": 146,
+      "LumA": 96,
+      "LumB": 11,
+      "Normal": 24
+    },
+    "single_sample_invariance_pass": true,
+    "max_prob_diff": 0.0,
+    "perm_max_diff": 0.0,
+    "unit_test_n": 50
+  }
+}

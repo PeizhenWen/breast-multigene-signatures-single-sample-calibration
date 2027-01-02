@@ -1,0 +1,6539 @@
+{
+  "study_id": "breast-multigene-signatures-single-sample-calibration",
+  "totals": {
+    "n_cohorts": 10,
+    "n_platforms": 3,
+    "n_registry_total": 13743,
+    "n_unique_expr_total": 8263,
+    "n_er_her2neg_total": 5693,
+    "n_pure_et_only": 2810,
+    "n_pure_et_only_valid_fu": 2776,
+    "events_pure_et_only": 495,
+    "n_chemo_naive": 3572,
+    "n_chemo_naive_valid_fu": 3534,
+    "events_chemo_naive": 746,
+    "n_chemo_et": 1196,
+    "n_uppsala_rma_mas5_pairs": 141,
+    "n_oxford_rma_mas5_pairs": 103
+  },
+  "dedup_audit": {
+    "forbidden_geo_excluded": [
+      "GSE81538",
+      "GSE96058"
+    ],
+    "forbidden_geo_present_count": 0,
+    "gse3494_raw_n": 251,
+    "gse3494_uppsala_dups_removed": 141,
+    "gse3494_unique_retained_n": 110,
+    "gse7390_raw_n": 198,
+    "gse7390_overlap_dups_removed": 44,
+    "gse7390_unique_retained_n": 154,
+    "gse17705_raw_n": 298,
+    "gse17705_jbi_dups_removed": 103,
+    "gse17705_unique_retained_n": 195,
+    "uppsala_rma_vs_mas5_matched_pairs_n": 141,
+    "oxford_rma_vs_mas5_matched_pairs_n": 103,
+    "total_cross_geo_dups_removed": 288
+  },
+  "cohort_inventory": [
+    {
+      "cohort": "SCAN-B",
+      "platform": "RNA-seq",
+      "region": "Europe (Sweden)",
+      "er_source": "Clinical IHC",
+      "cal_role": "5-fold OOF RNA-seq (TPM) reference",
+      "n_registry": 7868,
+      "n_unique_expr": 3207,
+      "n_er_her2neg": 2389,
+      "n_et_only": 1497,
+      "events_et_only": 70,
+      "n_untreated": 0,
+      "n_chemo_naive": 1497,
+      "events_chemo_naive": 70,
+      "n_chemo_et": 652,
+      "median_age_er_h2neg": 65.0,
+      "pct_node_pos_er_h2neg": 36.2,
+      "median_fu_years_er_h2neg": 6.82,
+      "hk_genes_measured": 49
+    },
+    {
+      "cohort": "TCGA-BRCA",
+      "platform": "RNA-seq",
+      "region": "North America (US)",
+      "er_source": "Clinical IHC/FISH",
+      "cal_role": "5-fold OOF RNA-seq (RSEM) reference",
+      "n_registry": 1084,
+      "n_unique_expr": 1082,
+      "n_er_her2neg": 579,
+      "n_et_only": 0,
+      "events_et_only": 0,
+      "n_untreated": 0,
+      "n_chemo_naive": 0,
+      "events_chemo_naive": 0,
+      "n_chemo_et": 0,
+      "median_age_er_h2neg": 59.0,
+      "pct_node_pos_er_h2neg": 53.2,
+      "median_fu_years_er_h2neg": 2.22,
+      "hk_genes_measured": 49
+    },
+    {
+      "cohort": "METABRIC",
+      "platform": "Illumina HT-12",
+      "region": "Europe/NA (UK/CA)",
+      "er_source": "Clinical IHC",
+      "cal_role": "5-fold OOF Illumina HT-12 reference",
+      "n_registry": 2509,
+      "n_unique_expr": 1980,
+      "n_er_her2neg": 1398,
+      "n_et_only": 882,
+      "events_et_only": 320,
+      "n_untreated": 380,
+      "n_chemo_naive": 1262,
+      "events_chemo_naive": 465,
+      "n_chemo_et": 115,
+      "median_age_er_h2neg": 64.0,
+      "pct_node_pos_er_h2neg": 45.0,
+      "median_fu_years_er_h2neg": 12.95,
+      "hk_genes_measured": 49
+    },
+    {
+      "cohort": "GSE6532",
+      "platform": "Affymetrix",
+      "region": "Europe (UK/Sweden)",
+      "er_source": "Clinical ER + Bimodal ERBB2",
+      "cal_role": "Zero-shot external Affymetrix (GSE25066 ref)",
+      "n_registry": 414,
+      "n_unique_expr": 414,
+      "n_er_her2neg": 308,
+      "n_et_only": 243,
+      "events_et_only": 57,
+      "n_untreated": 0,
+      "n_chemo_naive": 243,
+      "events_chemo_naive": 57,
+      "n_chemo_et": 0,
+      "median_age_er_h2neg": 62.0,
+      "pct_node_pos_er_h2neg": 43.0,
+      "median_fu_years_er_h2neg": 8.82,
+      "hk_genes_measured": 46
+    },
+    {
+      "cohort": "GSE3494",
+      "platform": "Affymetrix",
+      "region": "Europe (Sweden-Uppsala)",
+      "er_source": "Clinical ER + Bimodal ERBB2",
+      "cal_role": "Zero-shot external Affymetrix (GSE25066 ref)",
+      "n_registry": 251,
+      "n_unique_expr": 110,
+      "n_er_her2neg": 79,
+      "n_et_only": 0,
+      "events_et_only": 0,
+      "n_untreated": 62,
+      "n_chemo_naive": 62,
+      "events_chemo_naive": 5,
+      "n_chemo_et": 0,
+      "median_age_er_h2neg": 70.0,
+      "pct_node_pos_er_h2neg": 22.4,
+      "median_fu_years_er_h2neg": 10.58,
+      "hk_genes_measured": 44
+    },
+    {
+      "cohort": "GSE7390",
+      "platform": "Affymetrix",
+      "region": "Europe (TRANSBIG)",
+      "er_source": "Clinical ER + Bimodal ERBB2",
+      "cal_role": "Zero-shot external Affymetrix (GSE25066 ref)",
+      "n_registry": 198,
+      "n_unique_expr": 154,
+      "n_er_her2neg": 101,
+      "n_et_only": 0,
+      "events_et_only": 0,
+      "n_untreated": 101,
+      "n_chemo_naive": 101,
+      "events_chemo_naive": 28,
+      "n_chemo_et": 0,
+      "median_age_er_h2neg": 46.0,
+      "pct_node_pos_er_h2neg": 0.0,
+      "median_fu_years_er_h2neg": 13.79,
+      "hk_genes_measured": 44
+    },
+    {
+      "cohort": "GSE25066",
+      "platform": "Affymetrix",
+      "region": "North America (US)",
+      "er_source": "Clinical IHC",
+      "cal_role": "5-fold OOF Affymetrix reference (Chemo+ET)",
+      "n_registry": 508,
+      "n_unique_expr": 508,
+      "n_er_her2neg": 289,
+      "n_et_only": 0,
+      "events_et_only": 0,
+      "n_untreated": 0,
+      "n_chemo_naive": 0,
+      "events_chemo_naive": 0,
+      "n_chemo_et": 289,
+      "median_age_er_h2neg": 49.1,
+      "pct_node_pos_er_h2neg": 65.1,
+      "median_fu_years_er_h2neg": 3.45,
+      "hk_genes_measured": 44
+    },
+    {
+      "cohort": "GSE20685",
+      "platform": "Affymetrix",
+      "region": "East Asia (Taiwan)",
+      "er_source": "Bimodal ESR1/ERBB2 GMM",
+      "cal_role": "Zero-shot external Affymetrix (GSE25066 ref)",
+      "n_registry": 327,
+      "n_unique_expr": 327,
+      "n_er_her2neg": 185,
+      "n_et_only": 0,
+      "events_et_only": 0,
+      "n_untreated": 0,
+      "n_chemo_naive": 42,
+      "events_chemo_naive": 4,
+      "n_chemo_et": 140,
+      "median_age_er_h2neg": 47.0,
+      "pct_node_pos_er_h2neg": 54.1,
+      "median_fu_years_er_h2neg": 9.4,
+      "hk_genes_measured": 46
+    },
+    {
+      "cohort": "GSE17705",
+      "platform": "Affymetrix",
+      "region": "North America (US)",
+      "er_source": "Clinical ER+ + Bimodal ERBB2",
+      "cal_role": "Zero-shot external Affymetrix (GSE25066 ref)",
+      "n_registry": 298,
+      "n_unique_expr": 195,
+      "n_er_her2neg": 188,
+      "n_et_only": 188,
+      "events_et_only": 48,
+      "n_untreated": 0,
+      "n_chemo_naive": 188,
+      "events_chemo_naive": 48,
+      "n_chemo_et": 0,
+      "median_age_er_h2neg": null,
+      "pct_node_pos_er_h2neg": 41.0,
+      "median_fu_years_er_h2neg": 10.12,
+      "hk_genes_measured": 44
+    },
+    {
+      "cohort": "GSE2034",
+      "platform": "Affymetrix",
+      "region": "Europe (Netherlands)",
+      "er_source": "Clinical ER + Bimodal ERBB2",
+      "cal_role": "Zero-shot external Affymetrix (GSE25066 ref)",
+      "n_registry": 286,
+      "n_unique_expr": 286,
+      "n_er_her2neg": 177,
+      "n_et_only": 0,
+      "events_et_only": 0,
+      "n_untreated": 177,
+      "n_chemo_naive": 177,
+      "events_chemo_naive": 69,
+      "n_chemo_et": 0,
+      "median_age_er_h2neg": 55.0,
+      "pct_node_pos_er_h2neg": 0.0,
+      "median_fu_years_er_h2neg": 8.91,
+      "hk_genes_measured": 44
+    }
+  ],
+  "scanb_official_benchmark": {
+    "n_total": 3207,
+    "n_er_her2neg": 2389,
+    "official_ncn_vs_ssp_ror_r": 0.9374,
+    "rassc_ror_vs_official_ncn_r": 0.9183,
+    "rassc_ror_vs_official_ncn_rho": 0.9467,
+    "rassc_ror_vs_official_ssp_r": 0.8919,
+    "rassc_ror_vs_official_ssp_rho": 0.9067,
+    "rassc_pam50_vs_official_ncn_agree_pct": 86.7,
+    "rassc_pam50_vs_official_ssp_agree_pct": 80.2,
+    "naive_pam50_vs_official_ncn_agree_pct": 62.6,
+    "naive_pam50_vs_official_ssp_agree_pct": 64.9,
+    "rassc_ror_vs_official_ncn_er_r": 0.9341,
+    "rassc_ror_vs_official_ssp_er_r": 0.8959
+  },
+  "module1_concordance": {
+    "pooled_rassc": {
+      "n": 5693,
+      "high_pct": {
+        "RS": 31.3,
+        "MP": 36.9,
+        "ROR": 19.5,
+        "EP": 52.3
+      },
+      "concordant_low_pct": 39.5,
+      "concordant_high_pct": 16.0,
+      "discordant_any_pct": 44.4,
+      "discordant_1of4_pct": 22.6,
+      "discordant_2of4_pct": 12.2,
+      "discordant_3of4_pct": 9.6,
+      "major_low_high_reversal_pct": 35.8,
+      "rs_vs_ror_strict_reversal_pct": 3.3,
+      "fleiss_kappa": 0.467,
+      "mean_pairwise_kappa": 0.486,
+      "rs_vs_ror_3tier_weighted_kappa": {
+        "kappa": 0.714,
+        "ci_lo": 0.7,
+        "ci_hi": 0.73
+      },
+      "pairwise": {
+        "RS_vs_MP": {
+          "kappa": 0.572,
+          "ci_lo": 0.55,
+          "ci_hi": 0.597,
+          "agree_pct": 80.7,
+          "discord_pct": 19.3
+        },
+        "RS_vs_ROR": {
+          "kappa": 0.616,
+          "ci_lo": 0.593,
+          "ci_hi": 0.638,
+          "agree_pct": 85.2,
+          "discord_pct": 14.8
+        },
+        "RS_vs_EP": {
+          "kappa": 0.483,
+          "ci_lo": 0.464,
+          "ci_hi": 0.506,
+          "agree_pct": 73.7,
+          "discord_pct": 26.3
+        },
+        "MP_vs_ROR": {
+          "kappa": 0.497,
+          "ci_lo": 0.477,
+          "ci_hi": 0.523,
+          "agree_pct": 78.9,
+          "discord_pct": 21.1
+        },
+        "MP_vs_EP": {
+          "kappa": 0.428,
+          "ci_lo": 0.405,
+          "ci_hi": 0.449,
+          "agree_pct": 71.0,
+          "discord_pct": 29.0
+        },
+        "ROR_vs_EP": {
+          "kappa": 0.321,
+          "ci_lo": 0.304,
+          "ci_hi": 0.341,
+          "agree_pct": 65.1,
+          "discord_pct": 34.9
+        }
+      }
+    },
+    "pooled_naive": {
+      "n": 5693,
+      "high_pct": {
+        "RS": 61.5,
+        "MP": 66.7,
+        "ROR": 38.1,
+        "EP": 82.2
+      },
+      "concordant_low_pct": 9.5,
+      "concordant_high_pct": 32.6,
+      "discordant_any_pct": 57.9,
+      "discordant_1of4_pct": 18.6,
+      "discordant_2of4_pct": 18.5,
+      "discordant_3of4_pct": 20.8,
+      "major_low_high_reversal_pct": 43.0,
+      "rs_vs_ror_strict_reversal_pct": 13.8,
+      "fleiss_kappa": 0.319,
+      "mean_pairwise_kappa": 0.343,
+      "rs_vs_ror_3tier_weighted_kappa": {
+        "kappa": 0.456,
+        "ci_lo": 0.437,
+        "ci_hi": 0.478
+      },
+      "pairwise": {
+        "RS_vs_MP": {
+          "kappa": 0.422,
+          "ci_lo": 0.401,
+          "ci_hi": 0.444,
+          "agree_pct": 73.3,
+          "discord_pct": 26.7
+        },
+        "RS_vs_ROR": {
+          "kappa": 0.419,
+          "ci_lo": 0.401,
+          "ci_hi": 0.441,
+          "agree_pct": 69.4,
+          "discord_pct": 30.6
+        },
+        "RS_vs_EP": {
+          "kappa": 0.318,
+          "ci_lo": 0.295,
+          "ci_hi": 0.341,
+          "agree_pct": 70.9,
+          "discord_pct": 29.1
+        },
+        "MP_vs_ROR": {
+          "kappa": 0.375,
+          "ci_lo": 0.354,
+          "ci_hi": 0.395,
+          "agree_pct": 66.3,
+          "discord_pct": 33.7
+        },
+        "MP_vs_EP": {
+          "kappa": 0.305,
+          "ci_lo": 0.279,
+          "ci_hi": 0.334,
+          "agree_pct": 72.7,
+          "discord_pct": 27.3
+        },
+        "ROR_vs_EP": {
+          "kappa": 0.218,
+          "ci_lo": 0.205,
+          "ci_hi": 0.232,
+          "agree_pct": 54.9,
+          "discord_pct": 45.1
+        }
+      }
+    },
+    "pooled_rassc_trad_rs": {
+      "n": 5693,
+      "high_pct": {
+        "RS": 27.5,
+        "MP": 36.9,
+        "ROR": 19.5,
+        "EP": 52.3
+      },
+      "concordant_low_pct": 40.1,
+      "concordant_high_pct": 15.8,
+      "discordant_any_pct": 44.1,
+      "discordant_1of4_pct": 23.6,
+      "discordant_2of4_pct": 12.0,
+      "discordant_3of4_pct": 8.5,
+      "major_low_high_reversal_pct": 35.5,
+      "rs_vs_ror_strict_reversal_pct": 2.2,
+      "fleiss_kappa": 0.464,
+      "mean_pairwise_kappa": 0.488,
+      "rs_vs_ror_3tier_weighted_kappa": {
+        "kappa": 0.739,
+        "ci_lo": 0.725,
+        "ci_hi": 0.753
+      },
+      "pairwise": {
+        "RS_vs_MP": {
+          "kappa": 0.565,
+          "ci_lo": 0.544,
+          "ci_hi": 0.589,
+          "agree_pct": 80.8,
+          "discord_pct": 19.2
+        },
+        "RS_vs_ROR": {
+          "kappa": 0.672,
+          "ci_lo": 0.649,
+          "ci_hi": 0.692,
+          "agree_pct": 88.1,
+          "discord_pct": 11.9
+        },
+        "RS_vs_EP": {
+          "kappa": 0.446,
+          "ci_lo": 0.429,
+          "ci_hi": 0.467,
+          "agree_pct": 71.7,
+          "discord_pct": 28.3
+        },
+        "MP_vs_ROR": {
+          "kappa": 0.497,
+          "ci_lo": 0.477,
+          "ci_hi": 0.523,
+          "agree_pct": 78.9,
+          "discord_pct": 21.1
+        },
+        "MP_vs_EP": {
+          "kappa": 0.428,
+          "ci_lo": 0.405,
+          "ci_hi": 0.449,
+          "agree_pct": 71.0,
+          "discord_pct": 29.0
+        },
+        "ROR_vs_EP": {
+          "kappa": 0.321,
+          "ci_lo": 0.304,
+          "ci_hi": 0.341,
+          "agree_pct": 65.1,
+          "discord_pct": 34.9
+        }
+      }
+    },
+    "by_platform_rassc": {
+      "RNA-seq": {
+        "n": 2968,
+        "high_pct": {
+          "RS": 26.6,
+          "MP": 34.0,
+          "ROR": 19.4,
+          "EP": 51.8
+        },
+        "concordant_low_pct": 41.7,
+        "concordant_high_pct": 15.4,
+        "discordant_any_pct": 42.9,
+        "discordant_1of4_pct": 24.3,
+        "discordant_2of4_pct": 10.0,
+        "discordant_3of4_pct": 8.6,
+        "major_low_high_reversal_pct": 35.4,
+        "rs_vs_ror_strict_reversal_pct": 2.7,
+        "fleiss_kappa": 0.477,
+        "mean_pairwise_kappa": 0.504,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.752,
+          "ci_lo": 0.732,
+          "ci_hi": 0.77
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.617,
+            "ci_lo": 0.588,
+            "ci_hi": 0.651,
+            "agree_pct": 83.7,
+            "discord_pct": 16.3
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.689,
+            "ci_lo": 0.659,
+            "ci_hi": 0.716,
+            "agree_pct": 88.9,
+            "discord_pct": 11.1
+          },
+          "RS_vs_EP": {
+            "kappa": 0.458,
+            "ci_lo": 0.434,
+            "ci_hi": 0.483,
+            "agree_pct": 72.4,
+            "discord_pct": 27.6
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.537,
+            "ci_lo": 0.506,
+            "ci_hi": 0.567,
+            "agree_pct": 81.4,
+            "discord_pct": 18.6
+          },
+          "MP_vs_EP": {
+            "kappa": 0.409,
+            "ci_lo": 0.381,
+            "ci_hi": 0.437,
+            "agree_pct": 70.1,
+            "discord_pct": 29.9
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.311,
+            "ci_lo": 0.287,
+            "ci_hi": 0.335,
+            "agree_pct": 64.8,
+            "discord_pct": 35.2
+          }
+        }
+      },
+      "Illumina HT-12": {
+        "n": 1398,
+        "high_pct": {
+          "RS": 38.9,
+          "MP": 42.7,
+          "ROR": 19.6,
+          "EP": 53.3
+        },
+        "concordant_low_pct": 36.6,
+        "concordant_high_pct": 16.5,
+        "discordant_any_pct": 46.9,
+        "discordant_1of4_pct": 18.0,
+        "discordant_2of4_pct": 16.0,
+        "discordant_3of4_pct": 12.9,
+        "major_low_high_reversal_pct": 35.1,
+        "rs_vs_ror_strict_reversal_pct": 4.1,
+        "fleiss_kappa": 0.449,
+        "mean_pairwise_kappa": 0.461,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.666,
+          "ci_lo": 0.64,
+          "ci_hi": 0.696
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.499,
+            "ci_lo": 0.454,
+            "ci_hi": 0.547,
+            "agree_pct": 75.8,
+            "discord_pct": 24.2
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.494,
+            "ci_lo": 0.457,
+            "ci_hi": 0.539,
+            "agree_pct": 78.1,
+            "discord_pct": 21.9
+          },
+          "RS_vs_EP": {
+            "kappa": 0.536,
+            "ci_lo": 0.499,
+            "ci_hi": 0.585,
+            "agree_pct": 76.5,
+            "discord_pct": 23.5
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.424,
+            "ci_lo": 0.382,
+            "ci_hi": 0.467,
+            "agree_pct": 73.7,
+            "discord_pct": 26.3
+          },
+          "MP_vs_EP": {
+            "kappa": 0.487,
+            "ci_lo": 0.441,
+            "ci_hi": 0.532,
+            "agree_pct": 74.1,
+            "discord_pct": 25.9
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.327,
+            "ci_lo": 0.295,
+            "ci_hi": 0.368,
+            "agree_pct": 65.0,
+            "discord_pct": 35.0
+          }
+        }
+      },
+      "Affymetrix": {
+        "n": 1327,
+        "high_pct": {
+          "RS": 33.8,
+          "MP": 37.4,
+          "ROR": 19.7,
+          "EP": 52.6
+        },
+        "concordant_low_pct": 37.8,
+        "concordant_high_pct": 17.0,
+        "discordant_any_pct": 45.3,
+        "discordant_1of4_pct": 23.6,
+        "discordant_2of4_pct": 13.0,
+        "discordant_3of4_pct": 8.7,
+        "major_low_high_reversal_pct": 37.5,
+        "rs_vs_ror_strict_reversal_pct": 3.7,
+        "fleiss_kappa": 0.461,
+        "mean_pairwise_kappa": 0.478,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.675,
+          "ci_lo": 0.646,
+          "ci_hi": 0.704
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.545,
+            "ci_lo": 0.494,
+            "ci_hi": 0.592,
+            "agree_pct": 79.1,
+            "discord_pct": 20.9
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.606,
+            "ci_lo": 0.565,
+            "ci_hi": 0.655,
+            "agree_pct": 84.2,
+            "discord_pct": 15.8
+          },
+          "RS_vs_EP": {
+            "kappa": 0.48,
+            "ci_lo": 0.44,
+            "ci_hi": 0.521,
+            "agree_pct": 73.5,
+            "discord_pct": 26.5
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.493,
+            "ci_lo": 0.447,
+            "ci_hi": 0.533,
+            "agree_pct": 78.5,
+            "discord_pct": 21.5
+          },
+          "MP_vs_EP": {
+            "kappa": 0.405,
+            "ci_lo": 0.359,
+            "ci_hi": 0.455,
+            "agree_pct": 69.9,
+            "discord_pct": 30.1
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.338,
+            "ci_lo": 0.301,
+            "ci_hi": 0.373,
+            "agree_pct": 65.9,
+            "discord_pct": 34.1
+          }
+        }
+      }
+    },
+    "by_platform_naive": {
+      "RNA-seq": {
+        "n": 2968,
+        "high_pct": {
+          "RS": 58.3,
+          "MP": 61.8,
+          "ROR": 40.8,
+          "EP": 85.8
+        },
+        "concordant_low_pct": 9.7,
+        "concordant_high_pct": 34.7,
+        "discordant_any_pct": 55.6,
+        "discordant_1of4_pct": 21.1,
+        "discordant_2of4_pct": 16.8,
+        "discordant_3of4_pct": 17.7,
+        "major_low_high_reversal_pct": 44.1,
+        "rs_vs_ror_strict_reversal_pct": 10.7,
+        "fleiss_kappa": 0.352,
+        "mean_pairwise_kappa": 0.374,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.548,
+          "ci_lo": 0.522,
+          "ci_hi": 0.574
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.52,
+            "ci_lo": 0.488,
+            "ci_hi": 0.551,
+            "agree_pct": 76.9,
+            "discord_pct": 23.1
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.515,
+            "ci_lo": 0.492,
+            "ci_hi": 0.54,
+            "agree_pct": 75.0,
+            "discord_pct": 25.0
+          },
+          "RS_vs_EP": {
+            "kappa": 0.322,
+            "ci_lo": 0.289,
+            "ci_hi": 0.349,
+            "agree_pct": 70.1,
+            "discord_pct": 29.9
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.461,
+            "ci_lo": 0.432,
+            "ci_hi": 0.486,
+            "agree_pct": 71.9,
+            "discord_pct": 28.1
+          },
+          "MP_vs_EP": {
+            "kappa": 0.244,
+            "ci_lo": 0.219,
+            "ci_hi": 0.275,
+            "agree_pct": 68.6,
+            "discord_pct": 31.4
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.184,
+            "ci_lo": 0.162,
+            "ci_hi": 0.2,
+            "agree_pct": 53.8,
+            "discord_pct": 46.2
+          }
+        }
+      },
+      "Illumina HT-12": {
+        "n": 1398,
+        "high_pct": {
+          "RS": 63.1,
+          "MP": 69.0,
+          "ROR": 32.0,
+          "EP": 74.0
+        },
+        "concordant_low_pct": 9.7,
+        "concordant_high_pct": 26.3,
+        "discordant_any_pct": 64.0,
+        "discordant_1of4_pct": 17.7,
+        "discordant_2of4_pct": 23.7,
+        "discordant_3of4_pct": 22.6,
+        "major_low_high_reversal_pct": 44.5,
+        "rs_vs_ror_strict_reversal_pct": 19.7,
+        "fleiss_kappa": 0.254,
+        "mean_pairwise_kappa": 0.283,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.264,
+          "ci_lo": 0.223,
+          "ci_hi": 0.299
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.184,
+            "ci_lo": 0.126,
+            "ci_hi": 0.242,
+            "agree_pct": 63.2,
+            "discord_pct": 36.8
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.256,
+            "ci_lo": 0.21,
+            "ci_hi": 0.296,
+            "agree_pct": 59.3,
+            "discord_pct": 40.7
+          },
+          "RS_vs_EP": {
+            "kappa": 0.244,
+            "ci_lo": 0.194,
+            "ci_hi": 0.296,
+            "agree_pct": 67.0,
+            "discord_pct": 33.0
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.307,
+            "ci_lo": 0.268,
+            "ci_hi": 0.34,
+            "agree_pct": 60.6,
+            "discord_pct": 39.4
+          },
+          "MP_vs_EP": {
+            "kappa": 0.434,
+            "ci_lo": 0.388,
+            "ci_hi": 0.483,
+            "agree_pct": 76.8,
+            "discord_pct": 23.2
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.272,
+            "ci_lo": 0.245,
+            "ci_hi": 0.301,
+            "agree_pct": 57.3,
+            "discord_pct": 42.7
+          }
+        }
+      },
+      "Affymetrix": {
+        "n": 1327,
+        "high_pct": {
+          "RS": 67.0,
+          "MP": 75.1,
+          "ROR": 38.7,
+          "EP": 82.6
+        },
+        "concordant_low_pct": 8.7,
+        "concordant_high_pct": 34.5,
+        "discordant_any_pct": 56.7,
+        "discordant_1of4_pct": 14.0,
+        "discordant_2of4_pct": 17.0,
+        "discordant_3of4_pct": 25.8,
+        "major_low_high_reversal_pct": 39.0,
+        "rs_vs_ror_strict_reversal_pct": 14.3,
+        "fleiss_kappa": 0.307,
+        "mean_pairwise_kappa": 0.342,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.454,
+          "ci_lo": 0.42,
+          "ci_hi": 0.492
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.421,
+            "ci_lo": 0.365,
+            "ci_hi": 0.483,
+            "agree_pct": 76.0,
+            "discord_pct": 24.0
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.396,
+            "ci_lo": 0.36,
+            "ci_hi": 0.431,
+            "agree_pct": 67.4,
+            "discord_pct": 32.6
+          },
+          "RS_vs_EP": {
+            "kappa": 0.409,
+            "ci_lo": 0.359,
+            "ci_hi": 0.455,
+            "agree_pct": 77.0,
+            "discord_pct": 23.0
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.279,
+            "ci_lo": 0.244,
+            "ci_hi": 0.313,
+            "agree_pct": 59.8,
+            "discord_pct": 40.2
+          },
+          "MP_vs_EP": {
+            "kappa": 0.333,
+            "ci_lo": 0.281,
+            "ci_hi": 0.378,
+            "agree_pct": 77.5,
+            "discord_pct": 22.5
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.216,
+            "ci_lo": 0.187,
+            "ci_hi": 0.24,
+            "agree_pct": 55.0,
+            "discord_pct": 45.0
+          }
+        }
+      }
+    },
+    "by_cohort_rassc": {
+      "SCAN-B": {
+        "n": 2389,
+        "high_pct": {
+          "RS": 25.3,
+          "MP": 33.3,
+          "ROR": 18.7,
+          "EP": 49.9
+        },
+        "concordant_low_pct": 43.0,
+        "concordant_high_pct": 14.9,
+        "discordant_any_pct": 42.0,
+        "discordant_1of4_pct": 24.6,
+        "discordant_2of4_pct": 9.5,
+        "discordant_3of4_pct": 8.0,
+        "major_low_high_reversal_pct": 35.2,
+        "rs_vs_ror_strict_reversal_pct": 2.6,
+        "fleiss_kappa": 0.479,
+        "mean_pairwise_kappa": 0.506,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.757,
+          "ci_lo": 0.734,
+          "ci_hi": 0.777
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.616,
+            "ci_lo": 0.58,
+            "ci_hi": 0.648,
+            "agree_pct": 84.0,
+            "discord_pct": 16.0
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.702,
+            "ci_lo": 0.666,
+            "ci_hi": 0.734,
+            "agree_pct": 89.7,
+            "discord_pct": 10.3
+          },
+          "RS_vs_EP": {
+            "kappa": 0.459,
+            "ci_lo": 0.428,
+            "ci_hi": 0.492,
+            "agree_pct": 73.0,
+            "discord_pct": 27.0
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.548,
+            "ci_lo": 0.514,
+            "ci_hi": 0.585,
+            "agree_pct": 82.1,
+            "discord_pct": 17.9
+          },
+          "MP_vs_EP": {
+            "kappa": 0.402,
+            "ci_lo": 0.366,
+            "ci_hi": 0.433,
+            "agree_pct": 70.1,
+            "discord_pct": 29.9
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.31,
+            "ci_lo": 0.282,
+            "ci_hi": 0.341,
+            "agree_pct": 65.6,
+            "discord_pct": 34.4
+          }
+        }
+      },
+      "TCGA-BRCA": {
+        "n": 579,
+        "high_pct": {
+          "RS": 32.0,
+          "MP": 36.8,
+          "ROR": 22.1,
+          "EP": 59.4
+        },
+        "concordant_low_pct": 36.3,
+        "concordant_high_pct": 17.4,
+        "discordant_any_pct": 46.3,
+        "discordant_1of4_pct": 23.0,
+        "discordant_2of4_pct": 12.4,
+        "discordant_3of4_pct": 10.9,
+        "major_low_high_reversal_pct": 36.6,
+        "rs_vs_ror_strict_reversal_pct": 3.3,
+        "fleiss_kappa": 0.462,
+        "mean_pairwise_kappa": 0.488,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.727,
+          "ci_lo": 0.683,
+          "ci_hi": 0.781
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.618,
+            "ci_lo": 0.554,
+            "ci_hi": 0.682,
+            "agree_pct": 82.7,
+            "discord_pct": 17.3
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.641,
+            "ci_lo": 0.579,
+            "ci_hi": 0.715,
+            "agree_pct": 85.7,
+            "discord_pct": 14.3
+          },
+          "RS_vs_EP": {
+            "kappa": 0.44,
+            "ci_lo": 0.383,
+            "ci_hi": 0.498,
+            "agree_pct": 70.1,
+            "discord_pct": 29.9
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.494,
+            "ci_lo": 0.413,
+            "ci_hi": 0.566,
+            "agree_pct": 78.4,
+            "discord_pct": 21.6
+          },
+          "MP_vs_EP": {
+            "kappa": 0.431,
+            "ci_lo": 0.37,
+            "ci_hi": 0.494,
+            "agree_pct": 70.1,
+            "discord_pct": 29.9
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.306,
+            "ci_lo": 0.261,
+            "ci_hi": 0.363,
+            "agree_pct": 61.7,
+            "discord_pct": 38.3
+          }
+        }
+      },
+      "METABRIC": {
+        "n": 1398,
+        "high_pct": {
+          "RS": 38.9,
+          "MP": 42.7,
+          "ROR": 19.6,
+          "EP": 53.3
+        },
+        "concordant_low_pct": 36.6,
+        "concordant_high_pct": 16.5,
+        "discordant_any_pct": 46.9,
+        "discordant_1of4_pct": 18.0,
+        "discordant_2of4_pct": 16.0,
+        "discordant_3of4_pct": 12.9,
+        "major_low_high_reversal_pct": 35.1,
+        "rs_vs_ror_strict_reversal_pct": 4.1,
+        "fleiss_kappa": 0.449,
+        "mean_pairwise_kappa": 0.461,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.666,
+          "ci_lo": 0.64,
+          "ci_hi": 0.696
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.499,
+            "ci_lo": 0.454,
+            "ci_hi": 0.547,
+            "agree_pct": 75.8,
+            "discord_pct": 24.2
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.494,
+            "ci_lo": 0.457,
+            "ci_hi": 0.539,
+            "agree_pct": 78.1,
+            "discord_pct": 21.9
+          },
+          "RS_vs_EP": {
+            "kappa": 0.536,
+            "ci_lo": 0.499,
+            "ci_hi": 0.585,
+            "agree_pct": 76.5,
+            "discord_pct": 23.5
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.424,
+            "ci_lo": 0.382,
+            "ci_hi": 0.467,
+            "agree_pct": 73.7,
+            "discord_pct": 26.3
+          },
+          "MP_vs_EP": {
+            "kappa": 0.487,
+            "ci_lo": 0.441,
+            "ci_hi": 0.532,
+            "agree_pct": 74.1,
+            "discord_pct": 25.9
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.327,
+            "ci_lo": 0.295,
+            "ci_hi": 0.368,
+            "agree_pct": 65.0,
+            "discord_pct": 35.0
+          }
+        }
+      },
+      "GSE6532": {
+        "n": 308,
+        "high_pct": {
+          "RS": 18.8,
+          "MP": 9.4,
+          "ROR": 9.7,
+          "EP": 48.1
+        },
+        "concordant_low_pct": 49.7,
+        "concordant_high_pct": 6.8,
+        "discordant_any_pct": 43.5,
+        "discordant_1of4_pct": 31.8,
+        "discordant_2of4_pct": 8.1,
+        "discordant_3of4_pct": 3.6,
+        "major_low_high_reversal_pct": 41.9,
+        "rs_vs_ror_strict_reversal_pct": 1.6,
+        "fleiss_kappa": 0.316,
+        "mean_pairwise_kappa": 0.431,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.646,
+          "ci_lo": 0.571,
+          "ci_hi": 0.709
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.566,
+            "ci_lo": 0.432,
+            "ci_hi": 0.688,
+            "agree_pct": 89.3,
+            "discord_pct": 10.7
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.609,
+            "ci_lo": 0.48,
+            "ci_hi": 0.726,
+            "agree_pct": 90.3,
+            "discord_pct": 9.7
+          },
+          "RS_vs_EP": {
+            "kappa": 0.308,
+            "ci_lo": 0.231,
+            "ci_hi": 0.399,
+            "agree_pct": 66.2,
+            "discord_pct": 33.8
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.756,
+            "ci_lo": 0.623,
+            "ci_hi": 0.86,
+            "agree_pct": 95.8,
+            "discord_pct": 4.2
+          },
+          "MP_vs_EP": {
+            "kappa": 0.175,
+            "ci_lo": 0.107,
+            "ci_hi": 0.239,
+            "agree_pct": 60.1,
+            "discord_pct": 39.9
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.169,
+            "ci_lo": 0.094,
+            "ci_hi": 0.247,
+            "agree_pct": 59.7,
+            "discord_pct": 40.3
+          }
+        }
+      },
+      "GSE3494": {
+        "n": 79,
+        "high_pct": {
+          "RS": 15.2,
+          "MP": 17.7,
+          "ROR": 8.9,
+          "EP": 34.2
+        },
+        "concordant_low_pct": 62.0,
+        "concordant_high_pct": 8.9,
+        "discordant_any_pct": 29.1,
+        "discordant_1of4_pct": 19.0,
+        "discordant_2of4_pct": 8.9,
+        "discordant_3of4_pct": 1.3,
+        "major_low_high_reversal_pct": 25.3,
+        "rs_vs_ror_strict_reversal_pct": 3.8,
+        "fleiss_kappa": 0.479,
+        "mean_pairwise_kappa": 0.515,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.617,
+          "ci_lo": 0.34,
+          "ci_hi": 0.801
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.54,
+            "ci_lo": 0.203,
+            "ci_hi": 0.771,
+            "agree_pct": 87.3,
+            "discord_pct": 12.7
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.704,
+            "ci_lo": 0.378,
+            "ci_hi": 0.916,
+            "agree_pct": 93.7,
+            "discord_pct": 6.3
+          },
+          "RS_vs_EP": {
+            "kappa": 0.383,
+            "ci_lo": 0.138,
+            "ci_hi": 0.592,
+            "agree_pct": 75.9,
+            "discord_pct": 24.1
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.622,
+            "ci_lo": 0.288,
+            "ci_hi": 0.836,
+            "agree_pct": 91.1,
+            "discord_pct": 8.9
+          },
+          "MP_vs_EP": {
+            "kappa": 0.523,
+            "ci_lo": 0.311,
+            "ci_hi": 0.708,
+            "agree_pct": 81.0,
+            "discord_pct": 19.0
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.315,
+            "ci_lo": 0.119,
+            "ci_hi": 0.525,
+            "agree_pct": 74.7,
+            "discord_pct": 25.3
+          }
+        }
+      },
+      "GSE7390": {
+        "n": 101,
+        "high_pct": {
+          "RS": 42.6,
+          "MP": 20.8,
+          "ROR": 21.8,
+          "EP": 60.4
+        },
+        "concordant_low_pct": 36.6,
+        "concordant_high_pct": 17.8,
+        "discordant_any_pct": 45.5,
+        "discordant_1of4_pct": 22.8,
+        "discordant_2of4_pct": 16.8,
+        "discordant_3of4_pct": 5.9,
+        "major_low_high_reversal_pct": 43.6,
+        "rs_vs_ror_strict_reversal_pct": 2.0,
+        "fleiss_kappa": 0.447,
+        "mean_pairwise_kappa": 0.494,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.73,
+          "ci_lo": 0.631,
+          "ci_hi": 0.809
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.48,
+            "ci_lo": 0.342,
+            "ci_hi": 0.63,
+            "agree_pct": 76.2,
+            "discord_pct": 23.8
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.546,
+            "ci_lo": 0.413,
+            "ci_hi": 0.711,
+            "agree_pct": 79.2,
+            "discord_pct": 20.8
+          },
+          "RS_vs_EP": {
+            "kappa": 0.577,
+            "ci_lo": 0.44,
+            "ci_hi": 0.707,
+            "agree_pct": 78.2,
+            "discord_pct": 21.8
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.793,
+            "ci_lo": 0.628,
+            "ci_hi": 0.919,
+            "agree_pct": 93.1,
+            "discord_pct": 6.9
+          },
+          "MP_vs_EP": {
+            "kappa": 0.258,
+            "ci_lo": 0.152,
+            "ci_hi": 0.374,
+            "agree_pct": 58.4,
+            "discord_pct": 41.6
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.309,
+            "ci_lo": 0.198,
+            "ci_hi": 0.446,
+            "agree_pct": 61.4,
+            "discord_pct": 38.6
+          }
+        }
+      },
+      "GSE25066": {
+        "n": 289,
+        "high_pct": {
+          "RS": 48.8,
+          "MP": 70.9,
+          "ROR": 33.2,
+          "EP": 68.9
+        },
+        "concordant_low_pct": 16.3,
+        "concordant_high_pct": 30.4,
+        "discordant_any_pct": 53.3,
+        "discordant_1of4_pct": 20.4,
+        "discordant_2of4_pct": 19.0,
+        "discordant_3of4_pct": 13.8,
+        "major_low_high_reversal_pct": 38.1,
+        "rs_vs_ror_strict_reversal_pct": 5.2,
+        "fleiss_kappa": 0.397,
+        "mean_pairwise_kappa": 0.419,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.658,
+          "ci_lo": 0.597,
+          "ci_hi": 0.731
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.383,
+            "ci_lo": 0.281,
+            "ci_hi": 0.477,
+            "agree_pct": 68.9,
+            "discord_pct": 31.1
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.63,
+            "ci_lo": 0.563,
+            "ci_hi": 0.725,
+            "agree_pct": 81.7,
+            "discord_pct": 18.3
+          },
+          "RS_vs_EP": {
+            "kappa": 0.479,
+            "ci_lo": 0.386,
+            "ci_hi": 0.575,
+            "agree_pct": 73.7,
+            "discord_pct": 26.3
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.302,
+            "ci_lo": 0.237,
+            "ci_hi": 0.38,
+            "agree_pct": 60.2,
+            "discord_pct": 39.8
+          },
+          "MP_vs_EP": {
+            "kappa": 0.375,
+            "ci_lo": 0.251,
+            "ci_hi": 0.483,
+            "agree_pct": 73.7,
+            "discord_pct": 26.3
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.343,
+            "ci_lo": 0.271,
+            "ci_hi": 0.425,
+            "agree_pct": 63.0,
+            "discord_pct": 37.0
+          }
+        }
+      },
+      "GSE20685": {
+        "n": 185,
+        "high_pct": {
+          "RS": 34.1,
+          "MP": 41.1,
+          "ROR": 22.7,
+          "EP": 32.4
+        },
+        "concordant_low_pct": 51.4,
+        "concordant_high_pct": 18.9,
+        "discordant_any_pct": 29.7,
+        "discordant_1of4_pct": 13.5,
+        "discordant_2of4_pct": 7.6,
+        "discordant_3of4_pct": 8.6,
+        "major_low_high_reversal_pct": 23.2,
+        "rs_vs_ror_strict_reversal_pct": 2.7,
+        "fleiss_kappa": 0.633,
+        "mean_pairwise_kappa": 0.636,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.73,
+          "ci_lo": 0.636,
+          "ci_hi": 0.803
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.645,
+            "ci_lo": 0.522,
+            "ci_hi": 0.754,
+            "agree_pct": 83.2,
+            "discord_pct": 16.8
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.647,
+            "ci_lo": 0.518,
+            "ci_hi": 0.756,
+            "agree_pct": 85.4,
+            "discord_pct": 14.6
+          },
+          "RS_vs_EP": {
+            "kappa": 0.72,
+            "ci_lo": 0.606,
+            "ci_hi": 0.825,
+            "agree_pct": 87.6,
+            "discord_pct": 12.4
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.473,
+            "ci_lo": 0.345,
+            "ci_hi": 0.597,
+            "agree_pct": 76.2,
+            "discord_pct": 23.8
+          },
+          "MP_vs_EP": {
+            "kappa": 0.654,
+            "ci_lo": 0.532,
+            "ci_hi": 0.765,
+            "agree_pct": 83.8,
+            "discord_pct": 16.2
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.679,
+            "ci_lo": 0.551,
+            "ci_hi": 0.778,
+            "agree_pct": 87.0,
+            "discord_pct": 13.0
+          }
+        }
+      },
+      "GSE17705": {
+        "n": 188,
+        "high_pct": {
+          "RS": 28.7,
+          "MP": 25.5,
+          "ROR": 11.7,
+          "EP": 50.5
+        },
+        "concordant_low_pct": 39.4,
+        "concordant_high_pct": 9.0,
+        "discordant_any_pct": 51.6,
+        "discordant_1of4_pct": 29.8,
+        "discordant_2of4_pct": 14.9,
+        "discordant_3of4_pct": 6.9,
+        "major_low_high_reversal_pct": 45.7,
+        "rs_vs_ror_strict_reversal_pct": 6.9,
+        "fleiss_kappa": 0.315,
+        "mean_pairwise_kappa": 0.348,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.499,
+          "ci_lo": 0.386,
+          "ci_hi": 0.611
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.382,
+            "ci_lo": 0.241,
+            "ci_hi": 0.527,
+            "agree_pct": 75.5,
+            "discord_pct": 24.5
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.432,
+            "ci_lo": 0.308,
+            "ci_hi": 0.574,
+            "agree_pct": 80.9,
+            "discord_pct": 19.1
+          },
+          "RS_vs_EP": {
+            "kappa": 0.375,
+            "ci_lo": 0.247,
+            "ci_hi": 0.495,
+            "agree_pct": 68.6,
+            "discord_pct": 31.4
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.421,
+            "ci_lo": 0.295,
+            "ci_hi": 0.563,
+            "agree_pct": 81.9,
+            "discord_pct": 18.1
+          },
+          "MP_vs_EP": {
+            "kappa": 0.249,
+            "ci_lo": 0.126,
+            "ci_hi": 0.356,
+            "agree_pct": 62.2,
+            "discord_pct": 37.8
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.23,
+            "ci_lo": 0.152,
+            "ci_hi": 0.314,
+            "agree_pct": 61.2,
+            "discord_pct": 38.8
+          }
+        }
+      },
+      "GSE2034": {
+        "n": 177,
+        "high_pct": {
+          "RS": 44.1,
+          "MP": 58.2,
+          "ROR": 23.7,
+          "EP": 61.0
+        },
+        "concordant_low_pct": 26.0,
+        "concordant_high_pct": 22.0,
+        "discordant_any_pct": 52.0,
+        "discordant_1of4_pct": 20.9,
+        "discordant_2of4_pct": 15.3,
+        "discordant_3of4_pct": 15.8,
+        "major_low_high_reversal_pct": 36.7,
+        "rs_vs_ror_strict_reversal_pct": 3.4,
+        "fleiss_kappa": 0.427,
+        "mean_pairwise_kappa": 0.448,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.691,
+          "ci_lo": 0.609,
+          "ci_hi": 0.769
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.523,
+            "ci_lo": 0.402,
+            "ci_hi": 0.632,
+            "agree_pct": 75.7,
+            "discord_pct": 24.3
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.542,
+            "ci_lo": 0.442,
+            "ci_hi": 0.655,
+            "agree_pct": 78.5,
+            "discord_pct": 21.5
+          },
+          "RS_vs_EP": {
+            "kappa": 0.471,
+            "ci_lo": 0.351,
+            "ci_hi": 0.575,
+            "agree_pct": 72.9,
+            "discord_pct": 27.1
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.324,
+            "ci_lo": 0.235,
+            "ci_hi": 0.432,
+            "agree_pct": 63.3,
+            "discord_pct": 36.7
+          },
+          "MP_vs_EP": {
+            "kappa": 0.496,
+            "ci_lo": 0.332,
+            "ci_hi": 0.607,
+            "agree_pct": 75.7,
+            "discord_pct": 24.3
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.332,
+            "ci_lo": 0.247,
+            "ci_hi": 0.439,
+            "agree_pct": 62.7,
+            "discord_pct": 37.3
+          }
+        }
+      }
+    },
+    "by_cohort_naive": {
+      "SCAN-B": {
+        "n": 2389,
+        "high_pct": {
+          "RS": 56.3,
+          "MP": 62.7,
+          "ROR": 40.9,
+          "EP": 87.2
+        },
+        "concordant_low_pct": 8.2,
+        "concordant_high_pct": 34.6,
+        "discordant_any_pct": 57.2,
+        "discordant_1of4_pct": 22.9,
+        "discordant_2of4_pct": 17.2,
+        "discordant_3of4_pct": 17.1,
+        "major_low_high_reversal_pct": 45.8,
+        "rs_vs_ror_strict_reversal_pct": 10.0,
+        "fleiss_kappa": 0.334,
+        "mean_pairwise_kappa": 0.356,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.561,
+          "ci_lo": 0.534,
+          "ci_hi": 0.587
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.511,
+            "ci_lo": 0.475,
+            "ci_hi": 0.545,
+            "agree_pct": 76.3,
+            "discord_pct": 23.7
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.536,
+            "ci_lo": 0.503,
+            "ci_hi": 0.564,
+            "agree_pct": 76.3,
+            "discord_pct": 23.7
+          },
+          "RS_vs_EP": {
+            "kappa": 0.27,
+            "ci_lo": 0.239,
+            "ci_hi": 0.303,
+            "agree_pct": 66.9,
+            "discord_pct": 33.1
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.455,
+            "ci_lo": 0.427,
+            "ci_hi": 0.481,
+            "agree_pct": 71.5,
+            "discord_pct": 28.5
+          },
+          "MP_vs_EP": {
+            "kappa": 0.202,
+            "ci_lo": 0.164,
+            "ci_hi": 0.24,
+            "agree_pct": 67.6,
+            "discord_pct": 32.4
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.166,
+            "ci_lo": 0.143,
+            "ci_hi": 0.19,
+            "agree_pct": 52.7,
+            "discord_pct": 47.3
+          }
+        }
+      },
+      "TCGA-BRCA": {
+        "n": 579,
+        "high_pct": {
+          "RS": 66.5,
+          "MP": 58.4,
+          "ROR": 40.1,
+          "EP": 80.1
+        },
+        "concordant_low_pct": 15.7,
+        "concordant_high_pct": 35.1,
+        "discordant_any_pct": 49.2,
+        "discordant_1of4_pct": 13.8,
+        "discordant_2of4_pct": 15.2,
+        "discordant_3of4_pct": 20.2,
+        "major_low_high_reversal_pct": 37.1,
+        "rs_vs_ror_strict_reversal_pct": 13.5,
+        "fleiss_kappa": 0.428,
+        "mean_pairwise_kappa": 0.453,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.495,
+          "ci_lo": 0.438,
+          "ci_hi": 0.558
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.565,
+            "ci_lo": 0.505,
+            "ci_hi": 0.625,
+            "agree_pct": 79.4,
+            "discord_pct": 20.6
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.433,
+            "ci_lo": 0.377,
+            "ci_hi": 0.498,
+            "agree_pct": 69.8,
+            "discord_pct": 30.2
+          },
+          "RS_vs_EP": {
+            "kappa": 0.582,
+            "ci_lo": 0.507,
+            "ci_hi": 0.647,
+            "agree_pct": 83.2,
+            "discord_pct": 16.8
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.485,
+            "ci_lo": 0.418,
+            "ci_hi": 0.557,
+            "agree_pct": 73.4,
+            "discord_pct": 26.6
+          },
+          "MP_vs_EP": {
+            "kappa": 0.393,
+            "ci_lo": 0.317,
+            "ci_hi": 0.454,
+            "agree_pct": 72.7,
+            "discord_pct": 27.3
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.26,
+            "ci_lo": 0.214,
+            "ci_hi": 0.306,
+            "agree_pct": 58.5,
+            "discord_pct": 41.5
+          }
+        }
+      },
+      "METABRIC": {
+        "n": 1398,
+        "high_pct": {
+          "RS": 63.1,
+          "MP": 69.0,
+          "ROR": 32.0,
+          "EP": 74.0
+        },
+        "concordant_low_pct": 9.7,
+        "concordant_high_pct": 26.3,
+        "discordant_any_pct": 64.0,
+        "discordant_1of4_pct": 17.7,
+        "discordant_2of4_pct": 23.7,
+        "discordant_3of4_pct": 22.6,
+        "major_low_high_reversal_pct": 44.5,
+        "rs_vs_ror_strict_reversal_pct": 19.7,
+        "fleiss_kappa": 0.254,
+        "mean_pairwise_kappa": 0.283,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.264,
+          "ci_lo": 0.223,
+          "ci_hi": 0.299
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.184,
+            "ci_lo": 0.126,
+            "ci_hi": 0.242,
+            "agree_pct": 63.2,
+            "discord_pct": 36.8
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.256,
+            "ci_lo": 0.21,
+            "ci_hi": 0.296,
+            "agree_pct": 59.3,
+            "discord_pct": 40.7
+          },
+          "RS_vs_EP": {
+            "kappa": 0.244,
+            "ci_lo": 0.194,
+            "ci_hi": 0.296,
+            "agree_pct": 67.0,
+            "discord_pct": 33.0
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.307,
+            "ci_lo": 0.268,
+            "ci_hi": 0.34,
+            "agree_pct": 60.6,
+            "discord_pct": 39.4
+          },
+          "MP_vs_EP": {
+            "kappa": 0.434,
+            "ci_lo": 0.388,
+            "ci_hi": 0.483,
+            "agree_pct": 76.8,
+            "discord_pct": 23.2
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.272,
+            "ci_lo": 0.245,
+            "ci_hi": 0.301,
+            "agree_pct": 57.3,
+            "discord_pct": 42.7
+          }
+        }
+      },
+      "GSE6532": {
+        "n": 308,
+        "high_pct": {
+          "RS": 65.3,
+          "MP": 80.8,
+          "ROR": 43.5,
+          "EP": 89.6
+        },
+        "concordant_low_pct": 2.6,
+        "concordant_high_pct": 36.4,
+        "discordant_any_pct": 61.0,
+        "discordant_1of4_pct": 15.3,
+        "discordant_2of4_pct": 18.8,
+        "discordant_3of4_pct": 26.9,
+        "major_low_high_reversal_pct": 39.6,
+        "rs_vs_ror_strict_reversal_pct": 14.3,
+        "fleiss_kappa": 0.202,
+        "mean_pairwise_kappa": 0.232,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.391,
+          "ci_lo": 0.284,
+          "ci_hi": 0.482
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.264,
+            "ci_lo": 0.15,
+            "ci_hi": 0.381,
+            "agree_pct": 70.1,
+            "discord_pct": 29.9
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.369,
+            "ci_lo": 0.273,
+            "ci_hi": 0.456,
+            "agree_pct": 67.2,
+            "discord_pct": 32.8
+          },
+          "RS_vs_EP": {
+            "kappa": 0.221,
+            "ci_lo": 0.12,
+            "ci_hi": 0.314,
+            "agree_pct": 70.5,
+            "discord_pct": 29.5
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.249,
+            "ci_lo": 0.175,
+            "ci_hi": 0.326,
+            "agree_pct": 59.4,
+            "discord_pct": 40.6
+          },
+          "MP_vs_EP": {
+            "kappa": 0.149,
+            "ci_lo": 0.02,
+            "ci_hi": 0.285,
+            "agree_pct": 78.2,
+            "discord_pct": 21.8
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.14,
+            "ci_lo": 0.093,
+            "ci_hi": 0.199,
+            "agree_pct": 52.6,
+            "discord_pct": 47.4
+          }
+        }
+      },
+      "GSE3494": {
+        "n": 79,
+        "high_pct": {
+          "RS": 40.5,
+          "MP": 70.9,
+          "ROR": 29.1,
+          "EP": 72.2
+        },
+        "concordant_low_pct": 13.9,
+        "concordant_high_pct": 19.0,
+        "discordant_any_pct": 67.1,
+        "discordant_1of4_pct": 21.5,
+        "discordant_2of4_pct": 21.5,
+        "discordant_3of4_pct": 24.1,
+        "major_low_high_reversal_pct": 53.2,
+        "rs_vs_ror_strict_reversal_pct": 15.2,
+        "fleiss_kappa": 0.254,
+        "mean_pairwise_kappa": 0.296,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.336,
+          "ci_lo": 0.154,
+          "ci_hi": 0.514
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.249,
+            "ci_lo": 0.1,
+            "ci_hi": 0.429,
+            "agree_pct": 59.5,
+            "discord_pct": 40.5
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.423,
+            "ci_lo": 0.22,
+            "ci_hi": 0.603,
+            "agree_pct": 73.4,
+            "discord_pct": 26.6
+          },
+          "RS_vs_EP": {
+            "kappa": 0.323,
+            "ci_lo": 0.168,
+            "ci_hi": 0.493,
+            "agree_pct": 63.3,
+            "discord_pct": 36.7
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.202,
+            "ci_lo": 0.086,
+            "ci_hi": 0.359,
+            "agree_pct": 53.2,
+            "discord_pct": 46.8
+          },
+          "MP_vs_EP": {
+            "kappa": 0.348,
+            "ci_lo": 0.137,
+            "ci_hi": 0.581,
+            "agree_pct": 73.4,
+            "discord_pct": 26.6
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.231,
+            "ci_lo": 0.113,
+            "ci_hi": 0.366,
+            "agree_pct": 54.4,
+            "discord_pct": 45.6
+          }
+        }
+      },
+      "GSE7390": {
+        "n": 101,
+        "high_pct": {
+          "RS": 57.4,
+          "MP": 66.3,
+          "ROR": 31.7,
+          "EP": 77.2
+        },
+        "concordant_low_pct": 11.9,
+        "concordant_high_pct": 29.7,
+        "discordant_any_pct": 58.4,
+        "discordant_1of4_pct": 23.8,
+        "discordant_2of4_pct": 13.9,
+        "discordant_3of4_pct": 20.8,
+        "major_low_high_reversal_pct": 40.6,
+        "rs_vs_ror_strict_reversal_pct": 8.9,
+        "fleiss_kappa": 0.352,
+        "mean_pairwise_kappa": 0.379,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.588,
+          "ci_lo": 0.461,
+          "ci_hi": 0.707
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.605,
+            "ci_lo": 0.445,
+            "ci_hi": 0.753,
+            "agree_pct": 81.2,
+            "discord_pct": 18.8
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.474,
+            "ci_lo": 0.337,
+            "ci_hi": 0.62,
+            "agree_pct": 72.3,
+            "discord_pct": 27.7
+          },
+          "RS_vs_EP": {
+            "kappa": 0.44,
+            "ci_lo": 0.289,
+            "ci_hi": 0.606,
+            "agree_pct": 74.3,
+            "discord_pct": 25.7
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.346,
+            "ci_lo": 0.221,
+            "ci_hi": 0.506,
+            "agree_pct": 63.4,
+            "discord_pct": 36.6
+          },
+          "MP_vs_EP": {
+            "kappa": 0.205,
+            "ci_lo": 0.013,
+            "ci_hi": 0.397,
+            "agree_pct": 67.3,
+            "discord_pct": 32.7
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.208,
+            "ci_lo": 0.113,
+            "ci_hi": 0.319,
+            "agree_pct": 52.5,
+            "discord_pct": 47.5
+          }
+        }
+      },
+      "GSE25066": {
+        "n": 289,
+        "high_pct": {
+          "RS": 81.7,
+          "MP": 78.2,
+          "ROR": 37.0,
+          "EP": 79.6
+        },
+        "concordant_low_pct": 8.3,
+        "concordant_high_pct": 34.6,
+        "discordant_any_pct": 57.1,
+        "discordant_1of4_pct": 8.7,
+        "discordant_2of4_pct": 15.9,
+        "discordant_3of4_pct": 32.5,
+        "major_low_high_reversal_pct": 37.4,
+        "rs_vs_ror_strict_reversal_pct": 20.4,
+        "fleiss_kappa": 0.269,
+        "mean_pairwise_kappa": 0.34,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.315,
+          "ci_lo": 0.244,
+          "ci_hi": 0.387
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.376,
+            "ci_lo": 0.246,
+            "ci_hi": 0.502,
+            "agree_pct": 79.9,
+            "discord_pct": 20.1
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.233,
+            "ci_lo": 0.177,
+            "ci_hi": 0.29,
+            "agree_pct": 55.4,
+            "discord_pct": 44.6
+          },
+          "RS_vs_EP": {
+            "kappa": 0.668,
+            "ci_lo": 0.556,
+            "ci_hi": 0.782,
+            "agree_pct": 89.6,
+            "discord_pct": 10.4
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.209,
+            "ci_lo": 0.141,
+            "ci_hi": 0.285,
+            "agree_pct": 54.7,
+            "discord_pct": 45.3
+          },
+          "MP_vs_EP": {
+            "kappa": 0.314,
+            "ci_lo": 0.168,
+            "ci_hi": 0.419,
+            "agree_pct": 77.2,
+            "discord_pct": 22.8
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.238,
+            "ci_lo": 0.183,
+            "ci_hi": 0.307,
+            "agree_pct": 56.1,
+            "discord_pct": 43.9
+          }
+        }
+      },
+      "GSE20685": {
+        "n": 185,
+        "high_pct": {
+          "RS": 46.5,
+          "MP": 61.6,
+          "ROR": 30.8,
+          "EP": 78.4
+        },
+        "concordant_low_pct": 15.7,
+        "concordant_high_pct": 28.6,
+        "discordant_any_pct": 55.7,
+        "discordant_1of4_pct": 24.3,
+        "discordant_2of4_pct": 15.7,
+        "discordant_3of4_pct": 15.7,
+        "major_low_high_reversal_pct": 42.7,
+        "rs_vs_ror_strict_reversal_pct": 5.4,
+        "fleiss_kappa": 0.386,
+        "mean_pairwise_kappa": 0.418,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.727,
+          "ci_lo": 0.638,
+          "ci_hi": 0.802
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.553,
+            "ci_lo": 0.444,
+            "ci_hi": 0.663,
+            "agree_pct": 77.3,
+            "discord_pct": 22.7
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.656,
+            "ci_lo": 0.549,
+            "ci_hi": 0.755,
+            "agree_pct": 83.2,
+            "discord_pct": 16.8
+          },
+          "RS_vs_EP": {
+            "kappa": 0.366,
+            "ci_lo": 0.271,
+            "ci_hi": 0.465,
+            "agree_pct": 67.0,
+            "discord_pct": 33.0
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.375,
+            "ci_lo": 0.274,
+            "ci_hi": 0.46,
+            "agree_pct": 65.9,
+            "discord_pct": 34.1
+          },
+          "MP_vs_EP": {
+            "kappa": 0.34,
+            "ci_lo": 0.22,
+            "ci_hi": 0.476,
+            "agree_pct": 71.4,
+            "discord_pct": 28.6
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.219,
+            "ci_lo": 0.145,
+            "ci_hi": 0.29,
+            "agree_pct": 52.4,
+            "discord_pct": 47.6
+          }
+        }
+      },
+      "GSE17705": {
+        "n": 188,
+        "high_pct": {
+          "RS": 85.1,
+          "MP": 86.2,
+          "ROR": 42.6,
+          "EP": 89.4
+        },
+        "concordant_low_pct": 1.6,
+        "concordant_high_pct": 39.9,
+        "discordant_any_pct": 58.5,
+        "discordant_1of4_pct": 5.9,
+        "discordant_2of4_pct": 20.2,
+        "discordant_3of4_pct": 32.4,
+        "major_low_high_reversal_pct": 37.2,
+        "rs_vs_ror_strict_reversal_pct": 22.3,
+        "fleiss_kappa": 0.111,
+        "mean_pairwise_kappa": 0.168,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.187,
+          "ci_lo": 0.108,
+          "ci_hi": 0.278
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.049,
+            "ci_lo": -0.09,
+            "ci_hi": 0.222,
+            "agree_pct": 76.6,
+            "discord_pct": 23.4
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.191,
+            "ci_lo": 0.117,
+            "ci_hi": 0.253,
+            "agree_pct": 55.3,
+            "discord_pct": 44.7
+          },
+          "RS_vs_EP": {
+            "kappa": 0.144,
+            "ci_lo": -0.025,
+            "ci_hi": 0.325,
+            "agree_pct": 80.9,
+            "discord_pct": 19.1
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.174,
+            "ci_lo": 0.088,
+            "ci_hi": 0.262,
+            "agree_pct": 54.3,
+            "discord_pct": 45.7
+          },
+          "MP_vs_EP": {
+            "kappa": 0.308,
+            "ci_lo": 0.11,
+            "ci_hi": 0.535,
+            "agree_pct": 85.1,
+            "discord_pct": 14.9
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.143,
+            "ci_lo": 0.082,
+            "ci_hi": 0.214,
+            "agree_pct": 52.1,
+            "discord_pct": 47.9
+          }
+        }
+      },
+      "GSE2034": {
+        "n": 177,
+        "high_pct": {
+          "RS": 65.5,
+          "MP": 68.9,
+          "ROR": 45.2,
+          "EP": 80.2
+        },
+        "concordant_low_pct": 16.4,
+        "concordant_high_pct": 41.2,
+        "discordant_any_pct": 42.4,
+        "discordant_1of4_pct": 9.6,
+        "discordant_2of4_pct": 13.0,
+        "discordant_3of4_pct": 19.8,
+        "major_low_high_reversal_pct": 31.1,
+        "rs_vs_ror_strict_reversal_pct": 7.9,
+        "fleiss_kappa": 0.487,
+        "mean_pairwise_kappa": 0.506,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.625,
+          "ci_lo": 0.52,
+          "ci_hi": 0.726
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.59,
+            "ci_lo": 0.459,
+            "ci_hi": 0.725,
+            "agree_pct": 81.9,
+            "discord_pct": 18.1
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.583,
+            "ci_lo": 0.474,
+            "ci_hi": 0.697,
+            "agree_pct": 78.5,
+            "discord_pct": 21.5
+          },
+          "RS_vs_EP": {
+            "kappa": 0.555,
+            "ci_lo": 0.405,
+            "ci_hi": 0.684,
+            "agree_pct": 81.9,
+            "discord_pct": 18.1
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.411,
+            "ci_lo": 0.301,
+            "ci_hi": 0.538,
+            "agree_pct": 69.5,
+            "discord_pct": 30.5
+          },
+          "MP_vs_EP": {
+            "kappa": 0.56,
+            "ci_lo": 0.416,
+            "ci_hi": 0.684,
+            "agree_pct": 83.1,
+            "discord_pct": 16.9
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.338,
+            "ci_lo": 0.243,
+            "ci_hi": 0.444,
+            "agree_pct": 65.0,
+            "discord_pct": 35.0
+          }
+        }
+      }
+    },
+    "by_clinical_strata_rassc": {
+      "pN0": {
+        "n": 3300,
+        "high_pct": {
+          "RS": 28.2,
+          "MP": 33.3,
+          "ROR": 17.3,
+          "EP": 49.0
+        },
+        "concordant_low_pct": 42.9,
+        "concordant_high_pct": 14.0,
+        "discordant_any_pct": 43.1,
+        "discordant_1of4_pct": 23.1,
+        "discordant_2of4_pct": 11.4,
+        "discordant_3of4_pct": 8.7,
+        "major_low_high_reversal_pct": 35.8,
+        "rs_vs_ror_strict_reversal_pct": 3.2,
+        "fleiss_kappa": 0.461,
+        "mean_pairwise_kappa": 0.481,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.71,
+          "ci_lo": 0.69,
+          "ci_hi": 0.73
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.576,
+            "ci_lo": 0.546,
+            "ci_hi": 0.602,
+            "agree_pct": 81.9,
+            "discord_pct": 18.1
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.613,
+            "ci_lo": 0.585,
+            "ci_hi": 0.643,
+            "agree_pct": 86.2,
+            "discord_pct": 13.8
+          },
+          "RS_vs_EP": {
+            "kappa": 0.471,
+            "ci_lo": 0.447,
+            "ci_hi": 0.497,
+            "agree_pct": 73.8,
+            "discord_pct": 26.2
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.501,
+            "ci_lo": 0.473,
+            "ci_hi": 0.528,
+            "agree_pct": 80.5,
+            "discord_pct": 19.5
+          },
+          "MP_vs_EP": {
+            "kappa": 0.412,
+            "ci_lo": 0.388,
+            "ci_hi": 0.441,
+            "agree_pct": 70.8,
+            "discord_pct": 29.2
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.315,
+            "ci_lo": 0.292,
+            "ci_hi": 0.337,
+            "agree_pct": 66.2,
+            "discord_pct": 33.8
+          }
+        }
+      },
+      "pN1_pos": {
+        "n": 2264,
+        "high_pct": {
+          "RS": 36.0,
+          "MP": 42.4,
+          "ROR": 22.9,
+          "EP": 57.3
+        },
+        "concordant_low_pct": 34.6,
+        "concordant_high_pct": 19.2,
+        "discordant_any_pct": 46.2,
+        "discordant_1of4_pct": 21.6,
+        "discordant_2of4_pct": 13.5,
+        "discordant_3of4_pct": 11.2,
+        "major_low_high_reversal_pct": 35.6,
+        "rs_vs_ror_strict_reversal_pct": 3.3,
+        "fleiss_kappa": 0.47,
+        "mean_pairwise_kappa": 0.487,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.718,
+          "ci_lo": 0.691,
+          "ci_hi": 0.741
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.56,
+            "ci_lo": 0.523,
+            "ci_hi": 0.597,
+            "agree_pct": 78.9,
+            "discord_pct": 21.1
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.616,
+            "ci_lo": 0.585,
+            "ci_hi": 0.648,
+            "agree_pct": 83.7,
+            "discord_pct": 16.3
+          },
+          "RS_vs_EP": {
+            "kappa": 0.491,
+            "ci_lo": 0.458,
+            "ci_hi": 0.523,
+            "agree_pct": 73.5,
+            "discord_pct": 26.5
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.486,
+            "ci_lo": 0.452,
+            "ci_hi": 0.519,
+            "agree_pct": 76.4,
+            "discord_pct": 23.6
+          },
+          "MP_vs_EP": {
+            "kappa": 0.444,
+            "ci_lo": 0.404,
+            "ci_hi": 0.479,
+            "agree_pct": 71.6,
+            "discord_pct": 28.4
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.326,
+            "ci_lo": 0.299,
+            "ci_hi": 0.359,
+            "agree_pct": 63.6,
+            "discord_pct": 36.4
+          }
+        }
+      },
+      "Age_le50": {
+        "n": 1298,
+        "high_pct": {
+          "RS": 36.0,
+          "MP": 44.1,
+          "ROR": 22.7,
+          "EP": 55.9
+        },
+        "concordant_low_pct": 35.0,
+        "concordant_high_pct": 20.3,
+        "discordant_any_pct": 44.7,
+        "discordant_1of4_pct": 21.9,
+        "discordant_2of4_pct": 12.9,
+        "discordant_3of4_pct": 9.9,
+        "major_low_high_reversal_pct": 35.3,
+        "rs_vs_ror_strict_reversal_pct": 3.6,
+        "fleiss_kappa": 0.488,
+        "mean_pairwise_kappa": 0.504,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.744,
+          "ci_lo": 0.714,
+          "ci_hi": 0.771
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.573,
+            "ci_lo": 0.528,
+            "ci_hi": 0.615,
+            "agree_pct": 79.4,
+            "discord_pct": 20.6
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.64,
+            "ci_lo": 0.593,
+            "ci_hi": 0.679,
+            "agree_pct": 84.7,
+            "discord_pct": 15.3
+          },
+          "RS_vs_EP": {
+            "kappa": 0.52,
+            "ci_lo": 0.473,
+            "ci_hi": 0.559,
+            "agree_pct": 75.2,
+            "discord_pct": 24.8
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.486,
+            "ci_lo": 0.435,
+            "ci_hi": 0.536,
+            "agree_pct": 76.0,
+            "discord_pct": 24.0
+          },
+          "MP_vs_EP": {
+            "kappa": 0.45,
+            "ci_lo": 0.402,
+            "ci_hi": 0.495,
+            "agree_pct": 72.1,
+            "discord_pct": 27.9
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.354,
+            "ci_lo": 0.318,
+            "ci_hi": 0.392,
+            "agree_pct": 65.6,
+            "discord_pct": 34.4
+          }
+        }
+      },
+      "Age_gt50": {
+        "n": 4207,
+        "high_pct": {
+          "RS": 30.0,
+          "MP": 35.2,
+          "ROR": 18.8,
+          "EP": 51.3
+        },
+        "concordant_low_pct": 41.0,
+        "concordant_high_pct": 15.0,
+        "discordant_any_pct": 44.0,
+        "discordant_1of4_pct": 22.5,
+        "discordant_2of4_pct": 11.9,
+        "discordant_3of4_pct": 9.7,
+        "major_low_high_reversal_pct": 35.5,
+        "rs_vs_ror_strict_reversal_pct": 3.0,
+        "fleiss_kappa": 0.464,
+        "mean_pairwise_kappa": 0.484,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.712,
+          "ci_lo": 0.694,
+          "ci_hi": 0.729
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.577,
+            "ci_lo": 0.552,
+            "ci_hi": 0.599,
+            "agree_pct": 81.3,
+            "discord_pct": 18.7
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.613,
+            "ci_lo": 0.585,
+            "ci_hi": 0.637,
+            "agree_pct": 85.5,
+            "discord_pct": 14.5
+          },
+          "RS_vs_EP": {
+            "kappa": 0.475,
+            "ci_lo": 0.45,
+            "ci_hi": 0.502,
+            "agree_pct": 73.4,
+            "discord_pct": 26.6
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.5,
+            "ci_lo": 0.474,
+            "ci_hi": 0.523,
+            "agree_pct": 79.6,
+            "discord_pct": 20.4
+          },
+          "MP_vs_EP": {
+            "kappa": 0.426,
+            "ci_lo": 0.402,
+            "ci_hi": 0.454,
+            "agree_pct": 71.1,
+            "discord_pct": 28.9
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.313,
+            "ci_lo": 0.293,
+            "ci_hi": 0.335,
+            "agree_pct": 65.1,
+            "discord_pct": 34.9
+          }
+        }
+      },
+      "Pure_ET_only": {
+        "n": 2810,
+        "high_pct": {
+          "RS": 25.6,
+          "MP": 29.8,
+          "ROR": 14.6,
+          "EP": 47.8
+        },
+        "concordant_low_pct": 44.3,
+        "concordant_high_pct": 11.1,
+        "discordant_any_pct": 44.6,
+        "discordant_1of4_pct": 24.0,
+        "discordant_2of4_pct": 12.5,
+        "discordant_3of4_pct": 8.1,
+        "major_low_high_reversal_pct": 37.3,
+        "rs_vs_ror_strict_reversal_pct": 3.2,
+        "fleiss_kappa": 0.413,
+        "mean_pairwise_kappa": 0.439,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.679,
+          "ci_lo": 0.652,
+          "ci_hi": 0.704
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.521,
+            "ci_lo": 0.489,
+            "ci_hi": 0.555,
+            "agree_pct": 80.8,
+            "discord_pct": 19.2
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.568,
+            "ci_lo": 0.528,
+            "ci_hi": 0.6,
+            "agree_pct": 85.9,
+            "discord_pct": 14.1
+          },
+          "RS_vs_EP": {
+            "kappa": 0.441,
+            "ci_lo": 0.411,
+            "ci_hi": 0.47,
+            "agree_pct": 72.6,
+            "discord_pct": 27.4
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.47,
+            "ci_lo": 0.438,
+            "ci_hi": 0.507,
+            "agree_pct": 81.1,
+            "discord_pct": 18.9
+          },
+          "MP_vs_EP": {
+            "kappa": 0.367,
+            "ci_lo": 0.33,
+            "ci_hi": 0.404,
+            "agree_pct": 68.9,
+            "discord_pct": 31.1
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.265,
+            "ci_lo": 0.239,
+            "ci_hi": 0.291,
+            "agree_pct": 64.4,
+            "discord_pct": 35.6
+          }
+        }
+      },
+      "Chemo_ET": {
+        "n": 1196,
+        "high_pct": {
+          "RS": 45.1,
+          "MP": 59.2,
+          "ROR": 33.0,
+          "EP": 65.2
+        },
+        "concordant_low_pct": 24.1,
+        "concordant_high_pct": 29.4,
+        "discordant_any_pct": 46.5,
+        "discordant_1of4_pct": 20.7,
+        "discordant_2of4_pct": 13.4,
+        "discordant_3of4_pct": 12.5,
+        "major_low_high_reversal_pct": 34.5,
+        "rs_vs_ror_strict_reversal_pct": 3.7,
+        "fleiss_kappa": 0.49,
+        "mean_pairwise_kappa": 0.504,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.735,
+          "ci_lo": 0.705,
+          "ci_hi": 0.763
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.548,
+            "ci_lo": 0.5,
+            "ci_hi": 0.585,
+            "agree_pct": 77.0,
+            "discord_pct": 23.0
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.671,
+            "ci_lo": 0.629,
+            "ci_hi": 0.711,
+            "agree_pct": 84.1,
+            "discord_pct": 15.9
+          },
+          "RS_vs_EP": {
+            "kappa": 0.502,
+            "ci_lo": 0.455,
+            "ci_hi": 0.544,
+            "agree_pct": 74.3,
+            "discord_pct": 25.7
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.473,
+            "ci_lo": 0.428,
+            "ci_hi": 0.509,
+            "agree_pct": 72.0,
+            "discord_pct": 28.0
+          },
+          "MP_vs_EP": {
+            "kappa": 0.461,
+            "ci_lo": 0.403,
+            "ci_hi": 0.51,
+            "agree_pct": 74.6,
+            "discord_pct": 25.4
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.368,
+            "ci_lo": 0.33,
+            "ci_hi": 0.407,
+            "agree_pct": 65.1,
+            "discord_pct": 34.9
+          }
+        }
+      },
+      "East_Asia_Taiwan": {
+        "n": 185,
+        "high_pct": {
+          "RS": 34.1,
+          "MP": 41.1,
+          "ROR": 22.7,
+          "EP": 32.4
+        },
+        "concordant_low_pct": 51.4,
+        "concordant_high_pct": 18.9,
+        "discordant_any_pct": 29.7,
+        "discordant_1of4_pct": 13.5,
+        "discordant_2of4_pct": 7.6,
+        "discordant_3of4_pct": 8.6,
+        "major_low_high_reversal_pct": 23.2,
+        "rs_vs_ror_strict_reversal_pct": 2.7,
+        "fleiss_kappa": 0.633,
+        "mean_pairwise_kappa": 0.636,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.73,
+          "ci_lo": 0.636,
+          "ci_hi": 0.803
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.645,
+            "ci_lo": 0.522,
+            "ci_hi": 0.754,
+            "agree_pct": 83.2,
+            "discord_pct": 16.8
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.647,
+            "ci_lo": 0.518,
+            "ci_hi": 0.756,
+            "agree_pct": 85.4,
+            "discord_pct": 14.6
+          },
+          "RS_vs_EP": {
+            "kappa": 0.72,
+            "ci_lo": 0.606,
+            "ci_hi": 0.825,
+            "agree_pct": 87.6,
+            "discord_pct": 12.4
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.473,
+            "ci_lo": 0.345,
+            "ci_hi": 0.597,
+            "agree_pct": 76.2,
+            "discord_pct": 23.8
+          },
+          "MP_vs_EP": {
+            "kappa": 0.654,
+            "ci_lo": 0.532,
+            "ci_hi": 0.765,
+            "agree_pct": 83.8,
+            "discord_pct": 16.2
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.679,
+            "ci_lo": 0.551,
+            "ci_hi": 0.778,
+            "agree_pct": 87.0,
+            "discord_pct": 13.0
+          }
+        }
+      },
+      "Western_Cohorts": {
+        "n": 5508,
+        "high_pct": {
+          "RS": 31.2,
+          "MP": 36.8,
+          "ROR": 19.4,
+          "EP": 53.0
+        },
+        "concordant_low_pct": 39.1,
+        "concordant_high_pct": 15.9,
+        "discordant_any_pct": 44.9,
+        "discordant_1of4_pct": 22.9,
+        "discordant_2of4_pct": 12.4,
+        "discordant_3of4_pct": 9.7,
+        "major_low_high_reversal_pct": 36.2,
+        "rs_vs_ror_strict_reversal_pct": 3.3,
+        "fleiss_kappa": 0.462,
+        "mean_pairwise_kappa": 0.482,
+        "rs_vs_ror_3tier_weighted_kappa": {
+          "kappa": 0.713,
+          "ci_lo": 0.697,
+          "ci_hi": 0.727
+        },
+        "pairwise": {
+          "RS_vs_MP": {
+            "kappa": 0.569,
+            "ci_lo": 0.546,
+            "ci_hi": 0.59,
+            "agree_pct": 80.6,
+            "discord_pct": 19.4
+          },
+          "RS_vs_ROR": {
+            "kappa": 0.614,
+            "ci_lo": 0.591,
+            "ci_hi": 0.633,
+            "agree_pct": 85.1,
+            "discord_pct": 14.9
+          },
+          "RS_vs_EP": {
+            "kappa": 0.476,
+            "ci_lo": 0.457,
+            "ci_hi": 0.498,
+            "agree_pct": 73.2,
+            "discord_pct": 26.8
+          },
+          "MP_vs_ROR": {
+            "kappa": 0.497,
+            "ci_lo": 0.474,
+            "ci_hi": 0.518,
+            "agree_pct": 78.9,
+            "discord_pct": 21.1
+          },
+          "MP_vs_EP": {
+            "kappa": 0.421,
+            "ci_lo": 0.399,
+            "ci_hi": 0.441,
+            "agree_pct": 70.6,
+            "discord_pct": 29.4
+          },
+          "ROR_vs_EP": {
+            "kappa": 0.312,
+            "ci_lo": 0.294,
+            "ci_hi": 0.33,
+            "agree_pct": 64.4,
+            "discord_pct": 35.6
+          }
+        }
+      }
+    },
+    "continuous_spearman_matrix": {
+      "rs_score": {
+        "rs_score": 1.0,
+        "mp_score": 0.654,
+        "ror_score": 0.723,
+        "ep_score": 0.716
+      },
+      "mp_score": {
+        "rs_score": 0.654,
+        "mp_score": 1.0,
+        "ror_score": 0.746,
+        "ep_score": 0.607
+      },
+      "ror_score": {
+        "rs_score": 0.723,
+        "mp_score": 0.746,
+        "ror_score": 1.0,
+        "ep_score": 0.7
+      },
+      "ep_score": {
+        "rs_score": 0.716,
+        "mp_score": 0.607,
+        "ror_score": 0.7,
+        "ep_score": 1.0
+      }
+    },
+    "published_commercial_benchmarks": {
+      "OPTIMA_Prelim_n302": {
+        "citation": "Bartlett et al., J Natl Cancer Inst 2016 (n=302; Oncotype DX, MammaPrint, Prosigna ROR, MammaTyper/IHC4)",
+        "pairwise_kappa_range": [
+          0.33,
+          0.6
+        ],
+        "multi_assay_discordance_pct": 60.6,
+        "rs_vs_mp_kappa": 0.4,
+        "rs_vs_ror_kappa": 0.48,
+        "mp_vs_ror_kappa": 0.5
+      },
+      "TRANSATAC_n774": {
+        "citation": "Sestak et al., JAMA Oncol 2018 (n=774 ER+/HER2- ET-only; RS, ROR, EPclin, BCI)",
+        "c_index_range_node_neg": [
+          0.64,
+          0.72
+        ],
+        "note": "Commercial kits show moderate inter-assay concordance and improved discrimination when anatomic burden is integrated (ROR-PT, EPclin)."
+      }
+    }
+  },
+  "module2_composition_shift": [
+    {
+      "er_prop": 0.65,
+      "er_pct": 65,
+      "naive_RS_mean": 4.14,
+      "naive_RS_sd": 2.03,
+      "naive_RS_q025": 0.75,
+      "naive_RS_q975": 8.64,
+      "naive_MP_mean": 0.7,
+      "naive_MP_sd": 0.53,
+      "naive_MP_q025": 0.0,
+      "naive_MP_q975": 1.88,
+      "naive_ROR_mean": 0.32,
+      "naive_ROR_sd": 0.35,
+      "naive_ROR_q025": 0.0,
+      "naive_ROR_q975": 1.0,
+      "naive_EP_mean": 0.94,
+      "naive_EP_sd": 0.71,
+      "naive_EP_q025": 0.0,
+      "naive_EP_q975": 2.5,
+      "naive_ANY_mean": 5.96,
+      "naive_ANY_sd": 2.17,
+      "naive_ANY_q025": 2.37,
+      "naive_ANY_q975": 10.51,
+      "naive_HK_NEG_CTRL_mean": 0.7,
+      "naive_HK_NEG_CTRL_sd": 0.44,
+      "naive_HK_NEG_CTRL_q025": 0.0,
+      "naive_HK_NEG_CTRL_q975": 1.5,
+      "subbal_RS_mean": 0.96,
+      "subbal_RS_sd": 0.77,
+      "subbal_RS_q025": 0.0,
+      "subbal_RS_q975": 2.5,
+      "subbal_MP_mean": 1.32,
+      "subbal_MP_sd": 0.66,
+      "subbal_MP_q025": 0.25,
+      "subbal_MP_q975": 3.0,
+      "subbal_ROR_mean": 1.04,
+      "subbal_ROR_sd": 0.71,
+      "subbal_ROR_q025": 0.0,
+      "subbal_ROR_q975": 2.75,
+      "subbal_EP_mean": 1.25,
+      "subbal_EP_sd": 1.0,
+      "subbal_EP_q025": 0.0,
+      "subbal_EP_q975": 3.51,
+      "subbal_ANY_mean": 4.34,
+      "subbal_ANY_sd": 1.77,
+      "subbal_ANY_q025": 1.5,
+      "subbal_ANY_q975": 7.88,
+      "rassc_RS_mean": 0.0,
+      "rassc_RS_sd": 0.0,
+      "rassc_RS_q025": 0.0,
+      "rassc_RS_q975": 0.0,
+      "rassc_MP_mean": 0.0,
+      "rassc_MP_sd": 0.0,
+      "rassc_MP_q025": 0.0,
+      "rassc_MP_q975": 0.0,
+      "rassc_ROR_mean": 0.0,
+      "rassc_ROR_sd": 0.0,
+      "rassc_ROR_q025": 0.0,
+      "rassc_ROR_q975": 0.0,
+      "rassc_EP_mean": 0.0,
+      "rassc_EP_sd": 0.0,
+      "rassc_EP_q025": 0.0,
+      "rassc_EP_q975": 0.0,
+      "rassc_ANY_mean": 0.0,
+      "rassc_ANY_sd": 0.0,
+      "rassc_ANY_q025": 0.0,
+      "rassc_ANY_q975": 0.0,
+      "rassc_HK_NEG_CTRL_mean": 0.0,
+      "rassc_HK_NEG_CTRL_sd": 0.0,
+      "rassc_HK_NEG_CTRL_q025": 0.0,
+      "rassc_HK_NEG_CTRL_q975": 0.0
+    },
+    {
+      "er_prop": 0.75,
+      "er_pct": 75,
+      "naive_RS_mean": 5.72,
+      "naive_RS_sd": 4.08,
+      "naive_RS_q025": 0.62,
+      "naive_RS_q975": 15.5,
+      "naive_MP_mean": 8.89,
+      "naive_MP_sd": 1.07,
+      "naive_MP_q025": 7.0,
+      "naive_MP_q975": 10.88,
+      "naive_ROR_mean": 4.43,
+      "naive_ROR_sd": 0.88,
+      "naive_ROR_q025": 3.12,
+      "naive_ROR_q975": 6.39,
+      "naive_EP_mean": 3.73,
+      "naive_EP_sd": 1.45,
+      "naive_EP_q025": 1.11,
+      "naive_EP_q975": 6.88,
+      "naive_ANY_mean": 19.47,
+      "naive_ANY_sd": 4.03,
+      "naive_ANY_q025": 13.5,
+      "naive_ANY_q975": 29.5,
+      "naive_HK_NEG_CTRL_mean": 1.76,
+      "naive_HK_NEG_CTRL_sd": 1.02,
+      "naive_HK_NEG_CTRL_q025": 0.37,
+      "naive_HK_NEG_CTRL_q975": 4.13,
+      "subbal_RS_mean": 1.15,
+      "subbal_RS_sd": 0.8,
+      "subbal_RS_q025": 0.0,
+      "subbal_RS_q975": 2.88,
+      "subbal_MP_mean": 1.45,
+      "subbal_MP_sd": 0.8,
+      "subbal_MP_q025": 0.25,
+      "subbal_MP_q975": 2.88,
+      "subbal_ROR_mean": 1.36,
+      "subbal_ROR_sd": 0.83,
+      "subbal_ROR_q025": 0.12,
+      "subbal_ROR_q975": 3.26,
+      "subbal_EP_mean": 1.6,
+      "subbal_EP_sd": 1.2,
+      "subbal_EP_q025": 0.25,
+      "subbal_EP_q975": 4.5,
+      "subbal_ANY_mean": 5.28,
+      "subbal_ANY_sd": 2.05,
+      "subbal_ANY_q025": 2.37,
+      "subbal_ANY_q975": 10.0,
+      "rassc_RS_mean": 0.0,
+      "rassc_RS_sd": 0.0,
+      "rassc_RS_q025": 0.0,
+      "rassc_RS_q975": 0.0,
+      "rassc_MP_mean": 0.0,
+      "rassc_MP_sd": 0.0,
+      "rassc_MP_q025": 0.0,
+      "rassc_MP_q975": 0.0,
+      "rassc_ROR_mean": 0.0,
+      "rassc_ROR_sd": 0.0,
+      "rassc_ROR_q025": 0.0,
+      "rassc_ROR_q975": 0.0,
+      "rassc_EP_mean": 0.0,
+      "rassc_EP_sd": 0.0,
+      "rassc_EP_q025": 0.0,
+      "rassc_EP_q975": 0.0,
+      "rassc_ANY_mean": 0.0,
+      "rassc_ANY_sd": 0.0,
+      "rassc_ANY_q025": 0.0,
+      "rassc_ANY_q975": 0.0,
+      "rassc_HK_NEG_CTRL_mean": 0.0,
+      "rassc_HK_NEG_CTRL_sd": 0.0,
+      "rassc_HK_NEG_CTRL_q025": 0.0,
+      "rassc_HK_NEG_CTRL_q975": 0.0
+    },
+    {
+      "er_prop": 0.85,
+      "er_pct": 85,
+      "naive_RS_mean": 8.34,
+      "naive_RS_sd": 5.4,
+      "naive_RS_q025": 0.99,
+      "naive_RS_q975": 19.5,
+      "naive_MP_mean": 18.39,
+      "naive_MP_sd": 1.09,
+      "naive_MP_q025": 16.75,
+      "naive_MP_q975": 20.75,
+      "naive_ROR_mean": 10.58,
+      "naive_ROR_sd": 0.91,
+      "naive_ROR_q025": 8.24,
+      "naive_ROR_q975": 12.13,
+      "naive_EP_mean": 7.15,
+      "naive_EP_sd": 1.31,
+      "naive_EP_q025": 4.75,
+      "naive_EP_q975": 9.25,
+      "naive_ANY_mean": 35.9,
+      "naive_ANY_sd": 3.7,
+      "naive_ANY_q025": 29.73,
+      "naive_ANY_q975": 43.27,
+      "naive_HK_NEG_CTRL_mean": 3.33,
+      "naive_HK_NEG_CTRL_sd": 1.33,
+      "naive_HK_NEG_CTRL_q025": 1.25,
+      "naive_HK_NEG_CTRL_q975": 5.38,
+      "subbal_RS_mean": 1.39,
+      "subbal_RS_sd": 1.1,
+      "subbal_RS_q025": 0.12,
+      "subbal_RS_q975": 3.75,
+      "subbal_MP_mean": 1.65,
+      "subbal_MP_sd": 1.0,
+      "subbal_MP_q025": 0.37,
+      "subbal_MP_q975": 4.25,
+      "subbal_ROR_mean": 1.44,
+      "subbal_ROR_sd": 0.89,
+      "subbal_ROR_q025": 0.25,
+      "subbal_ROR_q975": 3.38,
+      "subbal_EP_mean": 2.41,
+      "subbal_EP_sd": 1.85,
+      "subbal_EP_q025": 0.25,
+      "subbal_EP_q975": 6.63,
+      "subbal_ANY_mean": 6.54,
+      "subbal_ANY_sd": 3.16,
+      "subbal_ANY_q025": 2.75,
+      "subbal_ANY_q975": 15.01,
+      "rassc_RS_mean": 0.0,
+      "rassc_RS_sd": 0.0,
+      "rassc_RS_q025": 0.0,
+      "rassc_RS_q975": 0.0,
+      "rassc_MP_mean": 0.0,
+      "rassc_MP_sd": 0.0,
+      "rassc_MP_q025": 0.0,
+      "rassc_MP_q975": 0.0,
+      "rassc_ROR_mean": 0.0,
+      "rassc_ROR_sd": 0.0,
+      "rassc_ROR_q025": 0.0,
+      "rassc_ROR_q975": 0.0,
+      "rassc_EP_mean": 0.0,
+      "rassc_EP_sd": 0.0,
+      "rassc_EP_q025": 0.0,
+      "rassc_EP_q975": 0.0,
+      "rassc_ANY_mean": 0.0,
+      "rassc_ANY_sd": 0.0,
+      "rassc_ANY_q025": 0.0,
+      "rassc_ANY_q975": 0.0,
+      "rassc_HK_NEG_CTRL_mean": 0.0,
+      "rassc_HK_NEG_CTRL_sd": 0.0,
+      "rassc_HK_NEG_CTRL_q025": 0.0,
+      "rassc_HK_NEG_CTRL_q975": 0.0
+    },
+    {
+      "er_prop": 0.95,
+      "er_pct": 95,
+      "naive_RS_mean": 16.24,
+      "naive_RS_sd": 7.39,
+      "naive_RS_q025": 4.25,
+      "naive_RS_q975": 29.16,
+      "naive_MP_mean": 29.69,
+      "naive_MP_sd": 1.24,
+      "naive_MP_q025": 27.37,
+      "naive_MP_q975": 31.63,
+      "naive_ROR_mean": 14.06,
+      "naive_ROR_sd": 0.9,
+      "naive_ROR_q025": 12.25,
+      "naive_ROR_q975": 15.75,
+      "naive_EP_mean": 10.08,
+      "naive_EP_sd": 1.09,
+      "naive_EP_q025": 7.75,
+      "naive_EP_q975": 11.88,
+      "naive_ANY_mean": 49.28,
+      "naive_ANY_sd": 3.32,
+      "naive_ANY_q025": 44.25,
+      "naive_ANY_q975": 55.63,
+      "naive_HK_NEG_CTRL_mean": 4.82,
+      "naive_HK_NEG_CTRL_sd": 1.13,
+      "naive_HK_NEG_CTRL_q025": 2.62,
+      "naive_HK_NEG_CTRL_q975": 6.75,
+      "subbal_RS_mean": 2.66,
+      "subbal_RS_sd": 1.97,
+      "subbal_RS_q025": 0.25,
+      "subbal_RS_q975": 7.38,
+      "subbal_MP_mean": 2.82,
+      "subbal_MP_sd": 1.93,
+      "subbal_MP_q025": 0.75,
+      "subbal_MP_q975": 7.88,
+      "subbal_ROR_mean": 2.39,
+      "subbal_ROR_sd": 1.85,
+      "subbal_ROR_q025": 0.25,
+      "subbal_ROR_q975": 6.51,
+      "subbal_EP_mean": 4.06,
+      "subbal_EP_sd": 2.92,
+      "subbal_EP_q025": 0.75,
+      "subbal_EP_q975": 11.88,
+      "subbal_ANY_mean": 11.04,
+      "subbal_ANY_sd": 5.6,
+      "subbal_ANY_q025": 4.24,
+      "subbal_ANY_q975": 24.39,
+      "rassc_RS_mean": 0.0,
+      "rassc_RS_sd": 0.0,
+      "rassc_RS_q025": 0.0,
+      "rassc_RS_q975": 0.0,
+      "rassc_MP_mean": 0.0,
+      "rassc_MP_sd": 0.0,
+      "rassc_MP_q025": 0.0,
+      "rassc_MP_q975": 0.0,
+      "rassc_ROR_mean": 0.0,
+      "rassc_ROR_sd": 0.0,
+      "rassc_ROR_q025": 0.0,
+      "rassc_ROR_q975": 0.0,
+      "rassc_EP_mean": 0.0,
+      "rassc_EP_sd": 0.0,
+      "rassc_EP_q025": 0.0,
+      "rassc_EP_q975": 0.0,
+      "rassc_ANY_mean": 0.0,
+      "rassc_ANY_sd": 0.0,
+      "rassc_ANY_q025": 0.0,
+      "rassc_ANY_q975": 0.0,
+      "rassc_HK_NEG_CTRL_mean": 0.0,
+      "rassc_HK_NEG_CTRL_sd": 0.0,
+      "rassc_HK_NEG_CTRL_q025": 0.0,
+      "rassc_HK_NEG_CTRL_q975": 0.0
+    },
+    {
+      "er_prop": 1.0,
+      "er_pct": 100,
+      "naive_RS_mean": 34.09,
+      "naive_RS_sd": 8.86,
+      "naive_RS_q025": 14.0,
+      "naive_RS_q975": 44.52,
+      "naive_MP_mean": 33.15,
+      "naive_MP_sd": 0.96,
+      "naive_MP_q025": 31.62,
+      "naive_MP_q975": 35.26,
+      "naive_ROR_mean": 15.3,
+      "naive_ROR_sd": 0.91,
+      "naive_ROR_q025": 13.5,
+      "naive_ROR_q975": 17.13,
+      "naive_EP_mean": 12.28,
+      "naive_EP_sd": 1.22,
+      "naive_EP_q025": 10.12,
+      "naive_EP_q975": 14.5,
+      "naive_ANY_mean": 59.84,
+      "naive_ANY_sd": 3.59,
+      "naive_ANY_q025": 51.48,
+      "naive_ANY_q975": 64.0,
+      "naive_HK_NEG_CTRL_mean": 5.32,
+      "naive_HK_NEG_CTRL_sd": 0.78,
+      "naive_HK_NEG_CTRL_q025": 4.12,
+      "naive_HK_NEG_CTRL_q975": 7.0,
+      "subbal_RS_mean": 53.08,
+      "subbal_RS_sd": 1.23,
+      "subbal_RS_q025": 50.99,
+      "subbal_RS_q975": 55.63,
+      "subbal_MP_mean": 51.38,
+      "subbal_MP_sd": 0.92,
+      "subbal_MP_q025": 49.37,
+      "subbal_MP_q975": 52.88,
+      "subbal_ROR_mean": 34.55,
+      "subbal_ROR_sd": 1.38,
+      "subbal_ROR_q025": 31.87,
+      "subbal_ROR_q975": 37.26,
+      "subbal_EP_mean": 39.85,
+      "subbal_EP_sd": 1.03,
+      "subbal_EP_q025": 37.49,
+      "subbal_EP_q975": 41.5,
+      "subbal_ANY_mean": 80.36,
+      "subbal_ANY_sd": 0.64,
+      "subbal_ANY_q025": 79.25,
+      "subbal_ANY_q975": 81.5,
+      "rassc_RS_mean": 0.0,
+      "rassc_RS_sd": 0.0,
+      "rassc_RS_q025": 0.0,
+      "rassc_RS_q975": 0.0,
+      "rassc_MP_mean": 0.0,
+      "rassc_MP_sd": 0.0,
+      "rassc_MP_q025": 0.0,
+      "rassc_MP_q975": 0.0,
+      "rassc_ROR_mean": 0.0,
+      "rassc_ROR_sd": 0.0,
+      "rassc_ROR_q025": 0.0,
+      "rassc_ROR_q975": 0.0,
+      "rassc_EP_mean": 0.0,
+      "rassc_EP_sd": 0.0,
+      "rassc_EP_q025": 0.0,
+      "rassc_EP_q975": 0.0,
+      "rassc_ANY_mean": 0.0,
+      "rassc_ANY_sd": 0.0,
+      "rassc_ANY_q025": 0.0,
+      "rassc_ANY_q975": 0.0,
+      "rassc_HK_NEG_CTRL_mean": 0.0,
+      "rassc_HK_NEG_CTRL_sd": 0.0,
+      "rassc_HK_NEG_CTRL_q025": 0.0,
+      "rassc_HK_NEG_CTRL_q975": 0.0
+    }
+  ],
+  "module2_probe_affinity_failure": {
+    "TCGA-BRCA": {
+      "platform": "RNA-seq",
+      "n_er_her2neg": 579,
+      "blind_rna_bridge_fleiss_k": 0.224,
+      "blind_rna_bridge_disc_pct": 65.3,
+      "rassc_unit_matched_fleiss_k": 0.462,
+      "rassc_unit_matched_disc_pct": 46.3,
+      "blind_rna_bridge_hi_pct": {
+        "RS": 24.9,
+        "MP": 69.8,
+        "ROR": 9.5,
+        "EP": 33.0
+      },
+      "rassc_platform_anchored_hi_pct": {
+        "RS": 32.0,
+        "MP": 36.8,
+        "ROR": 22.1,
+        "EP": 59.4
+      }
+    },
+    "METABRIC": {
+      "platform": "Illumina HT-12",
+      "n_er_her2neg": 1398,
+      "blind_rna_bridge_fleiss_k": -0.037,
+      "blind_rna_bridge_disc_pct": 92.8,
+      "rassc_unit_matched_fleiss_k": 0.449,
+      "rassc_unit_matched_disc_pct": 46.9,
+      "blind_rna_bridge_hi_pct": {
+        "RS": 17.3,
+        "MP": 100.0,
+        "ROR": 14.4,
+        "EP": 19.1
+      },
+      "rassc_platform_anchored_hi_pct": {
+        "RS": 38.9,
+        "MP": 42.7,
+        "ROR": 19.6,
+        "EP": 53.3
+      }
+    },
+    "GSE6532": {
+      "platform": "Affymetrix",
+      "n_er_her2neg": 308,
+      "blind_rna_bridge_fleiss_k": -0.076,
+      "blind_rna_bridge_disc_pct": 94.5,
+      "rassc_unit_matched_fleiss_k": 0.316,
+      "rassc_unit_matched_disc_pct": 43.5,
+      "blind_rna_bridge_hi_pct": {
+        "RS": 15.9,
+        "MP": 98.4,
+        "ROR": 6.5,
+        "EP": 29.9
+      },
+      "rassc_platform_anchored_hi_pct": {
+        "RS": 18.8,
+        "MP": 9.4,
+        "ROR": 9.7,
+        "EP": 48.1
+      }
+    },
+    "GSE17705": {
+      "platform": "Affymetrix",
+      "n_er_her2neg": 188,
+      "blind_rna_bridge_fleiss_k": -0.016,
+      "blind_rna_bridge_disc_pct": 92.0,
+      "rassc_unit_matched_fleiss_k": 0.315,
+      "rassc_unit_matched_disc_pct": 51.6,
+      "blind_rna_bridge_hi_pct": {
+        "RS": 24.5,
+        "MP": 100.0,
+        "ROR": 8.0,
+        "EP": 39.9
+      },
+      "rassc_platform_anchored_hi_pct": {
+        "RS": 28.7,
+        "MP": 25.5,
+        "ROR": 11.7,
+        "EP": 50.5
+      }
+    },
+    "GSE2034": {
+      "platform": "Affymetrix",
+      "n_er_her2neg": 177,
+      "blind_rna_bridge_fleiss_k": 0.072,
+      "blind_rna_bridge_disc_pct": 87.0,
+      "rassc_unit_matched_fleiss_k": 0.427,
+      "rassc_unit_matched_disc_pct": 52.0,
+      "blind_rna_bridge_hi_pct": {
+        "RS": 34.5,
+        "MP": 100.0,
+        "ROR": 14.1,
+        "EP": 44.6
+      },
+      "rassc_platform_anchored_hi_pct": {
+        "RS": 44.1,
+        "MP": 58.2,
+        "ROR": 23.7,
+        "EP": 61.0
+      }
+    },
+    "GSE20685": {
+      "platform": "Affymetrix",
+      "n_er_her2neg": 185,
+      "blind_rna_bridge_fleiss_k": 0.131,
+      "blind_rna_bridge_disc_pct": 82.2,
+      "rassc_unit_matched_fleiss_k": 0.633,
+      "rassc_unit_matched_disc_pct": 29.7,
+      "blind_rna_bridge_hi_pct": {
+        "RS": 32.4,
+        "MP": 100.0,
+        "ROR": 22.7,
+        "EP": 26.5
+      },
+      "rassc_platform_anchored_hi_pct": {
+        "RS": 34.1,
+        "MP": 41.1,
+        "ROR": 22.7,
+        "EP": 32.4
+      }
+    }
+  },
+  "module2_uppsala_rma_mas5_audit": {
+    "n_matched_physical_tumors": 141,
+    "raw_esr1_pearson_r": 0.9925,
+    "raw_mki67_pearson_r": 0.8367,
+    "estimated_hk_slope_gse3494_mas5ln_median": 0.6566,
+    "theoretical_ln2_factor": 0.6931,
+    "estimated_hk_slope_gse6532_rma_median": 0.8945,
+    "methods": {
+      "naive_genefu": {
+        "RS": {
+          "pearson_r": 0.8557,
+          "binary_agree_pct": 87.2,
+          "reclassification_pct": 12.8,
+          "kappa": 0.701,
+          "median_abs_score_diff": 8.07
+        },
+        "MP": {
+          "pearson_r": 0.9404,
+          "binary_agree_pct": 85.1,
+          "reclassification_pct": 14.9,
+          "kappa": 0.529,
+          "median_abs_score_diff": 0.06
+        },
+        "ROR": {
+          "pearson_r": 0.9832,
+          "binary_agree_pct": 98.6,
+          "reclassification_pct": 1.4,
+          "kappa": 0.972,
+          "median_abs_score_diff": 3.42
+        },
+        "EP": {
+          "pearson_r": 0.9857,
+          "binary_agree_pct": 93.6,
+          "reclassification_pct": 6.4,
+          "kappa": 0.791,
+          "median_abs_score_diff": 0.38
+        },
+        "any_assay_reclassification_pct": 28.4,
+        "mean_binary_agree_pct": 91.1
+      },
+      "location_only_anchor": {
+        "RS": {
+          "pearson_r": 0.8216,
+          "binary_agree_pct": 56.0,
+          "reclassification_pct": 44.0,
+          "kappa": 0.213,
+          "median_abs_score_diff": 28.61
+        },
+        "MP": {
+          "pearson_r": 0.9357,
+          "binary_agree_pct": 87.2,
+          "reclassification_pct": 12.8,
+          "kappa": 0.561,
+          "median_abs_score_diff": 0.08
+        },
+        "ROR": {
+          "pearson_r": 0.9705,
+          "binary_agree_pct": 82.3,
+          "reclassification_pct": 17.7,
+          "kappa": 0.617,
+          "median_abs_score_diff": 12.88
+        },
+        "EP": {
+          "pearson_r": 0.9865,
+          "binary_agree_pct": 83.7,
+          "reclassification_pct": 16.3,
+          "kappa": 0.341,
+          "median_abs_score_diff": 0.43
+        },
+        "any_assay_reclassification_pct": 71.6,
+        "mean_binary_agree_pct": 77.3
+      },
+      "rassc_loc_scale": {
+        "RS": {
+          "pearson_r": 0.9486,
+          "binary_agree_pct": 88.7,
+          "reclassification_pct": 11.3,
+          "kappa": 0.759,
+          "median_abs_score_diff": 8.2
+        },
+        "MP": {
+          "pearson_r": 0.9283,
+          "binary_agree_pct": 73.0,
+          "reclassification_pct": 27.0,
+          "kappa": 0.353,
+          "median_abs_score_diff": 0.16
+        },
+        "ROR": {
+          "pearson_r": 0.9815,
+          "binary_agree_pct": 94.3,
+          "reclassification_pct": 5.7,
+          "kappa": 0.846,
+          "median_abs_score_diff": 5.96
+        },
+        "EP": {
+          "pearson_r": 0.9841,
+          "binary_agree_pct": 89.4,
+          "reclassification_pct": 10.6,
+          "kappa": 0.764,
+          "median_abs_score_diff": 0.35
+        },
+        "any_assay_reclassification_pct": 43.3,
+        "mean_binary_agree_pct": 86.3
+      }
+    }
+  },
+  "module2_oxford_rma_mas5_audit": {
+    "n_matched_physical_tumors": 103,
+    "raw_esr1_pearson_r": 0.9863,
+    "methods": {
+      "location_only_anchor": {
+        "RS": {
+          "pearson_r": 0.8818,
+          "binary_agree_pct": 78.6,
+          "reclassification_pct": 21.4
+        },
+        "MP": {
+          "pearson_r": 0.7656,
+          "binary_agree_pct": 80.6,
+          "reclassification_pct": 19.4
+        },
+        "ROR": {
+          "pearson_r": 0.9671,
+          "binary_agree_pct": 90.3,
+          "reclassification_pct": 9.7
+        },
+        "EP": {
+          "pearson_r": 0.9896,
+          "binary_agree_pct": 99.0,
+          "reclassification_pct": 1.0
+        },
+        "any_assay_reclassification_pct": 38.8
+      },
+      "rassc_loc_scale": {
+        "RS": {
+          "pearson_r": 0.8584,
+          "binary_agree_pct": 79.6,
+          "reclassification_pct": 20.4
+        },
+        "MP": {
+          "pearson_r": 0.7522,
+          "binary_agree_pct": 81.6,
+          "reclassification_pct": 18.4
+        },
+        "ROR": {
+          "pearson_r": 0.9644,
+          "binary_agree_pct": 89.3,
+          "reclassification_pct": 10.7
+        },
+        "EP": {
+          "pearson_r": 0.9799,
+          "binary_agree_pct": 94.2,
+          "reclassification_pct": 5.8
+        },
+        "any_assay_reclassification_pct": 40.8
+      }
+    }
+  },
+  "module3_shapley_decomposition": {
+    "targets": {
+      "RS_vs_MP": {
+        "total_r2": 0.2113,
+        "n": 5693,
+        "blocks": {
+          "Proliferation": {
+            "r2_abs": 0.0029,
+            "pct_of_explained": 1.39,
+            "pct_of_total": 0.29
+          },
+          "ER_Endocrine": {
+            "r2_abs": 0.0194,
+            "pct_of_explained": 9.17,
+            "pct_of_total": 1.94
+          },
+          "HER2_Invasion": {
+            "r2_abs": 0.1171,
+            "pct_of_explained": 55.4,
+            "pct_of_total": 11.71
+          },
+          "Immune": {
+            "r2_abs": 0.0062,
+            "pct_of_explained": 2.95,
+            "pct_of_total": 0.62
+          },
+          "Stroma": {
+            "r2_abs": 0.0612,
+            "pct_of_explained": 28.96,
+            "pct_of_total": 6.12
+          },
+          "Platform": {
+            "r2_abs": 0.0045,
+            "pct_of_explained": 2.14,
+            "pct_of_total": 0.45
+          }
+        }
+      },
+      "RS_vs_ROR": {
+        "total_r2": 0.2342,
+        "n": 5693,
+        "blocks": {
+          "Proliferation": {
+            "r2_abs": 0.0415,
+            "pct_of_explained": 17.73,
+            "pct_of_total": 4.15
+          },
+          "ER_Endocrine": {
+            "r2_abs": 0.0747,
+            "pct_of_explained": 31.9,
+            "pct_of_total": 7.47
+          },
+          "HER2_Invasion": {
+            "r2_abs": 0.0606,
+            "pct_of_explained": 25.86,
+            "pct_of_total": 6.06
+          },
+          "Immune": {
+            "r2_abs": 0.0168,
+            "pct_of_explained": 7.19,
+            "pct_of_total": 1.68
+          },
+          "Stroma": {
+            "r2_abs": 0.0266,
+            "pct_of_explained": 11.38,
+            "pct_of_total": 2.66
+          },
+          "Platform": {
+            "r2_abs": 0.0139,
+            "pct_of_explained": 5.95,
+            "pct_of_total": 1.39
+          }
+        }
+      },
+      "RS_vs_EP": {
+        "total_r2": 0.0617,
+        "n": 5693,
+        "blocks": {
+          "Proliferation": {
+            "r2_abs": 0.0037,
+            "pct_of_explained": 6.04,
+            "pct_of_total": 0.37
+          },
+          "ER_Endocrine": {
+            "r2_abs": 0.0016,
+            "pct_of_explained": 2.66,
+            "pct_of_total": 0.16
+          },
+          "HER2_Invasion": {
+            "r2_abs": 0.0118,
+            "pct_of_explained": 19.16,
+            "pct_of_total": 1.18
+          },
+          "Immune": {
+            "r2_abs": 0.0043,
+            "pct_of_explained": 6.95,
+            "pct_of_total": 0.43
+          },
+          "Stroma": {
+            "r2_abs": 0.0032,
+            "pct_of_explained": 5.16,
+            "pct_of_total": 0.32
+          },
+          "Platform": {
+            "r2_abs": 0.037,
+            "pct_of_explained": 60.03,
+            "pct_of_total": 3.7
+          }
+        }
+      },
+      "MP_vs_ROR": {
+        "total_r2": 0.1033,
+        "n": 5693,
+        "blocks": {
+          "Proliferation": {
+            "r2_abs": 0.0379,
+            "pct_of_explained": 36.68,
+            "pct_of_total": 3.79
+          },
+          "ER_Endocrine": {
+            "r2_abs": 0.0154,
+            "pct_of_explained": 14.91,
+            "pct_of_total": 1.54
+          },
+          "HER2_Invasion": {
+            "r2_abs": 0.0222,
+            "pct_of_explained": 21.48,
+            "pct_of_total": 2.22
+          },
+          "Immune": {
+            "r2_abs": 0.0022,
+            "pct_of_explained": 2.12,
+            "pct_of_total": 0.22
+          },
+          "Stroma": {
+            "r2_abs": 0.0149,
+            "pct_of_explained": 14.44,
+            "pct_of_total": 1.49
+          },
+          "Platform": {
+            "r2_abs": 0.0107,
+            "pct_of_explained": 10.37,
+            "pct_of_total": 1.07
+          }
+        }
+      },
+      "MP_vs_EP": {
+        "total_r2": 0.1362,
+        "n": 5693,
+        "blocks": {
+          "Proliferation": {
+            "r2_abs": 0.0026,
+            "pct_of_explained": 1.94,
+            "pct_of_total": 0.26
+          },
+          "ER_Endocrine": {
+            "r2_abs": 0.0092,
+            "pct_of_explained": 6.75,
+            "pct_of_total": 0.92
+          },
+          "HER2_Invasion": {
+            "r2_abs": 0.0518,
+            "pct_of_explained": 38.05,
+            "pct_of_total": 5.18
+          },
+          "Immune": {
+            "r2_abs": 0.0006,
+            "pct_of_explained": 0.47,
+            "pct_of_total": 0.06
+          },
+          "Stroma": {
+            "r2_abs": 0.0366,
+            "pct_of_explained": 26.86,
+            "pct_of_total": 3.66
+          },
+          "Platform": {
+            "r2_abs": 0.0353,
+            "pct_of_explained": 25.93,
+            "pct_of_total": 3.53
+          }
+        }
+      },
+      "ROR_vs_EP": {
+        "total_r2": 0.1431,
+        "n": 5693,
+        "blocks": {
+          "Proliferation": {
+            "r2_abs": 0.0188,
+            "pct_of_explained": 13.16,
+            "pct_of_total": 1.88
+          },
+          "ER_Endocrine": {
+            "r2_abs": 0.0494,
+            "pct_of_explained": 34.48,
+            "pct_of_total": 4.94
+          },
+          "HER2_Invasion": {
+            "r2_abs": 0.0174,
+            "pct_of_explained": 12.15,
+            "pct_of_total": 1.74
+          },
+          "Immune": {
+            "r2_abs": 0.0041,
+            "pct_of_explained": 2.84,
+            "pct_of_total": 0.41
+          },
+          "Stroma": {
+            "r2_abs": 0.0124,
+            "pct_of_explained": 8.65,
+            "pct_of_total": 1.24
+          },
+          "Platform": {
+            "r2_abs": 0.0411,
+            "pct_of_explained": 28.71,
+            "pct_of_total": 4.11
+          }
+        }
+      },
+      "InterAssay_SD": {
+        "total_r2": 0.1142,
+        "n": 5693,
+        "blocks": {
+          "Proliferation": {
+            "r2_abs": 0.0498,
+            "pct_of_explained": 43.58,
+            "pct_of_total": 4.98
+          },
+          "ER_Endocrine": {
+            "r2_abs": 0.05,
+            "pct_of_explained": 43.75,
+            "pct_of_total": 5.0
+          },
+          "HER2_Invasion": {
+            "r2_abs": 0.0066,
+            "pct_of_explained": 5.82,
+            "pct_of_total": 0.66
+          },
+          "Immune": {
+            "r2_abs": 0.004,
+            "pct_of_explained": 3.52,
+            "pct_of_total": 0.4
+          },
+          "Stroma": {
+            "r2_abs": 0.0006,
+            "pct_of_explained": 0.55,
+            "pct_of_total": 0.06
+          },
+          "Platform": {
+            "r2_abs": 0.0032,
+            "pct_of_explained": 2.78,
+            "pct_of_total": 0.32
+          }
+        }
+      }
+    },
+    "pooled_pairwise_average": {
+      "Proliferation": {
+        "mean_pct_of_explained": 12.8,
+        "mean_r2_abs": 0.0179,
+        "range_pct": [
+          1.4,
+          36.7
+        ]
+      },
+      "ER_Endocrine": {
+        "mean_pct_of_explained": 16.6,
+        "mean_r2_abs": 0.0283,
+        "range_pct": [
+          2.7,
+          34.5
+        ]
+      },
+      "HER2_Invasion": {
+        "mean_pct_of_explained": 28.7,
+        "mean_r2_abs": 0.0468,
+        "range_pct": [
+          12.2,
+          55.4
+        ]
+      },
+      "Immune": {
+        "mean_pct_of_explained": 3.8,
+        "mean_r2_abs": 0.0057,
+        "range_pct": [
+          0.5,
+          7.2
+        ]
+      },
+      "Stroma": {
+        "mean_pct_of_explained": 15.9,
+        "mean_r2_abs": 0.0258,
+        "range_pct": [
+          5.2,
+          29.0
+        ]
+      },
+      "Platform": {
+        "mean_pct_of_explained": 22.2,
+        "mean_r2_abs": 0.0237,
+        "range_pct": [
+          2.1,
+          60.0
+        ]
+      }
+    },
+    "assay_biological_axis_correlations": {
+      "RS": {
+        "prolif": 0.759,
+        "er": -0.493,
+        "her2_inv": 0.25,
+        "immune": 0.239,
+        "stroma": -0.054
+      },
+      "MP": {
+        "prolif": 0.665,
+        "er": -0.476,
+        "her2_inv": -0.023,
+        "immune": 0.196,
+        "stroma": -0.233
+      },
+      "ROR": {
+        "prolif": 0.795,
+        "er": -0.404,
+        "her2_inv": 0.114,
+        "immune": 0.185,
+        "stroma": -0.15
+      },
+      "EP": {
+        "prolif": 0.729,
+        "er": -0.516,
+        "her2_inv": 0.199,
+        "immune": 0.222,
+        "stroma": -0.055
+      }
+    },
+    "naive_vs_rassc_reclassification_pct": {
+      "RS": 33.0,
+      "MP": 29.9,
+      "ROR": 18.9,
+      "EP": 29.9,
+      "ANY": 67.1
+    },
+    "clinical_pathologic_mitigation": {
+      "n_with_size_and_node": 5180,
+      "ep_vs_ror_molecular_only_kappa": 0.324,
+      "epclin_vs_rorpt_clinical_integrated_kappa": 0.5,
+      "kappa_gain_clinical_integration": 0.176,
+      "ep_vs_epclin_reclassification_pct": 21.8,
+      "ror_vs_rorpt_reclassification_pct": 11.4
+    }
+  },
+  "module4_survival_calibration": {
+    "primary_pure_et_only_pooled": {
+      "n": 2776,
+      "events": 495,
+      "median_fu_years": 8.45,
+      "km_by_consensus": {
+        "Concordant_Low": {
+          "n": 1236,
+          "events": 126,
+          "events_by_t": 93,
+          "t_eval": 10.0,
+          "rate": 0.1154,
+          "ci_lo": 0.0934,
+          "ci_hi": 0.1421
+        },
+        "Assay_Discordant_GrayZone": {
+          "n": 1234,
+          "events": 264,
+          "events_by_t": 230,
+          "t_eval": 10.0,
+          "rate": 0.2497,
+          "ci_lo": 0.2207,
+          "ci_hi": 0.2817
+        },
+        "Concordant_High": {
+          "n": 306,
+          "events": 105,
+          "events_by_t": 97,
+          "t_eval": 10.0,
+          "rate": 0.3567,
+          "ci_lo": 0.3013,
+          "ci_hi": 0.4188
+        }
+      },
+      "km_by_n_high": {
+        "0": {
+          "n": 1236,
+          "events": 126,
+          "events_by_t": 93,
+          "t_eval": 10.0,
+          "rate": 0.1154,
+          "ci_lo": 0.0934,
+          "ci_hi": 0.1421
+        },
+        "1": {
+          "n": 660,
+          "events": 97,
+          "events_by_t": 83,
+          "t_eval": 10.0,
+          "rate": 0.187,
+          "ci_lo": 0.1505,
+          "ci_hi": 0.231
+        },
+        "2": {
+          "n": 347,
+          "events": 91,
+          "events_by_t": 79,
+          "t_eval": 10.0,
+          "rate": 0.2874,
+          "ci_lo": 0.2351,
+          "ci_hi": 0.3484
+        },
+        "3": {
+          "n": 227,
+          "events": 76,
+          "events_by_t": 68,
+          "t_eval": 10.0,
+          "rate": 0.368,
+          "ci_lo": 0.2978,
+          "ci_hi": 0.4487
+        },
+        "4": {
+          "n": 306,
+          "events": 105,
+          "events_by_t": 97,
+          "t_eval": 10.0,
+          "rate": 0.3567,
+          "ci_lo": 0.3013,
+          "ci_hi": 0.4188
+        }
+      },
+      "c_index_single_assays": {
+        "RS": 0.6914,
+        "MP": 0.6648,
+        "ROR": 0.6844,
+        "EP": 0.6868,
+        "Consensus_4Assay": 0.7083,
+        "EPclin": 0.7532,
+        "ROR_PT": 0.7236
+      },
+      "logrank_p_gz_vs_low": 3.66629768151544e-13,
+      "logrank_p_hi_vs_gz": 1.3826880416279587e-05,
+      "cox_unadj_cohort_strata": {
+        "GrayZone_vs_Low": {
+          "hr": 1.95,
+          "ci_lo": 1.57,
+          "ci_hi": 2.41,
+          "p": 1.1031402048307584e-09,
+          "evalue_pt": 2.55,
+          "evalue_ci": 2.08
+        },
+        "High_vs_Low": {
+          "hr": 2.9,
+          "ci_lo": 2.23,
+          "ci_hi": 3.77,
+          "p": 2.3271438458268567e-15,
+          "evalue_pt": 3.56,
+          "evalue_ci": 2.86
+        }
+      },
+      "cox_adj_node_size": {
+        "n_complete": 2509,
+        "events_complete": 436,
+        "GrayZone_vs_Low": {
+          "ahr": 1.85,
+          "ci_lo": 1.47,
+          "ci_hi": 2.33,
+          "p": 1.7369291220421326e-07,
+          "evalue_pt": 2.43,
+          "evalue_ci": 1.94
+        },
+        "High_vs_Low": {
+          "ahr": 2.71,
+          "ci_lo": 2.05,
+          "ci_hi": 3.59,
+          "p": 3.350933364920508e-12,
+          "evalue_pt": 3.38,
+          "evalue_ci": 2.66
+        }
+      }
+    },
+    "primary_pure_et_only_5yr": {
+      "n": 2776,
+      "events": 495,
+      "median_fu_years": 8.45,
+      "km_by_consensus": {
+        "Concordant_Low": {
+          "n": 1236,
+          "events": 126,
+          "events_by_t": 46,
+          "t_eval": 5.0,
+          "rate": 0.039,
+          "ci_lo": 0.0294,
+          "ci_hi": 0.0517
+        },
+        "Assay_Discordant_GrayZone": {
+          "n": 1234,
+          "events": 264,
+          "events_by_t": 143,
+          "t_eval": 5.0,
+          "rate": 0.1234,
+          "ci_lo": 0.1057,
+          "ci_hi": 0.1437
+        },
+        "Concordant_High": {
+          "n": 306,
+          "events": 105,
+          "events_by_t": 78,
+          "t_eval": 5.0,
+          "rate": 0.2668,
+          "ci_lo": 0.2199,
+          "ci_hi": 0.3216
+        }
+      },
+      "km_by_n_high": {
+        "0": {
+          "n": 1236,
+          "events": 126,
+          "events_by_t": 46,
+          "t_eval": 5.0,
+          "rate": 0.039,
+          "ci_lo": 0.0294,
+          "ci_hi": 0.0517
+        },
+        "1": {
+          "n": 660,
+          "events": 97,
+          "events_by_t": 43,
+          "t_eval": 5.0,
+          "rate": 0.0694,
+          "ci_lo": 0.0519,
+          "ci_hi": 0.0925
+        },
+        "2": {
+          "n": 347,
+          "events": 91,
+          "events_by_t": 50,
+          "t_eval": 5.0,
+          "rate": 0.1527,
+          "ci_lo": 0.1179,
+          "ci_hi": 0.1965
+        },
+        "3": {
+          "n": 227,
+          "events": 76,
+          "events_by_t": 50,
+          "t_eval": 5.0,
+          "rate": 0.2352,
+          "ci_lo": 0.1837,
+          "ci_hi": 0.2984
+        },
+        "4": {
+          "n": 306,
+          "events": 105,
+          "events_by_t": 78,
+          "t_eval": 5.0,
+          "rate": 0.2668,
+          "ci_lo": 0.2199,
+          "ci_hi": 0.3216
+        }
+      },
+      "c_index_single_assays": {
+        "RS": 0.6914,
+        "MP": 0.6648,
+        "ROR": 0.6844,
+        "EP": 0.6868,
+        "Consensus_4Assay": 0.7083,
+        "EPclin": 0.7532,
+        "ROR_PT": 0.7236
+      },
+      "logrank_p_gz_vs_low": 3.66629768151544e-13,
+      "logrank_p_hi_vs_gz": 1.3826880416279587e-05,
+      "cox_unadj_cohort_strata": {
+        "GrayZone_vs_Low": {
+          "hr": 1.95,
+          "ci_lo": 1.57,
+          "ci_hi": 2.41,
+          "p": 1.1031402048307584e-09,
+          "evalue_pt": 3.31,
+          "evalue_ci": 2.52
+        },
+        "High_vs_Low": {
+          "hr": 2.9,
+          "ci_lo": 2.23,
+          "ci_hi": 3.77,
+          "p": 2.3271438458268567e-15,
+          "evalue_pt": 3.56,
+          "evalue_ci": 2.86
+        }
+      },
+      "cox_adj_node_size": {
+        "n_complete": 2509,
+        "events_complete": 436,
+        "GrayZone_vs_Low": {
+          "ahr": 1.85,
+          "ci_lo": 1.47,
+          "ci_hi": 2.33,
+          "p": 1.7369291220421326e-07,
+          "evalue_pt": 3.11,
+          "evalue_ci": 2.3
+        },
+        "High_vs_Low": {
+          "ahr": 2.71,
+          "ci_lo": 2.05,
+          "ci_hi": 3.59,
+          "p": 3.350933364920508e-12,
+          "evalue_pt": 3.38,
+          "evalue_ci": 2.66
+        }
+      }
+    },
+    "combined_chemo_naive_pooled": {
+      "n": 3534,
+      "events": 746,
+      "median_fu_years": 8.96,
+      "km_by_consensus": {
+        "Concordant_Low": {
+          "n": 1552,
+          "events": 195,
+          "events_by_t": 137,
+          "t_eval": 10.0,
+          "rate": 0.1207,
+          "ci_lo": 0.1019,
+          "ci_hi": 0.1425
+        },
+        "Assay_Discordant_GrayZone": {
+          "n": 1560,
+          "events": 388,
+          "events_by_t": 335,
+          "t_eval": 10.0,
+          "rate": 0.2691,
+          "ci_lo": 0.244,
+          "ci_hi": 0.2962
+        },
+        "Concordant_High": {
+          "n": 422,
+          "events": 163,
+          "events_by_t": 152,
+          "t_eval": 10.0,
+          "rate": 0.3972,
+          "ci_lo": 0.3489,
+          "ci_hi": 0.4496
+        }
+      },
+      "km_by_n_high": {
+        "0": {
+          "n": 1552,
+          "events": 195,
+          "events_by_t": 137,
+          "t_eval": 10.0,
+          "rate": 0.1207,
+          "ci_lo": 0.1019,
+          "ci_hi": 0.1425
+        },
+        "1": {
+          "n": 804,
+          "events": 135,
+          "events_by_t": 112,
+          "t_eval": 10.0,
+          "rate": 0.189,
+          "ci_lo": 0.1579,
+          "ci_hi": 0.2253
+        },
+        "2": {
+          "n": 438,
+          "events": 131,
+          "events_by_t": 114,
+          "t_eval": 10.0,
+          "rate": 0.3125,
+          "ci_lo": 0.2658,
+          "ci_hi": 0.3652
+        },
+        "3": {
+          "n": 318,
+          "events": 122,
+          "events_by_t": 109,
+          "t_eval": 10.0,
+          "rate": 0.401,
+          "ci_lo": 0.3423,
+          "ci_hi": 0.4657
+        },
+        "4": {
+          "n": 422,
+          "events": 163,
+          "events_by_t": 152,
+          "t_eval": 10.0,
+          "rate": 0.3972,
+          "ci_lo": 0.3489,
+          "ci_hi": 0.4496
+        }
+      },
+      "c_index_single_assays": {
+        "RS": 0.6858,
+        "MP": 0.6704,
+        "ROR": 0.6722,
+        "EP": 0.6764,
+        "Consensus_4Assay": 0.7017,
+        "EPclin": 0.7068,
+        "ROR_PT": 0.6949
+      },
+      "logrank_p_gz_vs_low": 1.518761400147221e-17,
+      "logrank_p_hi_vs_gz": 2.1756211385499184e-08,
+      "cox_unadj_cohort_strata": {
+        "GrayZone_vs_Low": {
+          "hr": 1.85,
+          "ci_lo": 1.55,
+          "ci_hi": 2.2,
+          "p": 3.826257960242831e-12,
+          "evalue_pt": 2.43,
+          "evalue_ci": 2.05
+        },
+        "High_vs_Low": {
+          "hr": 2.83,
+          "ci_lo": 2.29,
+          "ci_hi": 3.49,
+          "p": 3.714323209410068e-22,
+          "evalue_pt": 3.49,
+          "evalue_ci": 2.93
+        }
+      },
+      "cox_adj_node_size": {
+        "n_complete": 3068,
+        "events_complete": 608,
+        "GrayZone_vs_Low": {
+          "ahr": 1.71,
+          "ci_lo": 1.42,
+          "ci_hi": 2.07,
+          "p": 2.7213686640342023e-08,
+          "evalue_pt": 2.26,
+          "evalue_ci": 1.86
+        },
+        "High_vs_Low": {
+          "ahr": 2.37,
+          "ci_lo": 1.87,
+          "ci_hi": 3.0,
+          "p": 8.524764757887875e-13,
+          "evalue_pt": 3.02,
+          "evalue_ci": 2.45
+        }
+      }
+    },
+    "untreated_natural_history": {
+      "n": 716,
+      "events": 247,
+      "median_fu_years": 11.96,
+      "km_by_consensus": {
+        "Concordant_Low": {
+          "n": 292,
+          "events": 69,
+          "events_by_t": 44,
+          "t_eval": 10.0,
+          "rate": 0.1642,
+          "ci_lo": 0.1245,
+          "ci_hi": 0.2148
+        },
+        "Assay_Discordant_GrayZone": {
+          "n": 310,
+          "events": 121,
+          "events_by_t": 102,
+          "t_eval": 10.0,
+          "rate": 0.3532,
+          "ci_lo": 0.3006,
+          "ci_hi": 0.412
+        },
+        "Concordant_High": {
+          "n": 114,
+          "events": 57,
+          "events_by_t": 54,
+          "t_eval": 10.0,
+          "rate": 0.4998,
+          "ci_lo": 0.4088,
+          "ci_hi": 0.5986
+        }
+      },
+      "km_by_n_high": {
+        "0": {
+          "n": 292,
+          "events": 69,
+          "events_by_t": 44,
+          "t_eval": 10.0,
+          "rate": 0.1642,
+          "ci_lo": 0.1245,
+          "ci_hi": 0.2148
+        },
+        "1": {
+          "n": 138,
+          "events": 38,
+          "events_by_t": 29,
+          "t_eval": 10.0,
+          "rate": 0.2317,
+          "ci_lo": 0.1669,
+          "ci_hi": 0.3165
+        },
+        "2": {
+          "n": 86,
+          "events": 38,
+          "events_by_t": 33,
+          "t_eval": 10.0,
+          "rate": 0.4005,
+          "ci_lo": 0.303,
+          "ci_hi": 0.5157
+        },
+        "3": {
+          "n": 86,
+          "events": 45,
+          "events_by_t": 40,
+          "t_eval": 10.0,
+          "rate": 0.495,
+          "ci_lo": 0.39,
+          "ci_hi": 0.6111
+        },
+        "4": {
+          "n": 114,
+          "events": 57,
+          "events_by_t": 54,
+          "t_eval": 10.0,
+          "rate": 0.4998,
+          "ci_lo": 0.4088,
+          "ci_hi": 0.5986
+        }
+      },
+      "c_index_single_assays": {
+        "RS": 0.6442,
+        "MP": 0.6629,
+        "ROR": 0.6243,
+        "EP": 0.643,
+        "Consensus_4Assay": 0.6628,
+        "EPclin": 0.6051,
+        "ROR_PT": 0.5933
+      },
+      "logrank_p_gz_vs_low": 5.0144703437942545e-05,
+      "logrank_p_hi_vs_gz": 0.004131135216358787,
+      "cox_unadj_cohort_strata": {
+        "GrayZone_vs_Low": {
+          "hr": 1.62,
+          "ci_lo": 1.2,
+          "ci_hi": 2.19,
+          "p": 0.0015305456718214356,
+          "evalue_pt": 2.15,
+          "evalue_ci": 1.53
+        },
+        "High_vs_Low": {
+          "hr": 2.63,
+          "ci_lo": 1.84,
+          "ci_hi": 3.75,
+          "p": 9.821904741711087e-08,
+          "evalue_pt": 3.29,
+          "evalue_ci": 2.42
+        }
+      },
+      "cox_adj_node_size": {
+        "n_complete": 517,
+        "events_complete": 168,
+        "GrayZone_vs_Low": {
+          "ahr": 1.48,
+          "ci_lo": 1.05,
+          "ci_hi": 2.08,
+          "p": 0.02541653868682209,
+          "evalue_pt": 1.95,
+          "evalue_ci": 1.22
+        },
+        "High_vs_Low": {
+          "ahr": 1.8,
+          "ci_lo": 1.14,
+          "ci_hi": 2.86,
+          "p": 0.01183536808204398,
+          "evalue_pt": 2.37,
+          "evalue_ci": 1.42
+        }
+      }
+    },
+    "chemo_et_treated": {
+      "n": 1192,
+      "events": 208,
+      "median_fu_years": 6.19,
+      "km_by_consensus": {
+        "Concordant_Low": {
+          "n": 286,
+          "events": 36,
+          "events_by_t": 32,
+          "t_eval": 10.0,
+          "rate": 0.1554,
+          "ci_lo": 0.1092,
+          "ci_hi": 0.2187
+        },
+        "Assay_Discordant_GrayZone": {
+          "n": 554,
+          "events": 97,
+          "events_by_t": 92,
+          "t_eval": 10.0,
+          "rate": 0.2582,
+          "ci_lo": 0.2053,
+          "ci_hi": 0.3216
+        },
+        "Concordant_High": {
+          "n": 352,
+          "events": 75,
+          "events_by_t": 73,
+          "t_eval": 10.0,
+          "rate": 0.2649,
+          "ci_lo": 0.2129,
+          "ci_hi": 0.3267
+        }
+      },
+      "km_by_n_high": {
+        "0": {
+          "n": 286,
+          "events": 36,
+          "events_by_t": 32,
+          "t_eval": 10.0,
+          "rate": 0.1554,
+          "ci_lo": 0.1092,
+          "ci_hi": 0.2187
+        },
+        "1": {
+          "n": 246,
+          "events": 47,
+          "events_by_t": 44,
+          "t_eval": 10.0,
+          "rate": 0.2831,
+          "ci_lo": 0.2022,
+          "ci_hi": 0.3874
+        },
+        "2": {
+          "n": 160,
+          "events": 27,
+          "events_by_t": 26,
+          "t_eval": 10.0,
+          "rate": 0.2605,
+          "ci_lo": 0.1753,
+          "ci_hi": 0.3767
+        },
+        "3": {
+          "n": 148,
+          "events": 23,
+          "events_by_t": 22,
+          "t_eval": 10.0,
+          "rate": 0.1896,
+          "ci_lo": 0.1273,
+          "ci_hi": 0.2771
+        },
+        "4": {
+          "n": 352,
+          "events": 75,
+          "events_by_t": 73,
+          "t_eval": 10.0,
+          "rate": 0.2649,
+          "ci_lo": 0.2129,
+          "ci_hi": 0.3267
+        }
+      },
+      "c_index_single_assays": {
+        "RS": 0.6004,
+        "MP": 0.5963,
+        "ROR": 0.5913,
+        "EP": 0.5996,
+        "Consensus_4Assay": 0.6062,
+        "EPclin": 0.6727,
+        "ROR_PT": 0.6225
+      },
+      "logrank_p_gz_vs_low": 0.005881681062483207,
+      "logrank_p_hi_vs_gz": 0.1532293666806163,
+      "cox_unadj_cohort_strata": {
+        "GrayZone_vs_Low": {
+          "hr": 1.89,
+          "ci_lo": 1.27,
+          "ci_hi": 2.8,
+          "p": 0.0015228731342255592,
+          "evalue_pt": 2.48,
+          "evalue_ci": 1.65
+        },
+        "High_vs_Low": {
+          "hr": 2.69,
+          "ci_lo": 1.79,
+          "ci_hi": 4.04,
+          "p": 2.002971841723912e-06,
+          "evalue_pt": 3.35,
+          "evalue_ci": 2.35
+        }
+      },
+      "cox_adj_node_size": {
+        "n_complete": 1167,
+        "events_complete": 201,
+        "GrayZone_vs_Low": {
+          "ahr": 1.86,
+          "ci_lo": 1.25,
+          "ci_hi": 2.75,
+          "p": 0.00207936963018727,
+          "evalue_pt": 2.43,
+          "evalue_ci": 1.61
+        },
+        "High_vs_Low": {
+          "ahr": 2.69,
+          "ci_lo": 1.78,
+          "ci_hi": 4.08,
+          "p": 3.0386493547024784e-06,
+          "evalue_pt": 3.36,
+          "evalue_ci": 2.34
+        }
+      }
+    },
+    "by_platform_et_only": {
+      "SCANB_RNAseq_ET_only_5yr": {
+        "n": 1476,
+        "events": 70,
+        "median_fu_years": 6.94,
+        "km_by_consensus": {
+          "Concordant_Low": {
+            "n": 743,
+            "events": 17,
+            "events_by_t": 7,
+            "t_eval": 5.0,
+            "rate": 0.0099,
+            "ci_lo": 0.0047,
+            "ci_hi": 0.0207
+          },
+          "Assay_Discordant_GrayZone": {
+            "n": 609,
+            "events": 37,
+            "events_by_t": 23,
+            "t_eval": 5.0,
+            "rate": 0.0412,
+            "ci_lo": 0.0276,
+            "ci_hi": 0.0614
+          },
+          "Concordant_High": {
+            "n": 124,
+            "events": 16,
+            "events_by_t": 12,
+            "t_eval": 5.0,
+            "rate": 0.1055,
+            "ci_lo": 0.0613,
+            "ci_hi": 0.1784
+          }
+        },
+        "km_by_n_high": {
+          "0": {
+            "n": 743,
+            "events": 17,
+            "events_by_t": 7,
+            "t_eval": 5.0,
+            "rate": 0.0099,
+            "ci_lo": 0.0047,
+            "ci_hi": 0.0207
+          },
+          "1": {
+            "n": 377,
+            "events": 10,
+            "events_by_t": 4,
+            "t_eval": 5.0,
+            "rate": 0.0114,
+            "ci_lo": 0.0043,
+            "ci_hi": 0.0302
+          },
+          "2": {
+            "n": 143,
+            "events": 17,
+            "events_by_t": 9,
+            "t_eval": 5.0,
+            "rate": 0.0689,
+            "ci_lo": 0.0364,
+            "ci_hi": 0.1283
+          },
+          "3": {
+            "n": 89,
+            "events": 10,
+            "events_by_t": 10,
+            "t_eval": 5.0,
+            "rate": 0.1228,
+            "ci_lo": 0.0679,
+            "ci_hi": 0.2165
+          },
+          "4": {
+            "n": 124,
+            "events": 16,
+            "events_by_t": 12,
+            "t_eval": 5.0,
+            "rate": 0.1055,
+            "ci_lo": 0.0613,
+            "ci_hi": 0.1784
+          }
+        },
+        "c_index_single_assays": {
+          "RS": 0.737,
+          "MP": 0.7321,
+          "ROR": 0.7073,
+          "EP": 0.7465,
+          "Consensus_4Assay": 0.7558,
+          "EPclin": 0.7794,
+          "ROR_PT": 0.7407
+        },
+        "logrank_p_gz_vs_low": 0.00015956733440341086,
+        "logrank_p_hi_vs_gz": 0.007787870714347019,
+        "cox_unadj_cohort_strata": {
+          "GrayZone_vs_Low": {
+            "hr": 2.86,
+            "ci_lo": 1.61,
+            "ci_hi": 5.07,
+            "p": 0.0003400894265470259,
+            "evalue_pt": 5.16,
+            "evalue_ci": 2.6
+          },
+          "High_vs_Low": {
+            "hr": 6.09,
+            "ci_lo": 3.07,
+            "ci_hi": 12.07,
+            "p": 2.212631531191246e-07,
+            "evalue_pt": 11.66,
+            "evalue_ci": 5.6
+          }
+        },
+        "cox_adj_node_size": {
+          "n_complete": 1433,
+          "events_complete": 69,
+          "GrayZone_vs_Low": {
+            "ahr": 2.85,
+            "ci_lo": 1.58,
+            "ci_hi": 5.12,
+            "p": 0.0004766169695031717,
+            "evalue_pt": 5.14,
+            "evalue_ci": 2.54
+          },
+          "High_vs_Low": {
+            "ahr": 6.2,
+            "ci_lo": 3.09,
+            "ci_hi": 12.43,
+            "p": 2.748372378235447e-07,
+            "evalue_pt": 11.88,
+            "evalue_ci": 5.63
+          }
+        }
+      },
+      "METABRIC_Illumina_ET_only_10yr": {
+        "n": 882,
+        "events": 320,
+        "median_fu_years": 12.14,
+        "km_by_consensus": {
+          "Concordant_Low": {
+            "n": 310,
+            "events": 84,
+            "events_by_t": 58,
+            "t_eval": 10.0,
+            "rate": 0.2234,
+            "ci_lo": 0.1763,
+            "ci_hi": 0.2808
+          },
+          "Assay_Discordant_GrayZone": {
+            "n": 423,
+            "events": 162,
+            "events_by_t": 134,
+            "t_eval": 10.0,
+            "rate": 0.3588,
+            "ci_lo": 0.3113,
+            "ci_hi": 0.4111
+          },
+          "Concordant_High": {
+            "n": 149,
+            "events": 74,
+            "events_by_t": 68,
+            "t_eval": 10.0,
+            "rate": 0.4773,
+            "ci_lo": 0.3983,
+            "ci_hi": 0.5634
+          }
+        },
+        "km_by_n_high": {
+          "0": {
+            "n": 310,
+            "events": 84,
+            "events_by_t": 58,
+            "t_eval": 10.0,
+            "rate": 0.2234,
+            "ci_lo": 0.1763,
+            "ci_hi": 0.2808
+          },
+          "1": {
+            "n": 155,
+            "events": 50,
+            "events_by_t": 38,
+            "t_eval": 10.0,
+            "rate": 0.2849,
+            "ci_lo": 0.2146,
+            "ci_hi": 0.3723
+          },
+          "2": {
+            "n": 154,
+            "events": 55,
+            "events_by_t": 47,
+            "t_eval": 10.0,
+            "rate": 0.3478,
+            "ci_lo": 0.2726,
+            "ci_hi": 0.4367
+          },
+          "3": {
+            "n": 114,
+            "events": 57,
+            "events_by_t": 49,
+            "t_eval": 10.0,
+            "rate": 0.4708,
+            "ci_lo": 0.3779,
+            "ci_hi": 0.574
+          },
+          "4": {
+            "n": 149,
+            "events": 74,
+            "events_by_t": 68,
+            "t_eval": 10.0,
+            "rate": 0.4773,
+            "ci_lo": 0.3983,
+            "ci_hi": 0.5634
+          }
+        },
+        "c_index_single_assays": {
+          "RS": 0.6251,
+          "MP": 0.5846,
+          "ROR": 0.6187,
+          "EP": 0.625,
+          "Consensus_4Assay": 0.6276,
+          "EPclin": 0.6669,
+          "ROR_PT": 0.6352
+        },
+        "logrank_p_gz_vs_low": 0.002846557558781575,
+        "logrank_p_hi_vs_gz": 0.006190636755699998,
+        "cox_unadj_cohort_strata": {
+          "GrayZone_vs_Low": {
+            "hr": 1.5,
+            "ci_lo": 1.15,
+            "ci_hi": 1.95,
+            "p": 0.0028268566432245543,
+            "evalue_pt": 1.97,
+            "evalue_ci": 1.43
+          },
+          "High_vs_Low": {
+            "hr": 2.19,
+            "ci_lo": 1.6,
+            "ci_hi": 3.0,
+            "p": 9.259176046945245e-07,
+            "evalue_pt": 2.83,
+            "evalue_ci": 2.12
+          }
+        },
+        "cox_adj_node_size": {
+          "n_complete": 853,
+          "events_complete": 310,
+          "GrayZone_vs_Low": {
+            "ahr": 1.44,
+            "ci_lo": 1.1,
+            "ci_hi": 1.88,
+            "p": 0.00876421875193685,
+            "evalue_pt": 1.89,
+            "evalue_ci": 1.33
+          },
+          "High_vs_Low": {
+            "ahr": 2.07,
+            "ci_lo": 1.5,
+            "ci_hi": 2.85,
+            "p": 1.0338457304002173e-05,
+            "evalue_pt": 2.68,
+            "evalue_ci": 1.97
+          }
+        }
+      },
+      "Affymetrix_ET_only_10yr": {
+        "n": 418,
+        "events": 105,
+        "median_fu_years": 9.78,
+        "km_by_consensus": {
+          "Concordant_Low": {
+            "n": 183,
+            "events": 25,
+            "events_by_t": 19,
+            "t_eval": 10.0,
+            "rate": 0.1422,
+            "ci_lo": 0.092,
+            "ci_hi": 0.2163
+          },
+          "Assay_Discordant_GrayZone": {
+            "n": 202,
+            "events": 65,
+            "events_by_t": 59,
+            "t_eval": 10.0,
+            "rate": 0.3435,
+            "ci_lo": 0.2756,
+            "ci_hi": 0.4226
+          },
+          "Concordant_High": {
+            "n": 33,
+            "events": 15,
+            "events_by_t": 13,
+            "t_eval": 10.0,
+            "rate": 0.4016,
+            "ci_lo": 0.2557,
+            "ci_hi": 0.5904
+          }
+        },
+        "km_by_n_high": {
+          "0": {
+            "n": 183,
+            "events": 25,
+            "events_by_t": 19,
+            "t_eval": 10.0,
+            "rate": 0.1422,
+            "ci_lo": 0.092,
+            "ci_hi": 0.2163
+          },
+          "1": {
+            "n": 128,
+            "events": 37,
+            "events_by_t": 35,
+            "t_eval": 10.0,
+            "rate": 0.3353,
+            "ci_lo": 0.2505,
+            "ci_hi": 0.4394
+          },
+          "2": {
+            "n": 50,
+            "events": 19,
+            "events_by_t": 15,
+            "t_eval": 10.0,
+            "rate": 0.3318,
+            "ci_lo": 0.2135,
+            "ci_hi": 0.4919
+          },
+          "3": {
+            "n": 24,
+            "events": 9,
+            "events_by_t": 9,
+            "t_eval": 10.0,
+            "rate": 0.4375,
+            "ci_lo": 0.2557,
+            "ci_hi": 0.674
+          },
+          "4": {
+            "n": 33,
+            "events": 15,
+            "events_by_t": 13,
+            "t_eval": 10.0,
+            "rate": 0.4016,
+            "ci_lo": 0.2557,
+            "ci_hi": 0.5904
+          }
+        },
+        "c_index_single_assays": {
+          "RS": 0.6059,
+          "MP": 0.6147,
+          "ROR": 0.6597,
+          "EP": 0.6875,
+          "Consensus_4Assay": 0.6837,
+          "EPclin": 0.7473,
+          "ROR_PT": 0.7405
+        },
+        "logrank_p_gz_vs_low": 1.6418092717143035e-06,
+        "logrank_p_hi_vs_gz": 0.2711741306065456,
+        "cox_unadj_cohort_strata": {
+          "GrayZone_vs_Low": {
+            "hr": 3.01,
+            "ci_lo": 1.89,
+            "ci_hi": 4.79,
+            "p": 3.5385367586036306e-06,
+            "evalue_pt": 3.67,
+            "evalue_ci": 2.47
+          },
+          "High_vs_Low": {
+            "hr": 4.0,
+            "ci_lo": 2.1,
+            "ci_hi": 7.6,
+            "p": 2.411825206831269e-05,
+            "evalue_pt": 4.56,
+            "evalue_ci": 2.72
+          }
+        },
+        "cox_adj_node_size": {
+          "n_complete": 223,
+          "events_complete": 57,
+          "GrayZone_vs_Low": {
+            "ahr": 3.62,
+            "ci_lo": 1.89,
+            "ci_hi": 6.92,
+            "p": 9.974945085232194e-05,
+            "evalue_pt": 4.23,
+            "evalue_ci": 2.48
+          },
+          "High_vs_Low": {
+            "ahr": 4.35,
+            "ci_lo": 1.78,
+            "ci_hi": 10.62,
+            "p": 0.0012467258923042933,
+            "evalue_pt": 4.85,
+            "evalue_ci": 2.34
+          }
+        }
+      },
+      "Affymetrix_ChemoNaive_10yr": {
+        "n": 796,
+        "events": 211,
+        "median_fu_years": 9.91,
+        "km_by_consensus": {
+          "Concordant_Low": {
+            "n": 331,
+            "events": 42,
+            "events_by_t": 34,
+            "t_eval": 10.0,
+            "rate": 0.1297,
+            "ci_lo": 0.0935,
+            "ci_hi": 0.1784
+          },
+          "Assay_Discordant_GrayZone": {
+            "n": 368,
+            "events": 123,
+            "events_by_t": 110,
+            "t_eval": 10.0,
+            "rate": 0.3314,
+            "ci_lo": 0.2826,
+            "ci_hi": 0.3861
+          },
+          "Concordant_High": {
+            "n": 97,
+            "events": 46,
+            "events_by_t": 44,
+            "t_eval": 10.0,
+            "rate": 0.4647,
+            "ci_lo": 0.3699,
+            "ci_hi": 0.5707
+          }
+        },
+        "km_by_n_high": {
+          "0": {
+            "n": 331,
+            "events": 42,
+            "events_by_t": 34,
+            "t_eval": 10.0,
+            "rate": 0.1297,
+            "ci_lo": 0.0935,
+            "ci_hi": 0.1784
+          },
+          "1": {
+            "n": 203,
+            "events": 56,
+            "events_by_t": 50,
+            "t_eval": 10.0,
+            "rate": 0.2859,
+            "ci_lo": 0.2235,
+            "ci_hi": 0.3613
+          },
+          "2": {
+            "n": 102,
+            "events": 39,
+            "events_by_t": 33,
+            "t_eval": 10.0,
+            "rate": 0.3422,
+            "ci_lo": 0.2563,
+            "ci_hi": 0.447
+          },
+          "3": {
+            "n": 63,
+            "events": 28,
+            "events_by_t": 27,
+            "t_eval": 10.0,
+            "rate": 0.4598,
+            "ci_lo": 0.3418,
+            "ci_hi": 0.5961
+          },
+          "4": {
+            "n": 97,
+            "events": 46,
+            "events_by_t": 44,
+            "t_eval": 10.0,
+            "rate": 0.4647,
+            "ci_lo": 0.3699,
+            "ci_hi": 0.5707
+          }
+        },
+        "c_index_single_assays": {
+          "RS": 0.6621,
+          "MP": 0.6592,
+          "ROR": 0.6726,
+          "EP": 0.695,
+          "Consensus_4Assay": 0.708,
+          "EPclin": 0.7456,
+          "ROR_PT": 0.7313
+        },
+        "logrank_p_gz_vs_low": 4.0317306198947805e-11,
+        "logrank_p_hi_vs_gz": 0.002773894552990831,
+        "cox_unadj_cohort_strata": {
+          "GrayZone_vs_Low": {
+            "hr": 2.75,
+            "ci_lo": 1.92,
+            "ci_hi": 3.93,
+            "p": 2.7956531735901777e-08,
+            "evalue_pt": 3.41,
+            "evalue_ci": 2.52
+          },
+          "High_vs_Low": {
+            "hr": 4.39,
+            "ci_lo": 2.86,
+            "ci_hi": 6.75,
+            "p": 1.408249029805502e-11,
+            "evalue_pt": 4.88,
+            "evalue_ci": 3.52
+          }
+        },
+        "cox_adj_node_size": {
+          "n_complete": 421,
+          "events_complete": 94,
+          "GrayZone_vs_Low": {
+            "ahr": 3.16,
+            "ci_lo": 1.91,
+            "ci_hi": 5.22,
+            "p": 7.682486439416793e-06,
+            "evalue_pt": 3.81,
+            "evalue_ci": 2.5
+          },
+          "High_vs_Low": {
+            "ahr": 3.66,
+            "ci_lo": 1.87,
+            "ci_hi": 7.18,
+            "p": 0.00015987661061373645,
+            "evalue_pt": 4.27,
+            "evalue_ci": 2.45
+          }
+        }
+      }
+    },
+    "east_asia_taiwan_gse20685": {
+      "n": 185,
+      "events": 43,
+      "median_fu_years": 9.4,
+      "km_by_consensus": {
+        "Concordant_Low": {
+          "n": 95,
+          "events": 13,
+          "events_by_t": 12,
+          "t_eval": 10.0,
+          "rate": 0.1394,
+          "ci_lo": 0.081,
+          "ci_hi": 0.234
+        },
+        "Assay_Discordant_GrayZone": {
+          "n": 55,
+          "events": 17,
+          "events_by_t": 17,
+          "t_eval": 10.0,
+          "rate": 0.3187,
+          "ci_lo": 0.2112,
+          "ci_hi": 0.4625
+        },
+        "Concordant_High": {
+          "n": 35,
+          "events": 13,
+          "events_by_t": 13,
+          "t_eval": 10.0,
+          "rate": 0.3764,
+          "ci_lo": 0.2384,
+          "ci_hi": 0.5591
+        }
+      },
+      "km_by_n_high": {
+        "0": {
+          "n": 95,
+          "events": 13,
+          "events_by_t": 12,
+          "t_eval": 10.0,
+          "rate": 0.1394,
+          "ci_lo": 0.081,
+          "ci_hi": 0.234
+        },
+        "1": {
+          "n": 25,
+          "events": 6,
+          "events_by_t": 6,
+          "t_eval": 10.0,
+          "rate": 0.2533,
+          "ci_lo": 0.1213,
+          "ci_hi": 0.4832
+        },
+        "2": {
+          "n": 14,
+          "events": 5,
+          "events_by_t": 5,
+          "t_eval": 10.0,
+          "rate": 0.3846,
+          "ci_lo": 0.1816,
+          "ci_hi": 0.6917
+        },
+        "3": {
+          "n": 16,
+          "events": 6,
+          "events_by_t": 6,
+          "t_eval": 10.0,
+          "rate": 0.375,
+          "ci_lo": 0.1891,
+          "ci_hi": 0.6514
+        },
+        "4": {
+          "n": 35,
+          "events": 13,
+          "events_by_t": 13,
+          "t_eval": 10.0,
+          "rate": 0.3764,
+          "ci_lo": 0.2384,
+          "ci_hi": 0.5591
+        }
+      },
+      "c_index_single_assays": {
+        "RS": 0.6702,
+        "MP": 0.657,
+        "ROR": 0.6319,
+        "EP": 0.6727,
+        "Consensus_4Assay": 0.6666,
+        "EPclin": 0.7441,
+        "ROR_PT": 0.6627
+      },
+      "logrank_p_gz_vs_low": 0.00775163252157317,
+      "logrank_p_hi_vs_gz": 0.4720737066276235,
+      "cox_unadj_cohort_strata": {
+        "GrayZone_vs_Low": {
+          "hr": 2.56,
+          "ci_lo": 1.24,
+          "ci_hi": 5.27,
+          "p": 0.010859002755844416,
+          "evalue_pt": 3.22,
+          "evalue_ci": 1.6
+        },
+        "High_vs_Low": {
+          "hr": 3.35,
+          "ci_lo": 1.55,
+          "ci_hi": 7.23,
+          "p": 0.002077375690508552,
+          "evalue_pt": 3.99,
+          "evalue_ci": 2.05
+        }
+      },
+      "cox_adj_node_size": {
+        "n_complete": 184,
+        "events_complete": 43,
+        "GrayZone_vs_Low": {
+          "ahr": 1.99,
+          "ci_lo": 0.96,
+          "ci_hi": 4.14,
+          "p": 0.0660049282155779,
+          "evalue_pt": 2.59,
+          "evalue_ci": 1.0
+        },
+        "High_vs_Low": {
+          "ahr": 2.63,
+          "ci_lo": 1.22,
+          "ci_hi": 5.7,
+          "p": 0.013892943384956773,
+          "evalue_pt": 3.3,
+          "evalue_ci": 1.56
+        }
+      }
+    },
+    "subgroups_pure_et_only": {
+      "pN0": {
+        "n": 1626,
+        "events": 176,
+        "median_fu_years": 8.13,
+        "km_by_consensus": {
+          "Concordant_Low": {
+            "n": 761,
+            "events": 53,
+            "events_by_t": 40,
+            "t_eval": 10.0,
+            "rate": 0.0852,
+            "ci_lo": 0.0607,
+            "ci_hi": 0.119
+          },
+          "Assay_Discordant_GrayZone": {
+            "n": 697,
+            "events": 88,
+            "events_by_t": 79,
+            "t_eval": 10.0,
+            "rate": 0.1614,
+            "ci_lo": 0.1288,
+            "ci_hi": 0.2013
+          },
+          "Concordant_High": {
+            "n": 168,
+            "events": 35,
+            "events_by_t": 33,
+            "t_eval": 10.0,
+            "rate": 0.2198,
+            "ci_lo": 0.1603,
+            "ci_hi": 0.2972
+          }
+        },
+        "km_by_n_high": {
+          "0": {
+            "n": 761,
+            "events": 53,
+            "events_by_t": 40,
+            "t_eval": 10.0,
+            "rate": 0.0852,
+            "ci_lo": 0.0607,
+            "ci_hi": 0.119
+          },
+          "1": {
+            "n": 400,
+            "events": 27,
+            "events_by_t": 25,
+            "t_eval": 10.0,
+            "rate": 0.1006,
+            "ci_lo": 0.067,
+            "ci_hi": 0.1498
+          },
+          "2": {
+            "n": 179,
+            "events": 35,
+            "events_by_t": 30,
+            "t_eval": 10.0,
+            "rate": 0.2165,
+            "ci_lo": 0.1535,
+            "ci_hi": 0.3004
+          },
+          "3": {
+            "n": 118,
+            "events": 26,
+            "events_by_t": 24,
+            "t_eval": 10.0,
+            "rate": 0.2676,
+            "ci_lo": 0.1795,
+            "ci_hi": 0.3874
+          },
+          "4": {
+            "n": 168,
+            "events": 35,
+            "events_by_t": 33,
+            "t_eval": 10.0,
+            "rate": 0.2198,
+            "ci_lo": 0.1603,
+            "ci_hi": 0.2972
+          }
+        },
+        "c_index_single_assays": {
+          "RS": 0.6942,
+          "MP": 0.6729,
+          "ROR": 0.6855,
+          "EP": 0.678,
+          "Consensus_4Assay": 0.706,
+          "EPclin": 0.722,
+          "ROR_PT": 0.722
+        },
+        "logrank_p_gz_vs_low": 0.0030603007771541385,
+        "logrank_p_hi_vs_gz": 0.014420754428045933,
+        "cox_unadj_cohort_strata": {
+          "GrayZone_vs_Low": {
+            "hr": 1.52,
+            "ci_lo": 1.08,
+            "ci_hi": 2.15,
+            "p": 0.017055821588655026,
+            "evalue_pt": 2.01,
+            "evalue_ci": 1.29
+          },
+          "High_vs_Low": {
+            "hr": 2.25,
+            "ci_lo": 1.46,
+            "ci_hi": 3.48,
+            "p": 0.00025857961983934147,
+            "evalue_pt": 2.89,
+            "evalue_ci": 1.92
+          }
+        },
+        "cox_adj_error": "delta contains nan value(s). Convergence halted. Please see the following tips in the lifelines documentation: https://lifelines.readthedocs.io/en/latest/Examples.html#problems-with-convergence-in-the-cox-proportional-hazard-model"
+      },
+      "pN1_pos": {
+        "n": 1075,
+        "events": 307,
+        "median_fu_years": 9.1,
+        "km_by_consensus": {
+          "Concordant_Low": {
+            "n": 443,
+            "events": 69,
+            "events_by_t": 50,
+            "t_eval": 10.0,
+            "rate": 0.1593,
+            "ci_lo": 0.1212,
+            "ci_hi": 0.2079
+          },
+          "Assay_Discordant_GrayZone": {
+            "n": 499,
+            "events": 170,
+            "events_by_t": 147,
+            "t_eval": 10.0,
+            "rate": 0.3691,
+            "ci_lo": 0.3208,
+            "ci_hi": 0.4221
+          },
+          "Concordant_High": {
+            "n": 133,
+            "events": 68,
+            "events_by_t": 62,
+            "t_eval": 10.0,
+            "rate": 0.5192,
+            "ci_lo": 0.4304,
+            "ci_hi": 0.6144
+          }
+        },
+        "km_by_n_high": {
+          "0": {
+            "n": 443,
+            "events": 69,
+            "events_by_t": 50,
+            "t_eval": 10.0,
+            "rate": 0.1593,
+            "ci_lo": 0.1212,
+            "ci_hi": 0.2079
+          },
+          "1": {
+            "n": 239,
+            "events": 69,
+            "events_by_t": 57,
+            "t_eval": 10.0,
+            "rate": 0.3191,
+            "ci_lo": 0.251,
+            "ci_hi": 0.4001
+          },
+          "2": {
+            "n": 158,
+            "events": 53,
+            "events_by_t": 47,
+            "t_eval": 10.0,
+            "rate": 0.3629,
+            "ci_lo": 0.2833,
+            "ci_hi": 0.4567
+          },
+          "3": {
+            "n": 102,
+            "events": 48,
+            "events_by_t": 43,
+            "t_eval": 10.0,
+            "rate": 0.4973,
+            "ci_lo": 0.3921,
+            "ci_hi": 0.6133
+          },
+          "4": {
+            "n": 133,
+            "events": 68,
+            "events_by_t": 62,
+            "t_eval": 10.0,
+            "rate": 0.5192,
+            "ci_lo": 0.4304,
+            "ci_hi": 0.6144
+          }
+        },
+        "c_index_single_assays": {
+          "RS": 0.6749,
+          "MP": 0.6524,
+          "ROR": 0.6712,
+          "EP": 0.6854,
+          "Consensus_4Assay": 0.6972,
+          "EPclin": 0.7201,
+          "ROR_PT": 0.6995
+        },
+        "logrank_p_gz_vs_low": 1.6648848938932173e-11,
+        "logrank_p_hi_vs_gz": 0.0003408589005471581,
+        "cox_unadj_cohort_strata": {
+          "GrayZone_vs_Low": {
+            "hr": 2.3,
+            "ci_lo": 1.73,
+            "ci_hi": 3.06,
+            "p": 8.984906932275526e-09,
+            "evalue_pt": 2.95,
+            "evalue_ci": 2.28
+          },
+          "High_vs_Low": {
+            "hr": 3.46,
+            "ci_lo": 2.46,
+            "ci_hi": 4.87,
+            "p": 1.08610040963797e-12,
+            "evalue_pt": 4.09,
+            "evalue_ci": 3.11
+          }
+        },
+        "cox_adj_error": "delta contains nan value(s). Convergence halted. Please see the following tips in the lifelines documentation: https://lifelines.readthedocs.io/en/latest/Examples.html#problems-with-convergence-in-the-cox-proportional-hazard-model"
+      },
+      "Age_le50": {
+        "n": 229,
+        "events": 35,
+        "median_fu_years": 8.59,
+        "km_by_consensus": {
+          "Concordant_Low": {
+            "n": 117,
+            "events": 15,
+            "events_by_t": 11,
+            "t_eval": 10.0,
+            "rate": 0.1305,
+            "ci_lo": 0.0701,
+            "ci_hi": 0.2358
+          },
+          "Assay_Discordant_GrayZone": {
+            "n": 90,
+            "events": 11,
+            "events_by_t": 9,
+            "t_eval": 10.0,
+            "rate": 0.1252,
+            "ci_lo": 0.0663,
+            "ci_hi": 0.2296
+          },
+          "Concordant_High": {
+            "n": 22,
+            "events": 9,
+            "events_by_t": 7,
+            "t_eval": 10.0,
+            "rate": 0.3452,
+            "ci_lo": 0.1805,
+            "ci_hi": 0.5939
+          }
+        },
+        "km_by_n_high": {
+          "0": {
+            "n": 117,
+            "events": 15,
+            "events_by_t": 11,
+            "t_eval": 10.0,
+            "rate": 0.1305,
+            "ci_lo": 0.0701,
+            "ci_hi": 0.2358
+          },
+          "1": {
+            "n": 61,
+            "events": 5,
+            "events_by_t": 3,
+            "t_eval": 10.0,
+            "rate": 0.0743,
+            "ci_lo": 0.0239,
+            "ci_hi": 0.2181
+          },
+          "2": {
+            "n": 16,
+            "events": 2,
+            "events_by_t": 2,
+            "t_eval": 10.0,
+            "rate": 0.125,
+            "ci_lo": 0.0328,
+            "ci_hi": 0.414
+          },
+          "3": {
+            "n": 13,
+            "events": 4,
+            "events_by_t": 4,
+            "t_eval": 10.0,
+            "rate": 0.3526,
+            "ci_lo": 0.1462,
+            "ci_hi": 0.6977
+          },
+          "4": {
+            "n": 22,
+            "events": 9,
+            "events_by_t": 7,
+            "t_eval": 10.0,
+            "rate": 0.3452,
+            "ci_lo": 0.1805,
+            "ci_hi": 0.5939
+          }
+        },
+        "c_index_single_assays": {
+          "RS": 0.6981,
+          "MP": 0.7604,
+          "ROR": 0.704,
+          "EP": 0.6642,
+          "Consensus_4Assay": 0.7405,
+          "EPclin": 0.7477,
+          "ROR_PT": 0.7612
+        },
+        "logrank_p_gz_vs_low": 0.9857916936992973,
+        "logrank_p_hi_vs_gz": 0.001681312274527781,
+        "cox_unadj_cohort_strata": {
+          "GrayZone_vs_Low": {
+            "hr": 1.01,
+            "ci_lo": 0.46,
+            "ci_hi": 2.2,
+            "p": 0.9865666078104612,
+            "evalue_pt": 1.09,
+            "evalue_ci": 1.0
+          },
+          "High_vs_Low": {
+            "hr": 3.04,
+            "ci_lo": 1.31,
+            "ci_hi": 7.1,
+            "p": 0.009929064944974472,
+            "evalue_pt": 3.7,
+            "evalue_ci": 1.7
+          }
+        },
+        "cox_adj_node_size": {
+          "n_complete": 222,
+          "events_complete": 35,
+          "GrayZone_vs_Low": {
+            "ahr": 0.95,
+            "ci_lo": 0.42,
+            "ci_hi": 2.18,
+            "p": 0.9118152693390715,
+            "evalue_pt": 1.27,
+            "evalue_ci": 4.22
+          },
+          "High_vs_Low": {
+            "ahr": 3.94,
+            "ci_lo": 1.59,
+            "ci_hi": 9.75,
+            "p": 0.00299022623225464,
+            "evalue_pt": 4.51,
+            "evalue_ci": 2.1
+          }
+        }
+      },
+      "Age_gt50": {
+        "n": 2359,
+        "events": 412,
+        "median_fu_years": 8.21,
+        "km_by_consensus": {
+          "Concordant_Low": {
+            "n": 1045,
+            "events": 99,
+            "events_by_t": 73,
+            "t_eval": 10.0,
+            "rate": 0.1105,
+            "ci_lo": 0.0868,
+            "ci_hi": 0.1401
+          },
+          "Assay_Discordant_GrayZone": {
+            "n": 1047,
+            "events": 223,
+            "events_by_t": 194,
+            "t_eval": 10.0,
+            "rate": 0.2534,
+            "ci_lo": 0.2212,
+            "ci_hi": 0.2893
+          },
+          "Concordant_High": {
+            "n": 267,
+            "events": 90,
+            "events_by_t": 85,
+            "t_eval": 10.0,
+            "rate": 0.3616,
+            "ci_lo": 0.3019,
+            "ci_hi": 0.4291
+          }
+        },
+        "km_by_n_high": {
+          "0": {
+            "n": 1045,
+            "events": 99,
+            "events_by_t": 73,
+            "t_eval": 10.0,
+            "rate": 0.1105,
+            "ci_lo": 0.0868,
+            "ci_hi": 0.1401
+          },
+          "1": {
+            "n": 543,
+            "events": 74,
+            "events_by_t": 64,
+            "t_eval": 10.0,
+            "rate": 0.1767,
+            "ci_lo": 0.1373,
+            "ci_hi": 0.2259
+          },
+          "2": {
+            "n": 303,
+            "events": 81,
+            "events_by_t": 70,
+            "t_eval": 10.0,
+            "rate": 0.3019,
+            "ci_lo": 0.2436,
+            "ci_hi": 0.3705
+          },
+          "3": {
+            "n": 201,
+            "events": 68,
+            "events_by_t": 60,
+            "t_eval": 10.0,
+            "rate": 0.3729,
+            "ci_lo": 0.297,
+            "ci_hi": 0.4608
+          },
+          "4": {
+            "n": 267,
+            "events": 90,
+            "events_by_t": 85,
+            "t_eval": 10.0,
+            "rate": 0.3616,
+            "ci_lo": 0.3019,
+            "ci_hi": 0.4291
+          }
+        },
+        "c_index_single_assays": {
+          "RS": 0.7022,
+          "MP": 0.6617,
+          "ROR": 0.6886,
+          "EP": 0.6924,
+          "Consensus_4Assay": 0.7119,
+          "EPclin": 0.7532,
+          "ROR_PT": 0.7186
+        },
+        "logrank_p_gz_vs_low": 1.4916117538629225e-12,
+        "logrank_p_hi_vs_gz": 9.991265550485577e-05,
+        "cox_unadj_cohort_strata": {
+          "GrayZone_vs_Low": {
+            "hr": 2.06,
+            "ci_lo": 1.62,
+            "ci_hi": 2.61,
+            "p": 3.830035161151999e-09,
+            "evalue_pt": 2.67,
+            "evalue_ci": 2.14
+          },
+          "High_vs_Low": {
+            "hr": 3.01,
+            "ci_lo": 2.25,
+            "ci_hi": 4.03,
+            "p": 1.2277172275251658e-13,
+            "evalue_pt": 3.67,
+            "evalue_ci": 2.89
+          }
+        },
+        "cox_adj_node_size": {
+          "n_complete": 2287,
+          "events_complete": 401,
+          "GrayZone_vs_Low": {
+            "ahr": 1.97,
+            "ci_lo": 1.54,
+            "ci_hi": 2.51,
+            "p": 6.431213160978888e-08,
+            "evalue_pt": 2.57,
+            "evalue_ci": 2.03
+          },
+          "High_vs_Low": {
+            "ahr": 2.73,
+            "ci_lo": 2.02,
+            "ci_hi": 3.68,
+            "p": 5.2910044328406963e-11,
+            "evalue_pt": 3.39,
+            "evalue_ci": 2.63
+          }
+        }
+      }
+    },
+    "subgroups_chemo_naive": {
+      "pN0": {
+        "n": 2335,
+        "events": 409,
+        "median_fu_years": 8.93,
+        "km_by_consensus": {
+          "Concordant_Low": {
+            "n": 1056,
+            "events": 116,
+            "events_by_t": 80,
+            "t_eval": 10.0,
+            "rate": 0.101,
+            "ci_lo": 0.0807,
+            "ci_hi": 0.1259
+          },
+          "Assay_Discordant_GrayZone": {
+            "n": 1007,
+            "events": 207,
+            "events_by_t": 180,
+            "t_eval": 10.0,
+            "rate": 0.2221,
+            "ci_lo": 0.1936,
+            "ci_hi": 0.254
+          },
+          "Concordant_High": {
+            "n": 272,
+            "events": 86,
+            "events_by_t": 82,
+            "t_eval": 10.0,
+            "rate": 0.3244,
+            "ci_lo": 0.2695,
+            "ci_hi": 0.3873
+          }
+        },
+        "km_by_n_high": {
+          "0": {
+            "n": 1056,
+            "events": 116,
+            "events_by_t": 80,
+            "t_eval": 10.0,
+            "rate": 0.101,
+            "ci_lo": 0.0807,
+            "ci_hi": 0.1259
+          },
+          "1": {
+            "n": 536,
+            "events": 64,
+            "events_by_t": 53,
+            "t_eval": 10.0,
+            "rate": 0.1323,
+            "ci_lo": 0.1015,
+            "ci_hi": 0.1713
+          },
+          "2": {
+            "n": 268,
+            "events": 74,
+            "events_by_t": 64,
+            "t_eval": 10.0,
+            "rate": 0.2816,
+            "ci_lo": 0.2258,
+            "ci_hi": 0.3476
+          },
+          "3": {
+            "n": 203,
+            "events": 69,
+            "events_by_t": 63,
+            "t_eval": 10.0,
+            "rate": 0.3639,
+            "ci_lo": 0.2929,
+            "ci_hi": 0.4459
+          },
+          "4": {
+            "n": 272,
+            "events": 86,
+            "events_by_t": 82,
+            "t_eval": 10.0,
+            "rate": 0.3244,
+            "ci_lo": 0.2695,
+            "ci_hi": 0.3873
+          }
+        },
+        "c_index_single_assays": {
+          "RS": 0.6912,
+          "MP": 0.6841,
+          "ROR": 0.6705,
+          "EP": 0.669,
+          "Consensus_4Assay": 0.7037,
+          "EPclin": 0.6736,
+          "ROR_PT": 0.6777
+        },
+        "logrank_p_gz_vs_low": 5.59539671731766e-08,
+        "logrank_p_hi_vs_gz": 7.126043667335206e-05,
+        "cox_unadj_cohort_strata": {
+          "GrayZone_vs_Low": {
+            "hr": 1.59,
+            "ci_lo": 1.26,
+            "ci_hi": 2.0,
+            "p": 7.714731890464054e-05,
+            "evalue_pt": 2.1,
+            "evalue_ci": 1.63
+          },
+          "High_vs_Low": {
+            "hr": 2.39,
+            "ci_lo": 1.8,
+            "ci_hi": 3.17,
+            "p": 1.4963200849542335e-09,
+            "evalue_pt": 3.04,
+            "evalue_ci": 2.37
+          }
+        },
+        "cox_adj_error": "delta contains nan value(s). Convergence halted. Please see the following tips in the lifelines documentation: https://lifelines.readthedocs.io/en/latest/Examples.html#problems-with-convergence-in-the-cox-proportional-hazard-model"
+      },
+      "pN1_pos": {
+        "n": 1107,
+        "events": 317,
+        "median_fu_years": 9.11,
+        "km_by_consensus": {
+          "Concordant_Low": {
+            "n": 456,
+            "events": 71,
+            "events_by_t": 51,
+            "t_eval": 10.0,
+            "rate": 0.1564,
+            "ci_lo": 0.1193,
+            "ci_hi": 0.2036
+          },
+          "Assay_Discordant_GrayZone": {
+            "n": 511,
+            "events": 174,
+            "events_by_t": 150,
+            "t_eval": 10.0,
+            "rate": 0.3656,
+            "ci_lo": 0.3182,
+            "ci_hi": 0.4176
+          },
+          "Concordant_High": {
+            "n": 140,
+            "events": 72,
+            "events_by_t": 66,
+            "t_eval": 10.0,
+            "rate": 0.5312,
+            "ci_lo": 0.4435,
+            "ci_hi": 0.6245
+          }
+        },
+        "km_by_n_high": {
+          "0": {
+            "n": 456,
+            "events": 71,
+            "events_by_t": 51,
+            "t_eval": 10.0,
+            "rate": 0.1564,
+            "ci_lo": 0.1193,
+            "ci_hi": 0.2036
+          },
+          "1": {
+            "n": 244,
+            "events": 70,
+            "events_by_t": 58,
+            "t_eval": 10.0,
+            "rate": 0.3166,
+            "ci_lo": 0.2496,
+            "ci_hi": 0.3962
+          },
+          "2": {
+            "n": 160,
+            "events": 54,
+            "events_by_t": 48,
+            "t_eval": 10.0,
+            "rate": 0.3657,
+            "ci_lo": 0.2863,
+            "ci_hi": 0.459
+          },
+          "3": {
+            "n": 107,
+            "events": 50,
+            "events_by_t": 44,
+            "t_eval": 10.0,
+            "rate": 0.4781,
+            "ci_lo": 0.3776,
+            "ci_hi": 0.59
+          },
+          "4": {
+            "n": 140,
+            "events": 72,
+            "events_by_t": 66,
+            "t_eval": 10.0,
+            "rate": 0.5312,
+            "ci_lo": 0.4435,
+            "ci_hi": 0.6245
+          }
+        },
+        "c_index_single_assays": {
+          "RS": 0.676,
+          "MP": 0.6526,
+          "ROR": 0.6713,
+          "EP": 0.6855,
+          "Consensus_4Assay": 0.6971,
+          "EPclin": 0.7196,
+          "ROR_PT": 0.6991
+        },
+        "logrank_p_gz_vs_low": 8.438283268617945e-12,
+        "logrank_p_hi_vs_gz": 0.00012136830270526399,
+        "cox_unadj_cohort_strata": {
+          "GrayZone_vs_Low": {
+            "hr": 2.3,
+            "ci_lo": 1.74,
+            "ci_hi": 3.04,
+            "p": 5.54520754100741e-09,
+            "evalue_pt": 2.95,
+            "evalue_ci": 2.29
+          },
+          "High_vs_Low": {
+            "hr": 3.52,
+            "ci_lo": 2.52,
+            "ci_hi": 4.92,
+            "p": 1.636014368680189e-13,
+            "evalue_pt": 4.14,
+            "evalue_ci": 3.18
+          }
+        },
+        "cox_adj_error": "delta contains nan value(s). Convergence halted. Please see the following tips in the lifelines documentation: https://lifelines.readthedocs.io/en/latest/Examples.html#problems-with-convergence-in-the-cox-proportional-hazard-model"
+      },
+      "Age_le50": {
+        "n": 496,
+        "events": 133,
+        "median_fu_years": 10.13,
+        "km_by_consensus": {
+          "Concordant_Low": {
+            "n": 212,
+            "events": 32,
+            "events_by_t": 22,
+            "t_eval": 10.0,
+            "rate": 0.123,
+            "ci_lo": 0.0815,
+            "ci_hi": 0.1835
+          },
+          "Assay_Discordant_GrayZone": {
+            "n": 211,
+            "events": 64,
+            "events_by_t": 51,
+            "t_eval": 10.0,
+            "rate": 0.2673,
+            "ci_lo": 0.2094,
+            "ci_hi": 0.3374
+          },
+          "Concordant_High": {
+            "n": 73,
+            "events": 37,
+            "events_by_t": 34,
+            "t_eval": 10.0,
+            "rate": 0.4914,
+            "ci_lo": 0.3794,
+            "ci_hi": 0.6164
+          }
+        },
+        "km_by_n_high": {
+          "0": {
+            "n": 212,
+            "events": 32,
+            "events_by_t": 22,
+            "t_eval": 10.0,
+            "rate": 0.123,
+            "ci_lo": 0.0815,
+            "ci_hi": 0.1835
+          },
+          "1": {
+            "n": 120,
+            "events": 26,
+            "events_by_t": 18,
+            "t_eval": 10.0,
+            "rate": 0.1821,
+            "ci_lo": 0.1175,
+            "ci_hi": 0.2762
+          },
+          "2": {
+            "n": 55,
+            "events": 20,
+            "events_by_t": 16,
+            "t_eval": 10.0,
+            "rate": 0.3003,
+            "ci_lo": 0.1956,
+            "ci_hi": 0.4435
+          },
+          "3": {
+            "n": 36,
+            "events": 18,
+            "events_by_t": 17,
+            "t_eval": 10.0,
+            "rate": 0.4872,
+            "ci_lo": 0.3367,
+            "ci_hi": 0.6627
+          },
+          "4": {
+            "n": 73,
+            "events": 37,
+            "events_by_t": 34,
+            "t_eval": 10.0,
+            "rate": 0.4914,
+            "ci_lo": 0.3794,
+            "ci_hi": 0.6164
+          }
+        },
+        "c_index_single_assays": {
+          "RS": 0.7175,
+          "MP": 0.7186,
+          "ROR": 0.6912,
+          "EP": 0.6977,
+          "Consensus_4Assay": 0.7404,
+          "EPclin": 0.6992,
+          "ROR_PT": 0.6911
+        },
+        "logrank_p_gz_vs_low": 0.0004914473540338221,
+        "logrank_p_hi_vs_gz": 0.00019070240305174696,
+        "cox_unadj_cohort_strata": {
+          "GrayZone_vs_Low": {
+            "hr": 1.86,
+            "ci_lo": 1.21,
+            "ci_hi": 2.87,
+            "p": 0.0048905481201677896,
+            "evalue_pt": 2.44,
+            "evalue_ci": 1.54
+          },
+          "High_vs_Low": {
+            "hr": 3.57,
+            "ci_lo": 2.18,
+            "ci_hi": 5.83,
+            "p": 3.909914392104434e-07,
+            "evalue_pt": 4.18,
+            "evalue_ci": 2.81
+          }
+        },
+        "cox_adj_node_size": {
+          "n_complete": 411,
+          "events_complete": 98,
+          "GrayZone_vs_Low": {
+            "ahr": 1.84,
+            "ci_lo": 1.14,
+            "ci_hi": 2.97,
+            "p": 0.012142514703671893,
+            "evalue_pt": 2.42,
+            "evalue_ci": 1.42
+          },
+          "High_vs_Low": {
+            "ahr": 3.32,
+            "ci_lo": 1.87,
+            "ci_hi": 5.89,
+            "p": 4.3828650063516865e-05,
+            "evalue_pt": 3.96,
+            "evalue_ci": 2.45
+          }
+        }
+      },
+      "Age_gt50": {
+        "n": 2850,
+        "events": 565,
+        "median_fu_years": 8.59,
+        "km_by_consensus": {
+          "Concordant_Low": {
+            "n": 1266,
+            "events": 151,
+            "events_by_t": 106,
+            "t_eval": 10.0,
+            "rate": 0.1186,
+            "ci_lo": 0.0977,
+            "ci_hi": 0.1435
+          },
+          "Assay_Discordant_GrayZone": {
+            "n": 1252,
+            "events": 294,
+            "events_by_t": 257,
+            "t_eval": 10.0,
+            "rate": 0.2673,
+            "ci_lo": 0.2385,
+            "ci_hi": 0.2989
+          },
+          "Concordant_High": {
+            "n": 332,
+            "events": 120,
+            "events_by_t": 113,
+            "t_eval": 10.0,
+            "rate": 0.3811,
+            "ci_lo": 0.327,
+            "ci_hi": 0.4408
+          }
+        },
+        "km_by_n_high": {
+          "0": {
+            "n": 1266,
+            "events": 151,
+            "events_by_t": 106,
+            "t_eval": 10.0,
+            "rate": 0.1186,
+            "ci_lo": 0.0977,
+            "ci_hi": 0.1435
+          },
+          "1": {
+            "n": 628,
+            "events": 91,
+            "events_by_t": 78,
+            "t_eval": 10.0,
+            "rate": 0.174,
+            "ci_lo": 0.1396,
+            "ci_hi": 0.2159
+          },
+          "2": {
+            "n": 355,
+            "events": 103,
+            "events_by_t": 91,
+            "t_eval": 10.0,
+            "rate": 0.321,
+            "ci_lo": 0.267,
+            "ci_hi": 0.3827
+          },
+          "3": {
+            "n": 269,
+            "events": 100,
+            "events_by_t": 88,
+            "t_eval": 10.0,
+            "rate": 0.3949,
+            "ci_lo": 0.3301,
+            "ci_hi": 0.4673
+          },
+          "4": {
+            "n": 332,
+            "events": 120,
+            "events_by_t": 113,
+            "t_eval": 10.0,
+            "rate": 0.3811,
+            "ci_lo": 0.327,
+            "ci_hi": 0.4408
+          }
+        },
+        "c_index_single_assays": {
+          "RS": 0.6869,
+          "MP": 0.6634,
+          "ROR": 0.6727,
+          "EP": 0.6739,
+          "Consensus_4Assay": 0.6974,
+          "EPclin": 0.7131,
+          "ROR_PT": 0.6955
+        },
+        "logrank_p_gz_vs_low": 1.8716323002506214e-13,
+        "logrank_p_hi_vs_gz": 9.53900657876399e-06,
+        "cox_unadj_cohort_strata": {
+          "GrayZone_vs_Low": {
+            "hr": 1.83,
+            "ci_lo": 1.5,
+            "ci_hi": 2.23,
+            "p": 2.1694454547848105e-09,
+            "evalue_pt": 2.4,
+            "evalue_ci": 1.98
+          },
+          "High_vs_Low": {
+            "hr": 2.68,
+            "ci_lo": 2.1,
+            "ci_hi": 3.41,
+            "p": 1.985776142615748e-15,
+            "evalue_pt": 3.34,
+            "evalue_ci": 2.72
+          }
+        },
+        "cox_adj_node_size": {
+          "n_complete": 2657,
+          "events_complete": 510,
+          "GrayZone_vs_Low": {
+            "ahr": 1.7,
+            "ci_lo": 1.38,
+            "ci_hi": 2.09,
+            "p": 6.860897174549727e-07,
+            "evalue_pt": 2.24,
+            "evalue_ci": 1.8
+          },
+          "High_vs_Low": {
+            "ahr": 2.24,
+            "ci_lo": 1.72,
+            "ci_hi": 2.9,
+            "p": 1.5585994986800714e-09,
+            "evalue_pt": 2.87,
+            "evalue_ci": 2.27
+          }
+        }
+      }
+    }
+  },
+  "module4_lopo_transfer": {
+    "RNAseq_to_Illumina_ET_5yr_mol": {
+      "n_train": 1476,
+      "events_train": 70,
+      "n_test": 882,
+      "events_test": 320,
+      "horizon_years": 5.0,
+      "c_index": 0.6271,
+      "c_ci_lo": 0.5959,
+      "c_ci_hi": 0.6605,
+      "n_eval": 811,
+      "events_eval": 166,
+      "obs_rate": 0.1946,
+      "exp_rate": 0.0407,
+      "oe_ratio": 4.782,
+      "cal_slope": 1.108,
+      "brier": 0.1766,
+      "auroc": 0.672,
+      "recal_intercept_oe": 1.028,
+      "recal_intercept_brier": 0.1481
+    },
+    "RNAseq_to_Illumina_ET_5yr_clin": {
+      "n_train": 1436,
+      "events_train": 69,
+      "n_test": 859,
+      "events_test": 312,
+      "horizon_years": 5.0,
+      "c_index": 0.6363,
+      "c_ci_lo": 0.6046,
+      "c_ci_hi": 0.6646,
+      "n_eval": 789,
+      "events_eval": 160,
+      "obs_rate": 0.1927,
+      "exp_rate": 0.0439,
+      "oe_ratio": 4.392,
+      "cal_slope": 1.178,
+      "brier": 0.173,
+      "auroc": 0.6835,
+      "recal_intercept_oe": 1.03,
+      "recal_intercept_brier": 0.1451
+    },
+    "RNAseq_to_Affy_ET_5yr_mol": {
+      "n_train": 1476,
+      "events_train": 70,
+      "n_test": 418,
+      "events_test": 105,
+      "horizon_years": 5.0,
+      "c_index": 0.6843,
+      "c_ci_lo": 0.6352,
+      "c_ci_hi": 0.7351,
+      "n_eval": 364,
+      "events_eval": 59,
+      "obs_rate": 0.1487,
+      "exp_rate": 0.0321,
+      "oe_ratio": 4.635,
+      "cal_slope": 1.682,
+      "brier": 0.1376,
+      "auroc": 0.7484,
+      "recal_intercept_oe": 1.016,
+      "recal_intercept_brier": 0.119
+    },
+    "RNAseq_to_Affy_ChemoNaive_5yr_clin": {
+      "n_train": 1436,
+      "events_train": 69,
+      "n_test": 781,
+      "events_test": 208,
+      "horizon_years": 5.0,
+      "c_index": 0.7195,
+      "c_ci_lo": 0.6893,
+      "c_ci_hi": 0.7526,
+      "n_eval": 718,
+      "events_eval": 136,
+      "obs_rate": 0.1795,
+      "exp_rate": 0.0359,
+      "oe_ratio": 4.998,
+      "cal_slope": 1.707,
+      "brier": 0.1631,
+      "auroc": 0.7696,
+      "recal_intercept_oe": 1.027,
+      "recal_intercept_brier": 0.1327
+    },
+    "Illumina_to_Affy_ET_10yr_mol": {
+      "n_train": 882,
+      "events_train": 320,
+      "n_test": 418,
+      "events_test": 105,
+      "horizon_years": 10.0,
+      "c_index": 0.6783,
+      "c_ci_lo": 0.6228,
+      "c_ci_hi": 0.7273,
+      "n_eval": 226,
+      "events_eval": 91,
+      "obs_rate": 0.2591,
+      "exp_rate": 0.3166,
+      "oe_ratio": 0.818,
+      "cal_slope": 1.099,
+      "brier": 0.1912,
+      "auroc": 0.6333,
+      "recal_intercept_oe": 0.997,
+      "recal_intercept_brier": 0.188
+    },
+    "Illumina_to_Affy_ET_10yr_clin": {
+      "n_train": 859,
+      "events_train": 312,
+      "n_test": 406,
+      "events_test": 102,
+      "horizon_years": 10.0,
+      "c_index": 0.6876,
+      "c_ci_lo": 0.6445,
+      "c_ci_hi": 0.7339,
+      "n_eval": 220,
+      "events_eval": 89,
+      "obs_rate": 0.26,
+      "exp_rate": 0.3159,
+      "oe_ratio": 0.823,
+      "cal_slope": 0.975,
+      "brier": 0.1895,
+      "auroc": 0.6456,
+      "recal_intercept_oe": 0.995,
+      "recal_intercept_brier": 0.1864
+    },
+    "Illumina_to_Affy_ChemoNaive_10yr_clin": {
+      "n_train": 1225,
+      "events_train": 449,
+      "n_test": 781,
+      "events_test": 208,
+      "horizon_years": 10.0,
+      "c_index": 0.6971,
+      "c_ci_lo": 0.6623,
+      "c_ci_hi": 0.7347,
+      "n_eval": 465,
+      "events_eval": 186,
+      "obs_rate": 0.2646,
+      "exp_rate": 0.2956,
+      "oe_ratio": 0.895,
+      "cal_slope": 1.555,
+      "brier": 0.1837,
+      "auroc": 0.6875,
+      "recal_intercept_oe": 0.998,
+      "recal_intercept_brier": 0.1833
+    },
+    "Illumina_to_RNAseq_ET_5yr_clin": {
+      "n_train": 859,
+      "events_train": 312,
+      "n_test": 1436,
+      "events_test": 69,
+      "horizon_years": 5.0,
+      "c_index": 0.7324,
+      "c_ci_lo": 0.6726,
+      "c_ci_hi": 0.7849,
+      "n_eval": 1223,
+      "events_eval": 42,
+      "obs_rate": 0.0313,
+      "exp_rate": 0.1478,
+      "oe_ratio": 0.211,
+      "cal_slope": 1.997,
+      "brier": 0.0432,
+      "auroc": 0.7463,
+      "recal_intercept_oe": 0.988,
+      "recal_intercept_brier": 0.0296
+    },
+    "Affy_to_Illumina_ET_10yr_clin": {
+      "n_train": 781,
+      "events_train": 208,
+      "n_test": 859,
+      "events_test": 312,
+      "horizon_years": 10.0,
+      "c_index": 0.6416,
+      "c_ci_lo": 0.6092,
+      "c_ci_hi": 0.6719,
+      "n_eval": 610,
+      "events_eval": 254,
+      "obs_rate": 0.3347,
+      "exp_rate": 0.3306,
+      "oe_ratio": 1.012,
+      "cal_slope": 0.679,
+      "brier": 0.214,
+      "auroc": 0.6408,
+      "recal_intercept_oe": 1.001,
+      "recal_intercept_brier": 0.214
+    },
+    "Affy_to_RNAseq_ET_5yr_clin": {
+      "n_train": 781,
+      "events_train": 208,
+      "n_test": 1436,
+      "events_test": 69,
+      "horizon_years": 5.0,
+      "c_index": 0.7754,
+      "c_ci_lo": 0.7103,
+      "c_ci_hi": 0.8231,
+      "n_eval": 1223,
+      "events_eval": 42,
+      "obs_rate": 0.0313,
+      "exp_rate": 0.1657,
+      "oe_ratio": 0.189,
+      "cal_slope": 1.612,
+      "brier": 0.0488,
+      "auroc": 0.8038,
+      "recal_intercept_oe": 0.97,
+      "recal_intercept_brier": 0.0291
+    }
+  },
+  "module5_conformal_triage": {
+    "oof_pooled_90pct": {
+      "n_10yr_known": 1376,
+      "events_10yr": 541,
+      "alpha": 0.1,
+      "nominal_coverage_pct": 90.0,
+      "oof_overall_coverage_pct": 88.7,
+      "oof_non_event_coverage_pct": 88.0,
+      "oof_event_coverage_pct": 89.6,
+      "oof_auroc_ipcw": 0.671,
+      "zones": {
+        "Definite_Low": {
+          "n": 272,
+          "pct": 19.8,
+          "ipcw_10yr_dr_pct": 14.9,
+          "ipcw_ci_lo": 11.0,
+          "ipcw_ci_hi": 18.1
+        },
+        "Conformal_GrayZone": {
+          "n": 867,
+          "pct": 63.0,
+          "ipcw_10yr_dr_pct": 31.0,
+          "ipcw_ci_lo": 27.9,
+          "ipcw_ci_hi": 34.2
+        },
+        "Definite_High": {
+          "n": 237,
+          "pct": 17.2,
+          "ipcw_10yr_dr_pct": 46.8,
+          "ipcw_ci_lo": 40.5,
+          "ipcw_ci_hi": 52.7
+        }
+      }
+    },
+    "oof_pooled_85pct": {
+      "n_10yr_known": 1376,
+      "events_10yr": 541,
+      "alpha": 0.15,
+      "nominal_coverage_pct": 85.0,
+      "oof_overall_coverage_pct": 84.8,
+      "oof_non_event_coverage_pct": 83.6,
+      "oof_event_coverage_pct": 86.7,
+      "oof_auroc_ipcw": 0.671,
+      "zones": {
+        "Definite_Low": {
+          "n": 360,
+          "pct": 26.2,
+          "ipcw_10yr_dr_pct": 14.4,
+          "ipcw_ci_lo": 11.5,
+          "ipcw_ci_hi": 17.6
+        },
+        "Conformal_GrayZone": {
+          "n": 704,
+          "pct": 51.2,
+          "ipcw_10yr_dr_pct": 32.4,
+          "ipcw_ci_lo": 29.5,
+          "ipcw_ci_hi": 35.6
+        },
+        "Definite_High": {
+          "n": 312,
+          "pct": 22.7,
+          "ipcw_10yr_dr_pct": 45.2,
+          "ipcw_ci_lo": 40.0,
+          "ipcw_ci_hi": 50.5
+        }
+      }
+    },
+    "external_illumina_to_affy_90pct": {
+      "n_train": 911,
+      "n_test_external": 465,
+      "events_test_external": 186,
+      "external_overall_coverage_pct": 89.9,
+      "external_non_event_coverage_pct": 93.9,
+      "external_event_coverage_pct": 83.9,
+      "external_auroc_ipcw": 0.693,
+      "zones": {
+        "Definite_Low": {
+          "n": 150,
+          "pct": 32.3,
+          "ipcw_10yr_dr_pct": 12.6,
+          "ipcw_ci_lo": 8.4,
+          "ipcw_ci_hi": 16.7
+        },
+        "Conformal_GrayZone": {
+          "n": 273,
+          "pct": 58.7,
+          "ipcw_10yr_dr_pct": 33.1,
+          "ipcw_ci_lo": 28.3,
+          "ipcw_ci_hi": 39.0
+        },
+        "Definite_High": {
+          "n": 42,
+          "pct": 9.0,
+          "ipcw_10yr_dr_pct": 42.7,
+          "ipcw_ci_lo": 27.9,
+          "ipcw_ci_hi": 59.1
+        }
+      }
+    }
+  },
+  "module5_multiverse": [
+    {
+      "normalization": "RA-SSC (Primary)",
+      "rs_cutpoint": "TAILORx (RS>=26)",
+      "n_er_her2neg": 5693,
+      "fleiss_kappa": 0.467,
+      "mean_pairwise_kappa": 0.486,
+      "discordant_any_pct": 44.4,
+      "major_reversal_pct": 35.8,
+      "rs_hi_pct": 31.3,
+      "mp_hi_pct": 36.9,
+      "ror_hi_pct": 19.5,
+      "ep_hi_pct": 52.3,
+      "et_only_consensus_c_index": 0.7082
+    },
+    {
+      "normalization": "RA-SSC (Primary)",
+      "rs_cutpoint": "Traditional (RS>=31)",
+      "n_er_her2neg": 5693,
+      "fleiss_kappa": 0.464,
+      "mean_pairwise_kappa": 0.488,
+      "discordant_any_pct": 44.1,
+      "major_reversal_pct": 35.5,
+      "rs_hi_pct": 27.5,
+      "mp_hi_pct": 36.9,
+      "ror_hi_pct": 19.5,
+      "ep_hi_pct": 52.3,
+      "et_only_consensus_c_index": 0.7082
+    },
+    {
+      "normalization": "Naive genefu",
+      "rs_cutpoint": "TAILORx (RS>=26)",
+      "n_er_her2neg": 5693,
+      "fleiss_kappa": 0.319,
+      "mean_pairwise_kappa": 0.343,
+      "discordant_any_pct": 57.9,
+      "major_reversal_pct": 43.0,
+      "rs_hi_pct": 61.5,
+      "mp_hi_pct": 66.7,
+      "ror_hi_pct": 38.1,
+      "ep_hi_pct": 82.2,
+      "et_only_consensus_c_index": 0.6717
+    },
+    {
+      "normalization": "Naive genefu",
+      "rs_cutpoint": "Traditional (RS>=31)",
+      "n_er_her2neg": 5693,
+      "fleiss_kappa": 0.326,
+      "mean_pairwise_kappa": 0.351,
+      "discordant_any_pct": 58.2,
+      "major_reversal_pct": 42.6,
+      "rs_hi_pct": 53.2,
+      "mp_hi_pct": 66.7,
+      "ror_hi_pct": 38.1,
+      "ep_hi_pct": 82.2,
+      "et_only_consensus_c_index": 0.6717
+    },
+    {
+      "normalization": "Subtype-Balanced",
+      "rs_cutpoint": "TAILORx (RS>=26)",
+      "n_er_her2neg": 5693,
+      "fleiss_kappa": 0.459,
+      "mean_pairwise_kappa": 0.478,
+      "discordant_any_pct": 46.9,
+      "major_reversal_pct": 36.4,
+      "rs_hi_pct": 32.7,
+      "mp_hi_pct": 45.3,
+      "ror_hi_pct": 21.4,
+      "ep_hi_pct": 55.3,
+      "et_only_consensus_c_index": 0.6985
+    },
+    {
+      "normalization": "Subtype-Balanced",
+      "rs_cutpoint": "Traditional (RS>=31)",
+      "n_er_her2neg": 5693,
+      "fleiss_kappa": 0.447,
+      "mean_pairwise_kappa": 0.472,
+      "discordant_any_pct": 47.1,
+      "major_reversal_pct": 36.6,
+      "rs_hi_pct": 28.5,
+      "mp_hi_pct": 45.3,
+      "ror_hi_pct": 21.4,
+      "ep_hi_pct": 55.3,
+      "et_only_consensus_c_index": 0.6985
+    },
+    {
+      "normalization": "Within-Cohort Rank-Normal",
+      "rs_cutpoint": "TAILORx (RS>=26)",
+      "n_er_her2neg": 5693,
+      "fleiss_kappa": 0.37,
+      "mean_pairwise_kappa": 0.388,
+      "discordant_any_pct": 52.9,
+      "major_reversal_pct": 38.7,
+      "rs_hi_pct": 61.8,
+      "mp_hi_pct": 70.1,
+      "ror_hi_pct": 40.6,
+      "ep_hi_pct": 79.3,
+      "et_only_consensus_c_index": 0.6839
+    },
+    {
+      "normalization": "Within-Cohort Rank-Normal",
+      "rs_cutpoint": "Traditional (RS>=31)",
+      "n_er_her2neg": 5693,
+      "fleiss_kappa": 0.38,
+      "mean_pairwise_kappa": 0.398,
+      "discordant_any_pct": 52.7,
+      "major_reversal_pct": 38.5,
+      "rs_hi_pct": 54.5,
+      "mp_hi_pct": 70.1,
+      "ror_hi_pct": 40.6,
+      "ep_hi_pct": 79.3,
+      "et_only_consensus_c_index": 0.6839
+    },
+    {
+      "normalization": "EB-Shrinkage (Ref-Prior)",
+      "rs_cutpoint": "TAILORx (RS>=26)",
+      "n_er_her2neg": 5693,
+      "fleiss_kappa": 0.407,
+      "mean_pairwise_kappa": 0.423,
+      "discordant_any_pct": 52.0,
+      "major_reversal_pct": 39.8,
+      "rs_hi_pct": 54.9,
+      "mp_hi_pct": 62.7,
+      "ror_hi_pct": 38.5,
+      "ep_hi_pct": 77.4,
+      "et_only_consensus_c_index": 0.6794
+    },
+    {
+      "normalization": "EB-Shrinkage (Ref-Prior)",
+      "rs_cutpoint": "Traditional (RS>=31)",
+      "n_er_her2neg": 5693,
+      "fleiss_kappa": 0.41,
+      "mean_pairwise_kappa": 0.428,
+      "discordant_any_pct": 52.1,
+      "major_reversal_pct": 39.7,
+      "rs_hi_pct": 48.2,
+      "mp_hi_pct": 62.7,
+      "ror_hi_pct": 38.5,
+      "ep_hi_pct": 77.4,
+      "et_only_consensus_c_index": 0.6794
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "code/01_download_full_data.py": {
+    "bytes": 16605,
+    "sha256": "d92dc7fd085a68e380e15a92b64c66708d64cabe35d2799b4e87a48ed728a211"
+  },
+  "code/02a_analyze_multigene_cohorts.py": {
+    "bytes": 88207,
+    "sha256": "e6c0f192960a7d1c62b249d2fdcc8a2018efb81de920c75d5ac8096cac3d02fb"
+  },
+  "code/02b_r_survival_parity.R": {
+    "bytes": 5674,
+    "sha256": "0e1e5c292a8ba6f758116b53142ef88a1039a10ca8f7256f06ec383ea9831124"
+  },
+  "code/02c_prepare_aims_and_ispy2.py": {
+    "bytes": 10248,
+    "sha256": "b94213972ea033176de648860b76a06973bfd31407633db651697bdc73a55619"
+  },
+  "code/02d_run_aims.R": {
+    "bytes": 3282,
+    "sha256": "f27ecf57f57028f31e5db912de8299b864c27bb2ee01e57fd6ac12d18a64537f"
+  },
+  "code/02e_zero_leakage_pipeline.py": {
+    "bytes": 49467,
+    "sha256": "2190b96f8c67f3f93f2138d6d6ad45d812de3b8571a05bf86c1b056ff7b038af"
+  },
+  "code/02f_ror_scale_diagnostics.py": {
+    "bytes": 6164,
+    "sha256": "ab00c8f66cdaeeeed9ee7c3063838e4d531f270650d432d69366e7c4958c2422"
+  },
+  "code/02g_replicates_survival_audit.py": {
+    "bytes": 18413,
+    "sha256": "006e5d931b69d31ff5e61227bf8d684122d5cf0bde83966beb68bf1249d332f6"
+  },
+  "code/02h_recalibration_invariance_audit.py": {
+    "bytes": 59545,
+    "sha256": "aa795223bf77c182c89aad1c55fc2edfd1aa285d268d3757bb59ab142dd6e12e"
+  },
+  "code/04_make_figures.py": {
+    "bytes": 30360,
+    "sha256": "43a18d2a8c1c3de6d1fa97806f528ca5b1ad4193e732beea5fb5adea62e9b6f0"
+  },
+  "code/cohort_loaders_and_assays.py": {
+    "bytes": 60193,
+    "sha256": "ffca2bc2eb36ec3cdfe21911e8db6cfa6535ef84e476f362f2c805ef44bdab96"
+  },
+  "code/commutability_helpers.py": {
+    "bytes": 13343,
+    "sha256": "028214b5f770dc10ce6a6f9b26508bc2fc0350a0d23b001b93d374d87ae688bf"
+  },
+  "environment/python_environment.txt": {
+    "bytes": 7990,
+    "sha256": "44e5337fe362f677be68cb16889ae53f0c7208df88f4a04e1e125317a034e065"
+  },
+  "environment/r_session_info.txt": {
+    "bytes": 550,
+    "sha256": "c951766015e6eddedc080a87c6d5b0d59d2dcae9cf1f8802127ae579d1084529"
+  },
+  "reference_lists/hk_50_genes.csv": {
+    "bytes": 802,
+    "sha256": "bf164f1dd8dd0d5d8a02c66131cf603c3811b6251b441d9cb6672486a7d1857c"
+  },
+  "reference_lists/pam50_centroids.csv": {
+    "bytes": 3510,
+    "sha256": "79aa89aa51ff7bbf894a47d907b84b969ddda4fb8b86d457981af43e1f059317"
+  },
+  "reference_lists/pam50_map.csv": {
+    "bytes": 1063,
+    "sha256": "c8492712e721b243065690045365c4342d9d9b3c5791ebe7e091876e0a399025"
+  },
+  "reference_lists/sig_endoPredict.csv": {
+    "bytes": 580,
+    "sha256": "3a0023356f7fde51b2b58390e06a8bfa8017d380b112188db20200bca64ad03a"
+  },
+  "reference_lists/sig_gene70.csv": {
+    "bytes": 7981,
+    "sha256": "150a68ab66dab3ef73cb1f6340862453a62524c6a0f438eca3dab9bfc51e57fc"
+  },
+  "reference_lists/sig_oncotypedx.csv": {
+    "bytes": 956,
+    "sha256": "3139c1d6eb765a3fc7b31c12226d4a7eeff7265a4ed3b05e2bedd1ca0c747e43"
+  },
+  "results/aims_affymetrix_invariance_tests.json": {
+    "bytes": 365,
+    "sha256": "338b4bcb13555eb1c828cb0787b0b8e080a3737401ecbe5a0891db15082f1711"
+  },
+  "results/aims_run_summary.json": {
+    "bytes": 1224,
+    "sha256": "6a389ff7f035b1d32e40222b0b72c788814fefcd0ee36341c130e49c3964917a"
+  },
+  "results/composition_shift_stress.csv": {
+    "bytes": 594,
+    "sha256": "7e804f52415e9def09b2269378a7b5335ccaaf5692f0203e6bff627770710dbd"
+  },
+  "results/ispy2_mp_ep_summary.json": {
+    "bytes": 521,
+    "sha256": "b82f6ea8c3366c30418855ab7aab2297adb9d27cd1db7fddf4bcfbad53106d73"
+  },
+  "results/lopo_calibration_curves.csv": {
+    "bytes": 674,
+    "sha256": "aa1b28a6416bd89897f020439515f3de57832b3b56703beedd3df85dcb7b06af"
+  },
+  "results/master_results.json": {
+    "bytes": 173191,
+    "sha256": "b7426a7af3d9e79285ea68eb4eb220035e31d829e5f98cd85a4aca2ebf3ec1e7"
+  },
+  "results/multiverse_10_specs.csv": {
+    "bytes": 1100,
+    "sha256": "473bf1855f8f260b18588b95203ca6ba4bbc2bbcc2c250e677563bbe9bde9b63"
+  },
+  "results/r_survival_parity.json": {
+    "bytes": 6100,
+    "sha256": "754c78065c87a839e8ec1552efcc7c5ecc26f99c51534af938a941eafa8d7c6a"
+  },
+  "results/recalibration_invariance_audit_metrics.json": {
+    "bytes": 70681,
+    "sha256": "1aa1b566b37e54a0748a45cf1cc345a90b27eff11055694d148b3311fc1311ed"
+  },
+  "results/replicates_survival_audit_metrics.json": {
+    "bytes": 14355,
+    "sha256": "a4d431ef5ed0b27fba92ade8607223e55fdfc62537e08758f5a0ccc9e64d405a"
+  },
+  "results/ror_scale_diagnostics.json": {
+    "bytes": 6741,
+    "sha256": "9aa674d7e86eaadf5f476b045668fddb311b86744b7fc260742aaeaffe7aebad"
+  },
+  "results/scanb_test_ror_diagnostic.csv": {
+    "bytes": 602831,
+    "sha256": "4c22e430a7b588e053d62474f1b1c8aab41e88fe997bc7d1d599802989109b34"
+  },
+  "results/shapley_disagreement_decomp.csv": {
+    "bytes": 863,
+    "sha256": "f7e039ed61c86cf372984ecbc6449310cb3585e1492e0945bc7ed060a6e28ea4"
+  },
+  "results/uppsala_paired_replicates.csv": {
+    "bytes": 10813,
+    "sha256": "9a5cb7f379e731ec8b09d99ac99dee2520a907739d2065a8c045b0c18a9a50a0"
+  },
+  "results/zero_leakage_summary.json": {
+    "bytes": 34137,
+    "sha256": "14ca6111755c84a053b9e5c1374dd2546cdb0dfb39f3762e43d5eaf6b2d13cf2"
+  }
+}

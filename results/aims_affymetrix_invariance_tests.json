@@ -1,0 +1,20 @@
+{
+  "GSE25066": {
+    "label": "Affymetrix_GSE25066",
+    "n_total": 508,
+    "n_tested": 50,
+    "mismatch": 0,
+    "max_prob_diff": 0,
+    "perm_max_diff": 0,
+    "pass": true
+  },
+  "GSE20685": {
+    "label": "Affymetrix_GSE20685",
+    "n_total": 327,
+    "n_tested": 50,
+    "mismatch": 0,
+    "max_prob_diff": 0,
+    "perm_max_diff": 0,
+    "pass": true
+  }
+}

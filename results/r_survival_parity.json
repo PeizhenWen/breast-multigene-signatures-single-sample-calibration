@@ -1,0 +1,294 @@
+{
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "survival_pkg_version": "3.8.6",
+  "primary_pure_et_only_10yr": {
+    "n": 2776,
+    "events": 495,
+    "c_index_consensus": 0.7083,
+    "km_by_consensus": {
+      "Concordant_Low": {
+        "n": 1236,
+        "events": 126,
+        "rate": 0.1154,
+        "ci_lo": 0.0908,
+        "ci_hi": 0.1393
+      },
+      "Assay_Discordant_GrayZone": {
+        "n": 1234,
+        "events": 264,
+        "rate": 0.2497,
+        "ci_lo": 0.2186,
+        "ci_hi": 0.2795
+      },
+      "Concordant_High": {
+        "n": 306,
+        "events": 105,
+        "rate": 0.3567,
+        "ci_lo": 0.2951,
+        "ci_hi": 0.4128
+      }
+    },
+    "cox_unadj_cohort_strata": {
+      "GrayZone_vs_Low": {
+        "hr": 1.95,
+        "ci_lo": 1.57,
+        "ci_hi": 2.41,
+        "p": 1.1031e-09
+      },
+      "High_vs_Low": {
+        "hr": 2.9,
+        "ci_lo": 2.23,
+        "ci_hi": 3.77,
+        "p": 2.3277e-15
+      }
+    },
+    "cox_adj_node_size": {
+      "n_complete": 2509,
+      "events_complete": 436,
+      "GrayZone_vs_Low": {
+        "ahr": 1.85,
+        "ci_lo": 1.47,
+        "ci_hi": 2.33,
+        "p": 1.7368e-07
+      },
+      "High_vs_Low": {
+        "ahr": 2.71,
+        "ci_lo": 2.05,
+        "ci_hi": 3.59,
+        "p": 3.3505e-12
+      }
+    }
+  },
+  "combined_chemo_naive_10yr": {
+    "n": 3534,
+    "events": 746,
+    "c_index_consensus": 0.7017,
+    "km_by_consensus": {
+      "Concordant_Low": {
+        "n": 1552,
+        "events": 195,
+        "rate": 0.1207,
+        "ci_lo": 0.1002,
+        "ci_hi": 0.1407
+      },
+      "Assay_Discordant_GrayZone": {
+        "n": 1560,
+        "events": 388,
+        "rate": 0.2691,
+        "ci_lo": 0.2425,
+        "ci_hi": 0.2947
+      },
+      "Concordant_High": {
+        "n": 422,
+        "events": 163,
+        "rate": 0.3972,
+        "ci_lo": 0.3446,
+        "ci_hi": 0.4456
+      }
+    },
+    "cox_unadj_cohort_strata": {
+      "GrayZone_vs_Low": {
+        "hr": 1.85,
+        "ci_lo": 1.55,
+        "ci_hi": 2.2,
+        "p": 3.8269e-12
+      },
+      "High_vs_Low": {
+        "hr": 2.83,
+        "ci_lo": 2.29,
+        "ci_hi": 3.49,
+        "p": 3.7184e-22
+      }
+    },
+    "cox_adj_node_size": {
+      "n_complete": 3068,
+      "events_complete": 608,
+      "GrayZone_vs_Low": {
+        "ahr": 1.71,
+        "ci_lo": 1.42,
+        "ci_hi": 2.07,
+        "p": 2.7213e-08
+      },
+      "High_vs_Low": {
+        "ahr": 2.37,
+        "ci_lo": 1.87,
+        "ci_hi": 3,
+        "p": 8.5246e-13
+      }
+    }
+  },
+  "metabric_et_only_10yr": {
+    "n": 882,
+    "events": 320,
+    "c_index_consensus": 0.6276,
+    "km_by_consensus": {
+      "Concordant_Low": {
+        "n": 310,
+        "events": 84,
+        "rate": 0.2234,
+        "ci_lo": 0.1696,
+        "ci_hi": 0.2738
+      },
+      "Assay_Discordant_GrayZone": {
+        "n": 423,
+        "events": 162,
+        "rate": 0.3588,
+        "ci_lo": 0.3069,
+        "ci_hi": 0.4068
+      },
+      "Concordant_High": {
+        "n": 149,
+        "events": 74,
+        "rate": 0.4773,
+        "ci_lo": 0.3874,
+        "ci_hi": 0.5541
+      }
+    },
+    "cox_unadj_cohort_strata": {
+      "GrayZone_vs_Low": {
+        "hr": 1.5,
+        "ci_lo": 1.15,
+        "ci_hi": 1.95,
+        "p": 0.0028
+      },
+      "High_vs_Low": {
+        "hr": 2.19,
+        "ci_lo": 1.6,
+        "ci_hi": 3,
+        "p": 9.2599e-07
+      }
+    },
+    "cox_adj_node_size": {
+      "n_complete": 853,
+      "events_complete": 310,
+      "GrayZone_vs_Low": {
+        "ahr": 1.44,
+        "ci_lo": 1.1,
+        "ci_hi": 1.88,
+        "p": 0.0088
+      },
+      "High_vs_Low": {
+        "ahr": 2.07,
+        "ci_lo": 1.5,
+        "ci_hi": 2.85,
+        "p": 0
+      }
+    }
+  },
+  "affymetrix_et_only_10yr": {
+    "n": 418,
+    "events": 105,
+    "c_index_consensus": 0.6837,
+    "km_by_consensus": {
+      "Concordant_Low": {
+        "n": 183,
+        "events": 25,
+        "rate": 0.1422,
+        "ci_lo": 0.079,
+        "ci_hi": 0.201
+      },
+      "Assay_Discordant_GrayZone": {
+        "n": 202,
+        "events": 65,
+        "rate": 0.3435,
+        "ci_lo": 0.2657,
+        "ci_hi": 0.4131
+      },
+      "Concordant_High": {
+        "n": 33,
+        "events": 15,
+        "rate": 0.4016,
+        "ci_lo": 0.2051,
+        "ci_hi": 0.5495
+      }
+    },
+    "cox_unadj_cohort_strata": {
+      "GrayZone_vs_Low": {
+        "hr": 3.01,
+        "ci_lo": 1.89,
+        "ci_hi": 4.79,
+        "p": 3.5373e-06
+      },
+      "High_vs_Low": {
+        "hr": 4,
+        "ci_lo": 2.1,
+        "ci_hi": 7.6,
+        "p": 0
+      }
+    },
+    "cox_adj_node_size": {
+      "n_complete": 223,
+      "events_complete": 57,
+      "GrayZone_vs_Low": {
+        "ahr": 3.62,
+        "ci_lo": 1.89,
+        "ci_hi": 6.92,
+        "p": 0.0001
+      },
+      "High_vs_Low": {
+        "ahr": 4.35,
+        "ci_lo": 1.78,
+        "ci_hi": 10.62,
+        "p": 0.0012
+      }
+    }
+  },
+  "scanb_et_only_5yr": {
+    "n": 1476,
+    "events": 70,
+    "c_index_consensus": 0.7558,
+    "km_by_consensus": {
+      "Concordant_Low": {
+        "n": 743,
+        "events": 17,
+        "rate": 0.0099,
+        "ci_lo": 0.0026,
+        "ci_hi": 0.0172
+      },
+      "Assay_Discordant_GrayZone": {
+        "n": 609,
+        "events": 37,
+        "rate": 0.0412,
+        "ci_lo": 0.0245,
+        "ci_hi": 0.0576
+      },
+      "Concordant_High": {
+        "n": 124,
+        "events": 16,
+        "rate": 0.1055,
+        "ci_lo": 0.0472,
+        "ci_hi": 0.1603
+      }
+    },
+    "cox_unadj_cohort_strata": {
+      "GrayZone_vs_Low": {
+        "hr": 2.86,
+        "ci_lo": 1.61,
+        "ci_hi": 5.07,
+        "p": 0.0003
+      },
+      "High_vs_Low": {
+        "hr": 6.09,
+        "ci_lo": 3.07,
+        "ci_hi": 12.07,
+        "p": 2.2127e-07
+      }
+    },
+    "cox_adj_node_size": {
+      "n_complete": 1433,
+      "events_complete": 69,
+      "GrayZone_vs_Low": {
+        "ahr": 2.85,
+        "ci_lo": 1.58,
+        "ci_hi": 5.12,
+        "p": 0.0005
+      },
+      "High_vs_Low": {
+        "ahr": 6.2,
+        "ci_lo": 3.09,
+        "ci_hi": 12.43,
+        "p": 2.7484e-07
+      }
+    }
+  }
+}
